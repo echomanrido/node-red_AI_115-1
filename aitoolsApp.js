@@ -202,6 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const usageStep = tool.tutorialSteps ? tool.tutorialSteps.find(s => s.step && (s.step.includes('Models & Usage') || s.step.includes('模型額度'))) : null;
     const usageImgUrl = 'images_src/ok/20261006_antigravity_settings_models_usage.png';
 
+    // 檢查是否有獨立的 10 大神級斜線指令工作流特寫
+    const slashCommandsStep = tool.id === 'tool-antigravity-10-slash-commands';
+    const slashCommandsImgUrl = 'images_src/ok/20261201_antigravity_10_slash_commands_arch.png';
+
     let turboHighlightHtml = '';
     if (turboStep) {
       turboHighlightHtml = `
@@ -678,6 +682,74 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
 
+    let slashCommandsHighlightHtml = '';
+    if (slashCommandsStep) {
+      slashCommandsHighlightHtml = `
+        <!-- (2.57) 核心特寫：Google Antigravity 10 大神級斜線指令全流程工作流 -->
+        <section class="section-card" style="border: 2px solid #ea580c; background: linear-gradient(145deg, rgba(234, 88, 12, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(234, 88, 12, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(234, 88, 12, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #fb923c; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-terminal" style="color: #fb923c; font-size: 1.2rem;"></i>
+              <span>Google Antigravity 10 大神級指令 · 四大工作階段架構</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(234, 88, 12, 0.2); color: #fdba74; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(234, 88, 12, 0.4);">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> 免寫長 Prompt · 提早 2 小時下班
+            </span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <!-- 獨立圖片框 -->
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(234, 88, 12, 0.4); background: #0b0f19; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${slashCommandsImgUrl}" alt="Google Antigravity 10 大神級指令四大階段工作流架構圖" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" onerror="this.src='https://via.placeholder.com/600x300?text=Slash+Commands+Architecture'" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視 10 大指令四大工作階段工作流全景圖
+              </div>
+            </div>
+
+            <!-- 四大階段速覽框 -->
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #6366f1;">
+                <div style="font-weight: 700; color: #a5b4fc; font-size: 0.88rem; margin-bottom: 2px;">
+                  ① 啟動規劃階段：<code style="background:rgba(99,102,241,0.2); padding:1px 5px; border-radius:4px; color:#c7d2fe;">/plan</code> + <code style="background:rgba(99,102,241,0.2); padding:1px 5px; border-radius:4px; color:#c7d2fe;">/grill-me</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">先寫里程碑藍圖，再化身嚴苛架構師連環反問，把模糊需求鎖得死死的！</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #06b6d4;">
+                <div style="font-weight: 700; color: #67e8f9; font-size: 0.88rem; margin-bottom: 2px;">
+                  ② 深度推理除錯：<code style="background:rgba(6,182,212,0.2); padding:1px 5px; border-radius:4px; color:#a5f3fc;">/boost</code> + <code style="background:rgba(6,182,212,0.2); padding:1px 5px; border-radius:4px; color:#a5f3fc;">/teamwork</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">遇到死角啟動多視角思考，複雜大型專案召集多位虛擬 Agent 團隊協同作戰。</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #10b981;">
+                <div style="font-weight: 700; color: #6ee7b7; font-size: 0.88rem; margin-bottom: 2px;">
+                  ③ 對話保養維護：<code style="background:rgba(16,185,129,0.2); padding:1px 5px; border-radius:4px; color:#a7f3d0;">/compact</code> + <code style="background:rgba(16,185,129,0.2); padding:1px 5px; border-radius:4px; color:#a7f3d0;">/learn</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">長對話動態提純關鍵摘要，將除錯經驗與代碼風格沉澱為 Agent 永久記憶。</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #f59e0b;">
+                <div style="font-weight: 700; color: #fde68a; font-size: 0.88rem; margin-bottom: 2px;">
+                  ④ 自動排程跨端：<code style="background:rgba(245,158,11,0.2); padding:1px 5px; border-radius:4px; color:#fef08a;">/schedule</code> + <code style="background:rgba(245,158,11,0.2); padding:1px 5px; border-radius:4px; color:#fef08a;">/browser</code> + <code style="background:rgba(245,158,11,0.2); padding:1px 5px; border-radius:4px; color:#fef08a;">/goal</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">背景定時巡檢、自主網頁互動，以及夜間通宵「不達成目標決不停止」的馬拉松衝刺！</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 獨立按鈕直達互動工作台 -->
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google Antigravity 10 大指令 Shorts.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #ea580c, #f97316); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4); font-size: 0.92rem; transition: transform 0.2s ease;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「10 大神級指令」互動式圖解與時間軸逐字稿工作台</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
     let usageHighlightHtml = '';
     if (usageStep) {
       usageHighlightHtml = `
@@ -803,6 +875,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <!-- (2.56) 獨立設定專區框框：Remote Agents -->
       ${remoteAgentsHighlightHtml}
+
+      <!-- (2.57) 獨立設定專區框框：10 大神級斜線指令 -->
+      ${slashCommandsHighlightHtml}
 
       <!-- (2.58) 獨立設定專區框框：Manus Database -->
       ${manusDatabaseHighlightHtml}
