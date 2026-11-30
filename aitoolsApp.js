@@ -815,29 +815,31 @@ document.addEventListener('DOMContentLoaded', () => {
     let galleryHtml = '';
     if (tool.flowImage) {
       const rawImages = Array.isArray(tool.flowImage) ? tool.flowImage : [tool.flowImage];
-      // 若已有獨立展示 Turbo Mode 與 Models & Usage 圖片，則在頂部通用畫廊中過濾掉，避免重複
-      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified'));
+      // 若已有獨立展示特寫圖片，則在頂部通用畫廊中過濾掉，避免重複
+      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch'));
 
-      const imgCardsHtml = images.map((imgUrl, index) => `
-        <div class="image-wrapper" style="flex: 1; min-width: 280px; max-width: 100%;">
-          <img src="${imgUrl}" alt="AI工具介面截圖 ${index + 1}" onerror="this.src='https://via.placeholder.com/600x300?text=Image+Not+Found'" class="zoomable-img" style="cursor: pointer; width: 100%; border-radius: 8px;">
-        </div>
-      `).join('');
-
-      galleryHtml = `
-        <!-- 圖片展示 -->
-        <section class="gallery-section" style="margin-bottom: 24px;">
-          <div class="image-card" style="width: 100%; max-width: 900px; margin: 0 auto; border-top: 3px solid #ec4899;">
-            <div class="image-header">
-              <span class="image-title" style="color:#ec4899;"><i class="fa-solid fa-image"></i> AI 工具功能與介面展示</span>
-              <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊圖片可放大預覽</span>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding: 16px; background: rgba(0,0,0,0.15); border-radius: 0 0 12px 12px;">
-              ${imgCardsHtml}
-            </div>
+      if (images.length > 0) {
+        const imgCardsHtml = images.map((imgUrl, index) => `
+          <div class="image-wrapper" style="flex: 1; min-width: 280px; max-width: 100%;">
+            <img src="${imgUrl}" alt="AI工具介面截圖 ${index + 1}" onerror="this.src='https://via.placeholder.com/600x300?text=Image+Not+Found'" class="zoomable-img" style="cursor: pointer; width: 100%; border-radius: 8px;">
           </div>
-        </section>
-      `;
+        `).join('');
+
+        galleryHtml = `
+          <!-- 圖片展示 -->
+          <section class="gallery-section" style="margin-bottom: 24px;">
+            <div class="image-card" style="width: 100%; max-width: 900px; margin: 0 auto; border-top: 3px solid #ec4899;">
+              <div class="image-header">
+                <span class="image-title" style="color:#ec4899;"><i class="fa-solid fa-image"></i> AI 工具功能與介面展示</span>
+                <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊圖片可放大預覽</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding: 16px; background: rgba(0,0,0,0.15); border-radius: 0 0 12px 12px;">
+                ${imgCardsHtml}
+              </div>
+            </div>
+          </section>
+        `;
+      }
     }
 
     contentBodyEl.innerHTML = `
