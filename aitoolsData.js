@@ -1883,8 +1883,80 @@ var INITIAL_AI_TOOLS_DATA = [
         "url": "https://i10x.ai/news/google-antigravity-orchestrator-settings-planner-executor-what-to-check"
       }
     ]
+  },
+  {
+    "id": "tool-antigravity-7-skills",
+    "toolNumber": "30",
+    "title": "Google Antigravity - 7 大必裝開源 Skill 與插件神裝（UI/UX · 省 Token · 工作流 · 速率 · 監控 · 掛機 · 中文化）",
+    "date": "2026-12-02",
+    "category": "Google Antigravity 自主代理",
+    "summary": "別讓 Google Antigravity（反重力）繼續裸奔！深度嚴選實測必裝的 7 大開源 Skill 與插件神裝：從解決前端美感災難的「UI/UX Pro Max Skill」、對抗對話膨脹省 Token 的「Tokless」、把規格驅動開發流程化為超級能力的「Superpowers」、提升模型路由與生成速率的「agy-fast」、精準掌控 5 小時/每週配額的「Usage Monitor / Cockpit」、全自動掛機確認但嚴守三大高危紅線的「Auto Accept」，到一站式繁簡介面漢化的「Chinese Localization」。內含痛點選配器（建議嚴選 3～4 套切勿貪多全裝）、SVG 速查表與完整時間軸逐字稿。",
+    "webUrl": "AI工具/Google_Antigravity_7_skill.html",
+    "flowImage": [
+      "images_src/ok/20261202_antigravity_7_skills_arch.png"
+    ],
+    "objective": "1. 掌握「Google Antigravity 生態系統擴充觀念」：了解 Skill（提示詞與能力包）與 IDE 插件（功能與介面增強）的分工差異。\n2. 學會解決四大開發痛點之開源神裝：\n   • 視覺美感痛點：ui-ux-pro-max-skill\n   • Token 爆表痛點：Tokless\n   • 複雜架構與需求發散痛點：Superpowers\n   • 回應速率與額度未知痛點：agy-fast 與 Usage Monitor / Cockpit\n3. 嚴格遵守「Auto-Accept 自動掛機」的三大不可碰高危紅線（生產環境資料庫、不可逆刪除指令、敏感憑證/金鑰寫入）。\n4. 建立「精準選配 3～4 套神裝」的避坑原則：避免同時掛載過多重複 Skill 造成系統提示詞（System Prompt）衝突、記憶混淆與上下文空間浪費。",
+    "tutorialSteps": [
+      {
+        "step": "1. 裝備一 & 二：介面美感與 Token 瘦身 —— ui-ux-pro-max-skill & Tokless",
+        "description": "• ui-ux-pro-max-skill：內建數十套專業 Design System（Tailwind 調色盤、排版字體、間距與動效規範），告別傳統 AI 寫出的千篇一律藍紫漸層風格。\n• Tokless：透過聰明過濾與上下文壓縮機制，清除冗餘工具日誌與無效對話雜訊，大幅延長單次 Session 的有效記憶體並節省 API 額度。"
+      },
+      {
+        "step": "2. 裝備三 & 四：工程架構紀律與極速調度 —— Superpowers & agy-fast",
+        "description": "• Superpowers：為 Agent 注入「頭腦風暴 ➔ Spec 鎖死 ➔ TDD 測試驅動 ➔ 子代理檢驗」的完整軟體工程紀律，徹底根治 AI 隨意亂改代碼的通病。\n• agy-fast：針對模型連線路由與上下文檢索進行加速優化，顯著降低首字延遲與工具調用開銷。"
+      },
+      {
+        "step": "3. 裝備五 & 六：額度儀表板與自動掛機 —— Usage Monitor (Cockpit) & Auto Accept",
+        "description": "• Usage Monitor / Cockpit：在編輯器狀態列即時顯示 Gemini / Claude / GPT 的 5 小時滾動限額與每週配額重置倒數，防範關鍵時刻突然撞牆斷線。\n• Auto Accept：實現長時間無人值守連續開發；務必搭配安全白名單，嚴禁在未隔離環境放行 DROP/DELETE 或強制推送 git push -f 等不可逆高危指令。"
+      },
+      {
+        "step": "4. 裝備七：介面中文化與「3～4 神裝」選配鐵律",
+        "description": "• Chinese Localization / zh-launcher：完整漢化 Antigravity 操作介面與設定選項，降低上手門檻。\n• 避坑黃金鐵律：千萬不要把所有 Skill 一次全裝！Excessive Skills 會互相搶奪上下文注意力並增加延遲。請依當下專案痛點，精選 3～4 套最切題的神裝即可發揮最大戰力。"
+      }
+    ],
+    "applications": [
+      {
+        "scenario": "智慧工廠戰情室與全端看板快速打樣",
+        "icon": "fa-solid fa-palette",
+        "description": "掛載 ui-ux-pro-max-skill + Superpowers，讓 Antigravity 在 15 分鐘內自主產出具備專業工業設計美感與完整響應式佈局的 Web 戰情室。"
+      },
+      {
+        "scenario": "長時數大型程式碼重構與配額控管",
+        "icon": "fa-solid fa-gauge-high",
+        "description": "結合 Tokless 壓縮上下文與 Usage Monitor 監控面板，在保證複雜重構不失憶的同時，精確控管 Gemini / Claude 的滾動速率限制。"
+      },
+      {
+        "scenario": "企業內部安全沙箱自動化掛機測試",
+        "icon": "fa-solid fa-shield-halved",
+        "description": "於獨立開發分支或 Docker 隔離沙箱中開啟 Auto Accept 搭配安全黑名單規則，完成夜間自動寫測試與自我修復。"
+      }
+    ],
+    "aiPrompt": "你是一位精通 Google Antigravity 開源生態系的資深工程師。\n請根據「Antigravity 7 大開源神裝（ui-ux-pro-max-skill, Tokless, Superpowers, agy-fast, Usage Monitor/Cockpit, Auto Accept, Chinese Localization）」的選配原則，為我的專案規劃專屬裝配方案：\n\n【我的專案情境】：\n- 開發目標：打造結合 Node-RED 與 C# 的機電產線即時監控 Web 儀表板\n- 目前痛點：寫出來的介面很醜像簡陋表單、對話聊太久就開始失憶亂改其他檔案、擔心半夜自動執行時誤刪本地測試資料庫\n\n【請回答以下規劃】：\n1. 從 7 大神裝中為我挑選最適合的 3～4 套組合，並說明為何不建議全部安裝。\n2. 針對「防範誤刪資料庫」的需求，給出使用 Auto Accept 時必須設定的安全邊界與指令黑名單規則。",
+    "references": [
+      {
+        "title": "Google 反重力（Antigravity）7 大必裝開源 Skill 與插件（互動攻略與時間軸逐字稿）",
+        "url": "AI工具/Google_Antigravity_7_skill.html"
+      },
+      {
+        "title": "ui-ux-pro-max-skill (專業設計系統 Skill)",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+      },
+      {
+        "title": "Superpowers (工程師全套工作流 Skill)",
+        "url": "https://github.com/obra/superpowers"
+      },
+      {
+        "title": "Tokless (Token 壓縮與上下文瘦身)",
+        "url": "https://github.com/daoif/tokless"
+      },
+      {
+        "title": "vscode-antigravity-cockpit (額度監控駕駛艙)",
+        "url": "https://github.com/jlcodes99/vscode-antigravity-cockpit"
+      }
+    ]
   }
 ];
+
 if (typeof window !== "undefined") {
   window.INITIAL_AI_TOOLS_DATA = INITIAL_AI_TOOLS_DATA;
 }

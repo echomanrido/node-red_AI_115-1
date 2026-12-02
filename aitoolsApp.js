@@ -206,6 +206,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const slashCommandsStep = tool.id === 'tool-antigravity-10-slash-commands';
     const slashCommandsImgUrl = 'images_src/ok/20261201_antigravity_10_slash_commands_arch.png';
 
+    // 檢查是否有獨立的 7 大開源神裝 Skill & 插件特寫
+    const sevenSkillsStep = tool.id === 'tool-antigravity-7-skills';
+    const sevenSkillsImgUrl = 'images_src/ok/20261202_antigravity_7_skills_arch.png';
+
     let turboHighlightHtml = '';
     if (turboStep) {
       turboHighlightHtml = `
@@ -750,6 +754,74 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
 
+    let sevenSkillsHighlightHtml = '';
+    if (sevenSkillsStep) {
+      sevenSkillsHighlightHtml = `
+        <!-- (2.575) 核心特寫：Google Antigravity 7 大必裝開源 Skill & 插件神裝 -->
+        <section class="section-card" style="border: 2px solid #6366f1; background: linear-gradient(145deg, rgba(99, 102, 241, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(99, 102, 241, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #818cf8; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-puzzle-piece" style="color: #818cf8; font-size: 1.2rem;"></i>
+              <span>Google Antigravity 7 大必裝開源 Skill 與插件神裝速覽</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(99, 102, 241, 0.2); color: #c7d2fe; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(99, 102, 241, 0.4);">
+              <i class="fa-solid fa-shield-halved"></i> 嚴選 3～4 套裝配 · 忌貪多全裝
+            </span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <!-- 獨立圖片框 -->
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(99, 102, 241, 0.4); background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${sevenSkillsImgUrl}" alt="Google Antigravity 7 大開源神裝 SVG 速查表" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" onerror="this.src='https://via.placeholder.com/600x300?text=7+Skills+Overview'" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視「反重力 7 大開源神裝」全景速查圖
+              </div>
+            </div>
+
+            <!-- 裝備分類速覽框 -->
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(236, 72, 153, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #ec4899;">
+                <div style="font-weight: 700; color: #f472b6; font-size: 0.88rem; margin-bottom: 2px;">
+                  🎨 介面美感 &amp; 省流雙雄：<code style="background:rgba(236,72,153,0.18); padding:1px 5px; border-radius:4px; color:#fbcfe8;">ui-ux-pro-max</code> + <code style="background:rgba(236,72,153,0.18); padding:1px 5px; border-radius:4px; color:#fbcfe8;">Tokless</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">導入專業設計系統告別千篇一律藍紫漸層，並清除冗餘雜訊大幅延長有效 Token 記憶。</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #06b6d4;">
+                <div style="font-weight: 700; color: #67e8f9; font-size: 0.88rem; margin-bottom: 2px;">
+                  ⚡ 架構紀律 &amp; 速率優化：<code style="background:rgba(6,182,212,0.18); padding:1px 5px; border-radius:4px; color:#a5f3fc;">Superpowers</code> + <code style="background:rgba(6,182,212,0.18); padding:1px 5px; border-radius:4px; color:#a5f3fc;">agy-fast</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">注入 Spec 鎖死與 TDD 工程規範防止亂改代碼，並最佳化模型連線與工具調用延遲。</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #f59e0b;">
+                <div style="font-weight: 700; color: #fde68a; font-size: 0.88rem; margin-bottom: 2px;">
+                  📊 額度監控 &amp; 安全掛機：<code style="background:rgba(245,158,11,0.18); padding:1px 5px; border-radius:4px; color:#fef08a;">Cockpit</code> + <code style="background:rgba(245,158,11,0.18); padding:1px 5px; border-radius:4px; color:#fef08a;">Auto Accept</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">即時掌握 5 小時與每週滾動配額；開啟自動掛機時嚴禁放行刪除資料庫或強制推送等高危指令。</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #10b981;">
+                <div style="font-weight: 700; color: #6ee7b7; font-size: 0.88rem; margin-bottom: 2px;">
+                  🌐 一站式中文化：<code style="background:rgba(16,185,129,0.18); padding:1px 5px; border-radius:4px; color:#a7f3d0;">Chinese Localization</code>
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">繁簡中文介面一鍵漢化；記住原則：依需求挑選 3～4 套即可，過多 Skill 會互相搶奪注意力！</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 獨立按鈕直達互動工作台 -->
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google_Antigravity_7_skill.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4); font-size: 0.92rem; transition: transform 0.2s ease;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「反重力 7 大開源神裝」痛點選配器與完整時間軸攻略</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
     let usageHighlightHtml = '';
     if (usageStep) {
       usageHighlightHtml = `
@@ -816,7 +888,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tool.flowImage) {
       const rawImages = Array.isArray(tool.flowImage) ? tool.flowImage : [tool.flowImage];
       // 若已有獨立展示特寫圖片，則在頂部通用畫廊中過濾掉，避免重複
-      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch'));
+      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch') && !url.includes('20261202_antigravity_7_skills_arch'));
 
       if (images.length > 0) {
         const imgCardsHtml = images.map((imgUrl, index) => `
@@ -880,6 +952,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <!-- (2.57) 獨立設定專區框框：10 大神級斜線指令 -->
       ${slashCommandsHighlightHtml}
+
+      <!-- (2.575) 獨立設定專區框框：7 大開源神裝 Skill & 插件 -->
+      ${sevenSkillsHighlightHtml}
 
       <!-- (2.58) 獨立設定專區框框：Manus Database -->
       ${manusDatabaseHighlightHtml}
