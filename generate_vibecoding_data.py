@@ -2626,6 +2626,90 @@ unit_dhh_linux_ai_agent = {
     ]
 }
 
+
+# 軟體工程新單元 3：水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答 (完整版)
+unit_waterball_sdd_tdd_bdd_ddd = {
+    "id": "vibe-waterball-sdd-tdd-bdd-ddd",
+    "labNumber": "11",
+    "title": "水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答",
+    "shortTitle": "水球×JW：規格、驗收與 SDD/TDD/BDD/DDD (完整版)",
+    "category": "軟體工程",
+    "date": "2026-12-02",
+    "summary": "水球軟體學院（水球潘）× 外商前端主管 JW 深度直播講座完整互動教材！在 AI 時代下，全面拆解工程師如何透過「上下游思維」建立不可替代的護城河。完整收錄：SDD、TDD、BDD、DDD 本質剖析（拆解 LLM 注意力）、Kano Model 與產品生命週期選型決策器、Evaluator Skill 雙模型審查、Shared Context 認知超前與完整 01:07:55 時間軸逐字稿。",
+    "flowTitle": "水球潘 × JW 軟工護城河與 LLM 注意力拆解完整架構",
+    "resultTitle": "水球×JW 直播完整版互動解析、決策模擬器與時間軸逐字稿",
+    "flowImage": make_svg_diagram(
+        "水球×JW 軟工護城河與四D注意力拆解",
+        "上游技術決策 -> SDD/DDD 規格與統一語言 -> TDD/BDD 拆解 LLM 注意力 -> Evaluator 雙模型審查",
+        [
+            {"num": "WB-1", "title": "上下游思維", "sub": "掌控最上游高稀缺技術決策", "tag": "Value Shift"},
+            {"num": "WB-2", "title": "四 D 拆解", "sub": "SDD/TDD/BDD/DDD 控注意力", "tag": "Decompose"},
+            {"num": "WB-3", "title": "週期×Kano", "sub": "Vibe Coding vs AI-BDD 選型", "tag": "Decision"},
+            {"num": "WB-4", "title": "雙模型審查", "sub": "Evaluator Skill 切除架構腫瘤", "tag": "Review"},
+            {"num": "WB-5", "title": "認知超前", "sub": "Shared Context 打破穀倉效應", "tag": "Alignment"}
+        ],
+        loop_label="水球軟體學院 × 錢端工程師 JW：從規格邊界、驗收標準到團隊共識的全方位 AI 工程指南",
+        accent="#2563eb"
+    ),
+    "resultImage": "Vibe Coding/01.軟體工程/水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
+    "slideUrl": "Vibe Coding/01.軟體工程/水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
+    "objective": "1. 深入理解水球潘與 JW 提出的「AI 海嘯上下游思維」，鎖定高稀缺性的技術決策與規格定義能力。\n2. 掌握 SDD、TDD、BDD、DDD 如何協同運作，將複雜系統拆解為 LLM 注意力可精準負荷的單元。\n3. 學會使用互動決策器（產品生命週期 × Kano Model）判斷何時快速 Vibe Coding、何時嚴謹執行 AI-BDD。\n4. 實踐 Evaluator Skill 架構體檢與 Shared Context 團隊對齊，確保企業導入 AI 開發的真實成效。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 掌握上下游價值轉移 — 分清產碼勞務與複雜技術決策",
+            "description": "了解在 AI 產碼成本歸零後，工程師如何站在需求與架構的最上游掌握主導權。"
+        },
+        {
+            "step": "步驟 2: 深入四大 D 方法論 — SDD、TDD、BDD、DDD 的互補與落地",
+            "description": "學習用 SDD 定義規格、BDD 鎖定驗收行為、TDD 保護邏輯、DDD 對齊領域統一語言。"
+        },
+        {
+            "step": "步驟 3: 演練週期 × Kano Model 選型與 Evaluator Skill 審查",
+            "description": "根據產品階段動態調整工程嚴謹度，並運用雙模型審查機制及早切除架構腫瘤。"
+        },
+        {
+            "step": "步驟 4: 研讀 01:07:55 完整時間軸逐字稿與企業落地問答",
+            "description": "搭配時間軸逐字稿與關鍵字搜尋，掌握如何說服團隊與主管導入 AI 軟體工程。"
+        }
+    ],
+    "promptTemplate": "你是一位結合水球潘軟體工程思維與外商前端架構經驗的 AI 開發教練。\n請幫我針對以下開發任務設計一套「四 D（SDD/DDD/BDD/TDD）與 Evaluator 審查」工作流：\n【任務描述】：（請填寫你的功能模組，例如：設備異常工單派發與簽核系統）\n請輸出：\n1. 【DDD 統一語言詞彙表】：定義核心領域名詞與邊界，避免團隊與 AI 認知落差。\n2. 【SDD 規格與 Kano 定位】：確認本功能屬於基本必備還是亮點探索，決定開發嚴謹度。\n3. 【BDD 驗收標準】：列出 3 個關鍵 Given-When-Then 測試案例。\n4. 【Evaluator 審查準則】：在 AI 完成產碼後，用來檢查是否出現架構腫瘤的關鍵指標。",
+    "codeSnippet": {
+        "language": "markdown",
+        "code": "# Agent Skill 審查指令範例 (Evaluator Skill)\n## 角色：資深架構審查員（不負責寫新功能，只負責切除架構腫瘤）\n1. 檢查所有新生成的模組是否違反單一職責原則（SRP）\n2. 確認領域詞彙（DDD Ubiquitous Language）與 Shared Context 文件完全一致\n3. 驗證是否每一項 Given-When-Then 驗收標準都有對應的自動化測試覆蓋"
+    },
+    "references": [
+        {
+            "title": "水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答 (完整版互動頁)",
+            "url": "Vibe Coding/01.軟體工程/水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
+            "bgColor": "rgba(37, 99, 235, 0.15)",
+            "borderColor": "rgba(37, 99, 235, 0.6)",
+            "color": "#60a5fa",
+            "icon": "fa-solid fa-chalkboard-user",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "YouTube 官方直播原片：水球軟體學院 × 錢端工程師 JW",
+            "url": "https://www.youtube.com/watch?v=mNQNKLhQp6E"
+        },
+        {
+            "title": "Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證",
+            "url": "Vibe Coding/01.軟體工程/Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-building",
+            "scenario": "企業團隊導入 AI 輔助開發與 Shared Context 落地",
+            "description": "建立全團隊共享的領域知識文件與統一語言，讓不同工程師與 AI Agent 在同一認知基準上高效協作。"
+        },
+        {
+            "icon": "fa-solid fa-stethoscope",
+            "scenario": "雙模型 Evaluator Code Review 與技術債預防",
+            "description": "用獨立審查模型定期掃描 AI 產碼，在架構腐化初期即刻重構，防止系統變成無法維護的巨石。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -2637,6 +2721,7 @@ vibe_labs = [
     unit_07_google,
     unit_value_shift_spec_arch_verify,
     unit_engineer_skills_sdd_tdd_bdd_ddd,
+    unit_waterball_sdd_tdd_bdd_ddd,
     unit_08_uml_blueprint,
     unit_09_uml_advanced,
     unit_10_openspec,

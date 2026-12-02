@@ -931,8 +931,77 @@ window.INITIAL_VIBE_DATA = [
     ]
   },
   {
-    "id": "vibe-uml-blueprint",
+    "id": "vibe-waterball-sdd-tdd-bdd-ddd",
     "labNumber": "11",
+    "title": "水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答",
+    "shortTitle": "水球×JW：規格、驗收與 SDD/TDD/BDD/DDD (完整版)",
+    "category": "軟體工程",
+    "date": "2026-12-02",
+    "summary": "水球軟體學院（水球潘）× 外商前端主管 JW 深度直播講座完整互動教材！在 AI 時代下，全面拆解工程師如何透過「上下游思維」建立不可替代的護城河。完整收錄：SDD、TDD、BDD、DDD 本質剖析（拆解 LLM 注意力）、Kano Model 與產品生命週期選型決策器、Evaluator Skill 雙模型審查、Shared Context 認知超前與完整 01:07:55 時間軸逐字稿。",
+    "flowTitle": "水球潘 × JW 軟工護城河與 LLM 注意力拆解完整架構",
+    "resultTitle": "水球×JW 直播完整版互動解析、決策模擬器與時間軸逐字稿",
+    "flowImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzBiMTUyMiAwJSwgIzBkMjIyOSAxMDAlKTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgU2Vnb2UgVUksIE5vdG8gU2FucyBUQywgc2Fucy1zZXJpZjsiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkQmFyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNTYzZWIiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI2IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAgNSBMIDAgOSB6IiBmaWxsPSIjMjU2M2ViIi8+CiAgICA8L21hcmtlcj4KICAgIDxmaWx0ZXIgaWQ9ImNhcmRHbG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTSAzMCAwIEwgMCAwIDAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPC9wYXR0ZXJuPgogIDxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgogIDxyZWN0IHg9IjI1IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iMjgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dyYWRCYXIpIi8+CiAgPHRleHQgeD0iMzgiIHk9IjQyIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+5rC055CDw5dKVyDou5/lt6Xorbfln47msrPoiIflm5tE5rOo5oSP5Yqb5ouG6KejPC90ZXh0PgogIDx0ZXh0IHg9IjM4IiB5PSI2MCIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSIxMSI+5LiK5ri45oqA6KGT5rG6562WIC0mZ3Q7IFNERC9EREQg6KaP5qC86IiH57Wx5LiA6Kqe6KiAIC0mZ3Q7IFRERC9CREQg5ouG6KejIExMTSDms6jmhI/lipsgLSZndDsgRXZhbHVhdG9yIOmbmeaooeWei+WvqeafpTwvdGV4dD4KICA8cmVjdCB4PSIyNSIgeT0iODAiIHdpZHRoPSI2NzAiIGhlaWdodD0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA4KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMjU2M2ViIi8+CiAgICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjU2IiB5PSIxNDAiIGZpbGw9IiMyNTYzZWIiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5XQi0xPC90ZXh0PgogICAgPHJlY3QgeD0iMTAyIiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjEyMyIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VmFsdWUgU2hpZnQ8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+5LiK5LiL5ri45oCd57atPC90ZXh0PgogICAgPHRleHQgeD0iNDYiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPuaOjOaOp+acgOS4iua4uOmrmOeogOe8uuaKgOihk+axuuetljwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSAxNTMgMTYwIEwgMTY1IDE2MCIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjE2OCIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjE2OCIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMjU2M2ViIi8+CiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSIxOTAiIHk9IjE0MCIgZmlsbD0iIzI1NjNlYiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPldCLTI8L3RleHQ+CiAgICA8cmVjdCB4PSIyMzYiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iMjU3IiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EZWNvbXBvc2U8L3RleHQ+CiAgICA8dGV4dCB4PSIxODAiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPuWbmyBEIOaLhuinozwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4MCIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+U0REL1RERC9CREQvREQ8L3RleHQ+CiAgICA8dGV4dCB4PSIxODAiIHk9IjIwMCIgZmlsbD0iIzY0NzQ4YiIgZm9udC1zaXplPSI4LjUiPkQg5o6n5rOo5oSP5YqbPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDI4NyAxNjAgTCAyOTkgMTYwIiBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iMzAyIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iMzAyIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMyNTYzZWIiLz4KICAgIDxjaXJjbGUgY3g9IjMyNCIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjMyNCIgeT0iMTQwIiBmaWxsPSIjMjU2M2ViIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+V0ItMzwvdGV4dD4KICAgIDxyZWN0IHg9IjM3MCIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSIzOTEiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRlY2lzaW9uPC90ZXh0PgogICAgPHRleHQgeD0iMzE0IiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj7pgLHmnJ/Dl0thbm88L3RleHQ+CiAgICA8dGV4dCB4PSIzMTQiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPlZpYmUgQ29kaW5nIHZzPC90ZXh0PgogICAgPHRleHQgeD0iMzE0IiB5PSIyMDAiIGZpbGw9IiM2NDc0OGIiIGZvbnQtc2l6ZT0iOC41Ij4gQUktQkREIOmBuOWeizwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA0MjEgMTYwIEwgNDMzIDE2MCIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjQzNiIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjQzNiIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMjU2M2ViIi8+CiAgICA8Y2lyY2xlIGN4PSI0NTgiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI0NTgiIHk9IjE0MCIgZmlsbD0iIzI1NjNlYiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPldCLTQ8L3RleHQ+CiAgICA8cmVjdCB4PSI1MDQiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iNTI1IiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SZXZpZXc8L3RleHQ+CiAgICA8dGV4dCB4PSI0NDgiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPumbmeaooeWei+WvqeafpTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0OCIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+RXZhbHVhdG9yIFNraWw8L3RleHQ+CiAgICA8dGV4dCB4PSI0NDgiIHk9IjIwMCIgZmlsbD0iIzY0NzQ4YiIgZm9udC1zaXplPSI4LjUiPmwg5YiH6Zmk5p625qeL6IWr55ikPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDU1NSAxNjAgTCA1NjcgMTYwIiBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iNTcwIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iNTcwIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMyNTYzZWIiLz4KICAgIDxjaXJjbGUgY3g9IjU5MiIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjU5MiIgeT0iMTQwIiBmaWxsPSIjMjU2M2ViIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+V0ItNTwvdGV4dD4KICAgIDxyZWN0IHg9IjYzOCIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSI2NTkiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFsaWdubWVudDwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4MiIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+6KqN55+l6LaF5YmNPC90ZXh0PgogICAgPHRleHQgeD0iNTgyIiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij5TaGFyZWQgQ29udGV4dDwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4MiIgeT0iMjAwIiBmaWxsPSIjNjQ3NDhiIiBmb250LXNpemU9IjguNSI+IOaJk+egtOepgOWAieaViOaHiTwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA2MjggMjE4IEMgNjI4IDI2NSwgOTIgMjY1LCA5MiAyMTgiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzNjAiIHk9IjI2MCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjUwMCI+5rC055CD6Luf6auU5a246ZmiIMOXIOmMouerr+W3peeoi+W4qyBKV++8muW+nuimj+agvOmCiueVjOOAgempl+aUtuaomea6luWIsOWcmOmaiuWFseitmOeahOWFqOaWueS9jSBBSSDlt6XnqIvmjIfljZc8L3RleHQ+Cjwvc3ZnPg==",
+    "resultImage": "Vibe Coding/01.軟體工程/水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
+    "slideUrl": "Vibe Coding/01.軟體工程/水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
+    "objective": "1. 深入理解水球潘與 JW 提出的「AI 海嘯上下游思維」，鎖定高稀缺性的技術決策與規格定義能力。\n2. 掌握 SDD、TDD、BDD、DDD 如何協同運作，將複雜系統拆解為 LLM 注意力可精準負荷的單元。\n3. 學會使用互動決策器（產品生命週期 × Kano Model）判斷何時快速 Vibe Coding、何時嚴謹執行 AI-BDD。\n4. 實踐 Evaluator Skill 架構體檢與 Shared Context 團隊對齊，確保企業導入 AI 開發的真實成效。",
+    "tutorialSteps": [
+      {
+        "step": "步驟 1: 掌握上下游價值轉移 — 分清產碼勞務與複雜技術決策",
+        "description": "了解在 AI 產碼成本歸零後，工程師如何站在需求與架構的最上游掌握主導權。"
+      },
+      {
+        "step": "步驟 2: 深入四大 D 方法論 — SDD、TDD、BDD、DDD 的互補與落地",
+        "description": "學習用 SDD 定義規格、BDD 鎖定驗收行為、TDD 保護邏輯、DDD 對齊領域統一語言。"
+      },
+      {
+        "step": "步驟 3: 演練週期 × Kano Model 選型與 Evaluator Skill 審查",
+        "description": "根據產品階段動態調整工程嚴謹度，並運用雙模型審查機制及早切除架構腫瘤。"
+      },
+      {
+        "step": "步驟 4: 研讀 01:07:55 完整時間軸逐字稿與企業落地問答",
+        "description": "搭配時間軸逐字稿與關鍵字搜尋，掌握如何說服團隊與主管導入 AI 軟體工程。"
+      }
+    ],
+    "promptTemplate": "你是一位結合水球潘軟體工程思維與外商前端架構經驗的 AI 開發教練。\n請幫我針對以下開發任務設計一套「四 D（SDD/DDD/BDD/TDD）與 Evaluator 審查」工作流：\n【任務描述】：（請填寫你的功能模組，例如：設備異常工單派發與簽核系統）\n請輸出：\n1. 【DDD 統一語言詞彙表】：定義核心領域名詞與邊界，避免團隊與 AI 認知落差。\n2. 【SDD 規格與 Kano 定位】：確認本功能屬於基本必備還是亮點探索，決定開發嚴謹度。\n3. 【BDD 驗收標準】：列出 3 個關鍵 Given-When-Then 測試案例。\n4. 【Evaluator 審查準則】：在 AI 完成產碼後，用來檢查是否出現架構腫瘤的關鍵指標。",
+    "codeSnippet": {
+      "language": "markdown",
+      "code": "# Agent Skill 審查指令範例 (Evaluator Skill)\n## 角色：資深架構審查員（不負責寫新功能，只負責切除架構腫瘤）\n1. 檢查所有新生成的模組是否違反單一職責原則（SRP）\n2. 確認領域詞彙（DDD Ubiquitous Language）與 Shared Context 文件完全一致\n3. 驗證是否每一項 Given-When-Then 驗收標準都有對應的自動化測試覆蓋"
+    },
+    "references": [
+      {
+        "title": "水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答 (完整版互動頁)",
+        "url": "Vibe Coding/01.軟體工程/水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
+        "bgColor": "rgba(37, 99, 235, 0.15)",
+        "borderColor": "rgba(37, 99, 235, 0.6)",
+        "color": "#60a5fa",
+        "icon": "fa-solid fa-chalkboard-user",
+        "badge": "本單元專題"
+      },
+      {
+        "title": "YouTube 官方直播原片：水球軟體學院 × 錢端工程師 JW",
+        "url": "https://www.youtube.com/watch?v=mNQNKLhQp6E"
+      },
+      {
+        "title": "Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證",
+        "url": "Vibe Coding/01.軟體工程/Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證.html"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-building",
+        "scenario": "企業團隊導入 AI 輔助開發與 Shared Context 落地",
+        "description": "建立全團隊共享的領域知識文件與統一語言，讓不同工程師與 AI Agent 在同一認知基準上高效協作。"
+      },
+      {
+        "icon": "fa-solid fa-stethoscope",
+        "scenario": "雙模型 Evaluator Code Review 與技術債預防",
+        "description": "用獨立審查模型定期掃描 AI 產碼，在架構腐化初期即刻重構，防止系統變成無法維護的巨石。"
+      }
+    ]
+  },
+  {
+    "id": "vibe-uml-blueprint",
+    "labNumber": "12",
     "title": "軟體工程：Vibe Coding × UML (一)：以 UML 藍圖鎖定架構，釋放 AI 創意",
     "shortTitle": "Vibe Coding × UML (一)：藍圖架構",
     "category": "軟體工程",
@@ -997,7 +1066,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-uml-14-types",
-    "labNumber": "12",
+    "labNumber": "13",
     "title": "軟體工程：Vibe Coding × UML (二)：14 種圖表全覽與規範 AI 的程式靈魂",
     "shortTitle": "Vibe Coding × UML (二)：14種圖表全覽",
     "category": "軟體工程",
@@ -1062,7 +1131,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-openspec",
-    "labNumber": "13",
+    "labNumber": "14",
     "title": "OpenSpec (opsx)：AI 規格驅動開發 (Spec-Driven Development) 指南",
     "shortTitle": "OpenSpec 規格驅動開發",
     "category": "Skills(技能)",
@@ -1130,7 +1199,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-opsx-lifecycle",
-    "labNumber": "14",
+    "labNumber": "15",
     "title": "OpenSpec SDD 軟體開發生命週期指南：5大核心指令與檔案生成全解析",
     "shortTitle": "OpenSpec 生命週期與檔案全解析",
     "category": "Skills(技能)",
@@ -1198,7 +1267,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-superpowers",
-    "labNumber": "15",
+    "labNumber": "16",
     "title": "Superpowers 軟體工程 Agent 工作流規範：14 大核心 Skills 與 TDD 實戰指南",
     "shortTitle": "Superpowers Agent 工作流規範",
     "category": "Skills(技能)",
@@ -1266,7 +1335,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-reverse-engineering-traditional",
-    "labNumber": "16",
+    "labNumber": "17",
     "title": "傳統逆向工程與核心工具解析：Detect It Easy、IDA Pro 與 Ghidra 實戰指南",
     "shortTitle": "傳統逆向工具 (DIE/IDA/Ghidra)",
     "category": "其他",
@@ -1335,7 +1404,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-reverse-engineering-rea",
-    "labNumber": "17",
+    "labNumber": "18",
     "title": "REA (Reverse Engineer Anything)：AI 智能體逆向工程協議與實戰指南",
     "shortTitle": "REA AI 智能體逆向工程",
     "category": "其他",
@@ -1400,7 +1469,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-team-dev-guide",
-    "labNumber": "18",
+    "labNumber": "19",
     "title": "AI Coding 新時代的團隊開發：從個人用 AI 到 AI-Native 組織 (實戰教學指南)",
     "shortTitle": "AI Coding 團隊開發實戰教學指南",
     "category": "其他",
@@ -1469,7 +1538,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-team-dev-transcript",
-    "labNumber": "19",
+    "labNumber": "20",
     "title": "AI Coding 新時代的團隊開發：陳宜昌 YC 演講時間軸與完整逐字稿",
     "shortTitle": "團隊開發演講逐字稿時間軸",
     "category": "其他",
@@ -1534,7 +1603,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-team-dev-transcript-01",
-    "labNumber": "20",
+    "labNumber": "21",
     "title": "AI Coding 新時代的團隊開發：陳宜昌 YC 演講完整精校逐字稿與互動解析",
     "shortTitle": "演講精校逐字稿與互動解析",
     "category": "其他",
@@ -1603,7 +1672,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-ost-canvas",
-    "labNumber": "21",
+    "labNumber": "22",
     "title": "不再迷航於 AI 代碼海：用 OST (機會解決方案樹) 定舵，以 Vibe Coding 揚帆",
     "shortTitle": "OST 定舵 × Vibe Coding 揚帆",
     "category": "其他",
@@ -1672,7 +1741,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-modern-web-guidance",
-    "labNumber": "22",
+    "labNumber": "23",
     "title": "AI 寫的網頁過得了幾項檢查？Google 實測Modern Web Guidance 1.0，通過率從 53% 到 92%",
     "shortTitle": "Google 實測 Modern Web Guidance 1.0",
     "category": "其他",
@@ -1746,7 +1815,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-legendary-engineers-ai",
-    "labNumber": "23",
+    "labNumber": "24",
     "title": "5 位當代軟體開發傳奇人物，怎麼看 AI 寫程式？",
     "shortTitle": "5 位軟體傳奇大師，怎麼看 AI 寫程式",
     "category": "其他",
@@ -1816,7 +1885,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-dhh-linux-ai-agent",
-    "labNumber": "24",
+    "labNumber": "25",
     "title": "DHH 談 AI Agent 時代：為滑鼠設計 40 年的系統已過時，Linux 三大難題反成 AI 最愛",
     "shortTitle": "DHH 談 AI Agent 時代作業系統與 Linux 逆襲",
     "category": "其他",
@@ -1890,7 +1959,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-git-kelly",
-    "labNumber": "25",
+    "labNumber": "26",
     "title": "Vibe Coding 必學的版本控制：從零搞懂 Git！｜Kelly Tsai",
     "shortTitle": "從零搞懂 Git 版本控制",
     "category": "版本控管",
@@ -1963,7 +2032,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-github-nontech",
-    "labNumber": "26",
+    "labNumber": "27",
     "title": "給非技術人員的 Github 教學，Vibe Coding 必學的基礎技能",
     "shortTitle": "非技術人員的 GitHub 教學",
     "category": "版本控管",
@@ -2036,7 +2105,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-cicd-gary",
-    "labNumber": "27",
+    "labNumber": "28",
     "title": "用 AI 寫程式你得懂的 CI/CD？新手一支影片看懂 (自動化軟體工廠指南)",
     "shortTitle": "新手看懂 CI/CD 自動化工廠",
     "category": "版本控管",
