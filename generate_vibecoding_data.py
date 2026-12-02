@@ -2710,6 +2710,95 @@ unit_waterball_sdd_tdd_bdd_ddd = {
     ]
 }
 
+
+# 其他新單元 5：圖靈獎得主楊立昆：基本的寫程式已經死了，但資工比以前更重要
+unit_lecun_cs_more_important = {
+    "id": "vibe-lecun-cs-more-important",
+    "labNumber": "25",
+    "title": "圖靈獎得主楊立昆：基本的寫程式已經死了，但資工比以前更重要",
+    "shortTitle": "楊立昆：基本的寫程式已死，但資工更重要",
+    "category": "其他",
+    "subCategory": "AI 與資工未來觀",
+    "date": "2026-12-02",
+    "summary": "圖靈獎得主、卷積神經網路（CNN）發明人楊立昆（Yann LeCun）在新加坡南洋理工大學公開講座深度回應：「AI 都會寫程式了，還值不值得學資工？」他指出基礎的打字寫程式確實已逐漸過時，但依據經濟學「傑文斯悖論（Jevons Paradox）」，開發成本大幅下降反而會引爆更龐大的軟體需求！未來人類的核心價值將全面升級為「概念層與架構層的系統設計」。本單元包含傑文斯悖論互動模擬、歷史演進架構圖、寫程式 vs 資工對照與完整時間軸逐字稿。",
+    "flowTitle": "傑文斯悖論效應與「打字寫程式 ➔ 系統架構設計」價值躍遷圖",
+    "resultTitle": "楊立昆講座解析、傑文斯悖論模擬器與時間軸逐字稿工作台",
+    "flowImage": make_svg_diagram(
+        "楊立昆：AI 時代資工價值躍遷架構",
+        "AI 壓低基礎產碼成本 -> 傑文斯悖論引爆總需求 -> 釋放人類算力 -> 聚焦概念層與系統架構設計",
+        [
+            {"num": "CS-1", "title": "基礎產碼", "sub": "單純敲代碼已逐漸被取代", "tag": "Basic Coding"},
+            {"num": "CS-2", "title": "成本暴跌", "sub": "AI Agent 壓低開發門檻", "tag": "Cost Drop"},
+            {"num": "CS-3", "title": "傑文斯悖論", "sub": "需求不降反升大爆發", "tag": "Jevons"},
+            {"num": "CS-4", "title": "能力升級", "sub": "從語法記憶轉向系統思維", "tag": "Upgrade"},
+            {"num": "CS-5", "title": "資工本質", "sub": "掌握概念層與架構層設計", "tag": "CS Core"}
+        ],
+        loop_label="圖靈獎得主洞見：當每個工程師都有 AI 軍團，架構設計與資工基礎能力比以往任何時候都更關鍵",
+        accent="#2563eb"
+    ),
+    "resultImage": "Vibe Coding/03.其他/基本的寫程式已經死了，但資工比以前更重要.html",
+    "slideUrl": "Vibe Coding/03.其他/基本的寫程式已經死了，但資工比以前更重要.html",
+    "objective": "1. 區分「基礎寫程式（敲語法）」與「資訊工程（系統架構、演算法、資料結構與抽象設計）」的本質差異。\n2. 理解經濟學「傑文斯悖論（Jevons Paradox）」：為何技術效率提升不會消滅需求，反而創造更龐大的應用場景。\n3. 建立正確的 AI 時代學習路徑：善用 AI 處理語法實作，將精力投資在概念設計與系統整合。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 釐清焦慮源頭 — 楊立昆如何回應「AI 都會寫程式了還要學資工嗎？」",
+            "description": "了解語法層面的編碼勞務正在消亡，而系統層面的工程設計正迎來黃金時代。"
+        },
+        {
+            "step": "步驟 2: 體驗「傑文斯悖論」互動模擬器 — 探索效率與總需求的反向關聯",
+            "description": "從工業革命煤炭效率到 AI 產碼成本下降，觀察軟體系統總需求如何呈指數級成長。"
+        },
+        {
+            "step": "步驟 3: 瀏覽計算機歷史演進架構圖 — 從組合語言、高階語言到 AI 原生開發",
+            "description": "理解每一次抽象層級提高（彙編 -> C -> Python -> AI）都讓軟體工程師能解決更宏大的問題。"
+        },
+        {
+            "step": "步驟 4: 對照「基礎寫程式 vs 資訊工程」核心能力矩陣",
+            "description": "盤點自身技術棧，將學習重心轉移至系統邊界、資料流、安全性與高階架構能力。"
+        }
+    ],
+    "promptTemplate": "你是一位擁有二十年資工系教學經驗的架構教授（遵循楊立昆 Yann LeCun 的資工教育哲學）。\n請協助我針對以下學習或開發主題，規劃從「基礎寫程式」躍遷至「資訊工程系統設計」的訓練方案：\n【目前領域/專案】：（例如：Node-RED 智慧製造物聯網監控系統）\n請依序說明：\n1. 哪些「基礎寫程式」環節可以直接交給 AI（如 boilerplate、介面樣式、單純 CRUD）？\n2. 哪些「資工核心設計」必須由人類工程師親自掌控（如併發與競爭條件、通訊協定穩定性、狀態一致性、系統容錯）？\n3. 給出 3 個可以立刻用來鍛鍊「系統架構思維」的進階設計題。",
+    "codeSnippet": {
+        "language": "text",
+        "code": "# 資工抽象層演進與能力轉移對照\n1950s: 機器碼 / 組合語言  -> 人類記憶指令集位址\n1970s: C / 系統程式語言   -> 人類管理記憶體指標\n1990s: Python / Java / Web -> 人類專注商業邏輯與框架\n2026+: AI Agent / Vibe Coding -> 人類專注「概念層、系統架構與驗證契約」\n\n核心結論：抽象層越高，你越需要懂得底層資工原理來駕馭 AI！"
+    },
+    "references": [
+        {
+            "title": "圖靈獎得主楊立昆：基本的寫程式已經死了，但資工比以前更重要 (專屬互動頁面)",
+            "url": "Vibe Coding/03.其他/基本的寫程式已經死了，但資工比以前更重要.html",
+            "bgColor": "rgba(37, 99, 235, 0.15)",
+            "borderColor": "rgba(37, 99, 235, 0.6)",
+            "color": "#60a5fa",
+            "icon": "fa-solid fa-graduation-cap",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "YouTube 精華片段：AI 101 頻道 (kKyf6zSz6zk)",
+            "url": "https://www.youtube.com/watch?v=kKyf6zSz6zk"
+        },
+        {
+            "title": "YouTube 完整原版講座：NTU IAS (LYZCbAyssgw)",
+            "url": "https://www.youtube.com/watch?v=LYZCbAyssgw"
+        },
+        {
+            "title": "Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證",
+            "url": "Vibe Coding/01.軟體工程/Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-sitemap",
+            "scenario": "大型系統抽象邊界與架構規劃",
+            "description": "運用資工的模組化、關注點分離與複雜度分析知識，指導 AI 生成可維護的系統藍圖。"
+        },
+        {
+            "icon": "fa-solid fa-chart-line",
+            "scenario": "善用傑文斯悖論開啟新應用場景",
+            "description": "利用 AI 極低開發成本的優勢，將過去因人力昂貴而放棄的智慧自動化、客製化工具與微服務全面落地。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -2736,6 +2825,7 @@ vibe_labs = [
     unit_modern_web_guidance,
     unit_legendary_engineers_ai,
     unit_dhh_linux_ai_agent,
+    unit_lecun_cs_more_important,
     unit_20_git_kelly,
     unit_21_github_nontech,
     unit_22_cicd_gary
