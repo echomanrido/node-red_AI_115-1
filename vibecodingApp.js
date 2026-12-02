@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidebar = document.getElementById('sidebar');
   const sidebarOpenBtn = document.getElementById('sidebarOpenBtn');
   const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
 
   // Lightbox 元素
   const lightboxModal = document.getElementById('lightboxModal');
@@ -28,12 +29,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxClose = document.getElementById('lightboxClose');
   const toastContainer = document.getElementById('toastContainer');
 
+  function openSidebar() {
+    if (sidebar) sidebar.classList.add('open');
+    if (sidebarOverlay) sidebarOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    if (sidebar) sidebar.classList.remove('open');
+    if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
   if (sidebarOpenBtn) {
-    sidebarOpenBtn.addEventListener('click', () => sidebar.classList.add('open'));
+    sidebarOpenBtn.addEventListener('click', openSidebar);
   }
   if (sidebarCloseBtn) {
-    sidebarCloseBtn.addEventListener('click', () => sidebar.classList.remove('open'));
+    sidebarCloseBtn.addEventListener('click', closeSidebar);
   }
+  if (sidebarOverlay) {
+    sidebarOverlay.addEventListener('click', closeSidebar);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar && sidebar.classList.contains('open')) {
+      closeSidebar();
+    }
+  });
 
   // Toast 提示函數
   function showToast(message, icon = 'fa-solid fa-circle-check') {
@@ -367,6 +388,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 渲染主內容區
     renderLabContent(lab);
+
+    // 手機/平板模式下，選取單元後自動收合側邊選單抽屜
+    if (window.innerWidth <= 900) {
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     // 平滑滾動至頂部
     const mainContent = document.querySelector('.main-content');
