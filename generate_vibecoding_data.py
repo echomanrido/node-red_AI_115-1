@@ -2799,6 +2799,91 @@ unit_lecun_cs_more_important = {
     ]
 }
 
+
+# 其他新單元 6：AI 會寫程式了，工程師還要解什麼問題？(多 AI Agent 時代工程師的新藍圖)
+unit_multi_agent_blueprint = {
+    "id": "vibe-multi-agent-blueprint",
+    "labNumber": "27",
+    "title": "AI 會寫程式了，工程師還要解什麼問題？多 AI Agent 時代工程師的新藍圖",
+    "shortTitle": "多 AI Agent 時代工程師的新藍圖",
+    "category": "其他",
+    "subCategory": "AI Agent 基礎架構",
+    "date": "2026-12-02",
+    "summary": "解析 Anthropic 平台負責人 Katelyn Lesse 所提出的「多 AI Agent 時代工程師新藍圖」：AI 模型雖然越來越會寫程式，但世界敢不敢把治病、硬體設計等關鍵任務交給上千個日夜運作的 AI 代理，完全取決於工程師能否先鋪好「運算（Compute）、身分（Identity）、安全（Security）、煞車（Brake）」四大基礎設施！本單元包含四大基礎工程拆解、互動模擬與完整時間軸逐字稿。",
+    "flowTitle": "多 AI Agent 基礎設施工程藍圖：運算、身分、安全與煞車四大支柱",
+    "resultTitle": "多 AI Agent 新藍圖互動解析、模擬與時間軸逐字稿工作台",
+    "flowImage": make_svg_diagram(
+        "多 AI Agent 基礎設施四大工程難題",
+        "01 運算彈性調度 -> 02 非人類身分驗證 -> 03 沙盒權限隔離 -> 04 緊急熔斷煞車 -> 安心交付關鍵任務",
+        [
+            {"num": "INF-1", "title": "01 運算資源", "sub": "千級 Agent 併發調度與成本", "tag": "Compute"},
+            {"num": "INF-2", "title": "02 身分認證", "sub": "Agent 權限邊界與可追溯性", "tag": "Identity"},
+            {"num": "INF-3", "title": "03 安全防線", "sub": "防禦提示詞注入與橫向擴散", "tag": "Security"},
+            {"num": "INF-4", "title": "04 煞車機制", "sub": "失控迴圈監控與一鍵熔斷", "tag": "Circuit Break"},
+            {"num": "INF-5", "title": "系統交屋", "sub": "承載高風險真實世界任務", "tag": "Production"}
+        ],
+        loop_label="Anthropic 平台負責人洞見：寫程式交給 AI，鋪設運算、身分、安全與煞車四條基礎設施路交給工程師",
+        accent="#eab308"
+    ),
+    "resultImage": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html",
+    "slideUrl": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html",
+    "objective": "1. 看清在「AI 會寫程式」之後，軟體工程師真正不可替代的平台與基礎設施建造價值。\n2. 掌握多 AI Agent 規模化運行必解的四大工程難題：運算資源調度、機器身分識別、安全沙盒隔離與可觀測性煞車系統。\n3. 學會為自動化 Agent 系統設計權限最小化原則與強制熔斷機制，防止失控與資安風險擴散。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 重新定義工程師價值 — 從寫單機程式碼到鋪設 Multi-Agent 基礎設施",
+            "description": "了解為何上千個 AI 代理協同工作時，基礎設施的穩定性決定了系統能否落地。"
+        },
+        {
+            "step": "步驟 2: 拆解四大支柱 — 運算資源 (Compute) 與機器身分 (Identity)",
+            "description": "深入探討高併發沙盒開銷、Token/算力配額管控，以及非人類代理人的獨立憑證與審計。"
+        },
+        {
+            "step": "步驟 3: 構築防禦工事 — 安全隔離 (Security) 與緊急煞車 (Brake)",
+            "description": "剖析如何防堵惡意污染在 Agent 間橫向傳染，並建立異常花費與無窮迴圈的即時熔斷煞車。"
+        },
+        {
+            "step": "步驟 4: 系統交屋檢核與時間軸逐字稿研讀",
+            "description": "對照檢核清單與完整逐字稿，將基礎設施思維應用於自身 AI 自動化與工控系統開發。"
+        }
+    ],
+    "promptTemplate": "你是一位負責打造企業級 Multi-Agent 平台的資深基礎設施架構師（遵循 Anthropic 平台架構原則）。\n請針對我準備上線的多 AI Agent 自動化工作流，幫我設計「運算、身分、安全、煞車」四大防護網：\n【應用場景】：（例如：自動巡檢工廠 PLC 日誌並生成維修工單的多代理系統）\n請具體列出：\n1. 【運算調度】：如何控制併發 Agent 數量與單次執行超時限制？\n2. 【身分權限】：每個 Agent 應持有什麼等級的唯讀/寫入憑證（Identity & RBAC）？\n3. 【安全隔離】：如何隔離外部不可信資料（防止 Prompt Injection 污染其他 Agent）？\n4. 【煞車熔斷】：觸發什麼異常指標（例如重試次數、異常 API 呼叫、費用暴增）時必須立即強制停機？",
+    "codeSnippet": {
+        "language": "yaml",
+        "code": "# Multi-Agent 基礎設施防禦契約範例 (Compute / Identity / Security / Brake)\nagent_policy:\n  compute:\n    max_concurrent_workers: 8\n    execution_timeout_sec: 120\n  identity:\n    role: plc-log-analyzer\n    permissions: ['logs:read', 'ticket:create'] # 嚴格禁止設備控制寫入權限\n  security:\n    sandbox_network: isolated-vpc\n    sanitize_external_inputs: true\n  brake:\n    max_retries_per_task: 3\n    circuit_breaker_token_limit: 50000\n    on_anomaly: HALT_AND_NOTIFY_HUMAN"
+    },
+    "references": [
+        {
+            "title": "AI 會寫程式了，工程師還要解什麼問題？多 AI Agent 時代工程師的新藍圖 (專屬互動頁面)",
+            "url": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html",
+            "bgColor": "rgba(234, 179, 8, 0.15)",
+            "borderColor": "rgba(234, 179, 8, 0.6)",
+            "color": "#facc15",
+            "icon": "fa-solid fa-compass-drafting",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "YouTube 影片來源：Jerry_AI 工具X實作X新知 (leXX1dN9vPo)",
+            "url": "https://www.youtube.com/watch?v=leXX1dN9vPo"
+        },
+        {
+            "title": "DHH 談 AI Agent 時代：Linux 三大難題反成 AI 最愛 (單元 25)",
+            "url": "Vibe Coding/03.其他/DHH 談 AI Agent 時代：為滑鼠設計 40 年的系統已過時，Linux 三大難題反成 AI 最愛.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-shield-halved",
+            "scenario": "工業場域 AI Agent 授權與緊急停機安全設計",
+            "description": "在將 AI 代理引入產線排程或設備診斷時，透過最小權限身分與強制熔斷煞車確保不誤觸實體設備安全紅線。"
+        },
+        {
+            "icon": "fa-solid fa-server",
+            "scenario": "高併發 AI Coding Agent 團隊沙盒平台建置",
+            "description": "為企業內部多個開發 Agent 配置隔離容器、API 預算配額與操作審計軌跡，實現可信任的規模化協作。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -2826,6 +2911,7 @@ vibe_labs = [
     unit_legendary_engineers_ai,
     unit_dhh_linux_ai_agent,
     unit_lecun_cs_more_important,
+    unit_multi_agent_blueprint,
     unit_20_git_kelly,
     unit_21_github_nontech,
     unit_22_cicd_gary

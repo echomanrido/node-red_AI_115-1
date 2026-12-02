@@ -2032,8 +2032,78 @@ window.INITIAL_VIBE_DATA = [
     ]
   },
   {
-    "id": "vibe-git-kelly",
+    "id": "vibe-multi-agent-blueprint",
     "labNumber": "27",
+    "title": "AI 會寫程式了，工程師還要解什麼問題？多 AI Agent 時代工程師的新藍圖",
+    "shortTitle": "多 AI Agent 時代工程師的新藍圖",
+    "category": "其他",
+    "subCategory": "AI Agent 基礎架構",
+    "date": "2026-12-02",
+    "summary": "解析 Anthropic 平台負責人 Katelyn Lesse 所提出的「多 AI Agent 時代工程師新藍圖」：AI 模型雖然越來越會寫程式，但世界敢不敢把治病、硬體設計等關鍵任務交給上千個日夜運作的 AI 代理，完全取決於工程師能否先鋪好「運算（Compute）、身分（Identity）、安全（Security）、煞車（Brake）」四大基礎設施！本單元包含四大基礎工程拆解、互動模擬與完整時間軸逐字稿。",
+    "flowTitle": "多 AI Agent 基礎設施工程藍圖：運算、身分、安全與煞車四大支柱",
+    "resultTitle": "多 AI Agent 新藍圖互動解析、模擬與時間軸逐字稿工作台",
+    "flowImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzBiMTUyMiAwJSwgIzBkMjIyOSAxMDAlKTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgU2Vnb2UgVUksIE5vdG8gU2FucyBUQywgc2Fucy1zZXJpZjsiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkQmFyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlYWIzMDgiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI2IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAgNSBMIDAgOSB6IiBmaWxsPSIjZWFiMzA4Ii8+CiAgICA8L21hcmtlcj4KICAgIDxmaWx0ZXIgaWQ9ImNhcmRHbG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTSAzMCAwIEwgMCAwIDAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPC9wYXR0ZXJuPgogIDxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgogIDxyZWN0IHg9IjI1IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iMjgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dyYWRCYXIpIi8+CiAgPHRleHQgeD0iMzgiIHk9IjQyIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+5aSaIEFJIEFnZW50IOWfuuekjuioreaWveWbm+Wkp+W3peeoi+mbo+mhjDwvdGV4dD4KICA8dGV4dCB4PSIzOCIgeT0iNjAiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iMTEiPjAxIOmBi+eul+W9iOaAp+iqv+W6piAtJmd0OyAwMiDpnZ7kurrpoZ7ouqvliIbpqZforYkgLSZndDsgMDMg5rKZ55uS5qyK6ZmQ6ZqU6ZuiIC0mZ3Q7IDA0IOe3iuaApeeGlOaWt+eFnui7iiAtJmd0OyDlronlv4PkuqTku5jpl5zpjbXku7vli5k8L3RleHQ+CiAgPHJlY3QgeD0iMjUiIHk9IjgwIiB3aWR0aD0iNjcwIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wOCkiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjM0IiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2VhYjMwOCIvPgogICAgPGNpcmNsZSBjeD0iNTYiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1NiIgeT0iMTQwIiBmaWxsPSIjZWFiMzA4IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SU5GLTE8L3RleHQ+CiAgICA8cmVjdCB4PSIxMDIiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iMTIzIiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db21wdXRlPC90ZXh0PgogICAgPHRleHQgeD0iNDYiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPjAxIOmBi+eul+izh+a6kDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7ljYPntJogQWdlbnQg5L2155m86Kq/5bqm6IiHPC90ZXh0PgogICAgPHRleHQgeD0iNDYiIHk9IjIwMCIgZmlsbD0iIzY0NzQ4YiIgZm9udC1zaXplPSI4LjUiPuaIkOacrDwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSAxNTMgMTYwIEwgMTY1IDE2MCIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjE2OCIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjE2OCIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZWFiMzA4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSIxOTAiIHk9IjE0MCIgZmlsbD0iI2VhYjMwOCIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklORi0yPC90ZXh0PgogICAgPHJlY3QgeD0iMjM2IiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjI1NyIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SWRlbnRpdHk8L3RleHQ+CiAgICA8dGV4dCB4PSIxODAiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPjAyIOi6q+WIhuiqjeitiTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4MCIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+QWdlbnQg5qyK6ZmQ6YKK55WM6IiH5Y+v6L+95rqvPC90ZXh0PgogICAgPHRleHQgeD0iMTgwIiB5PSIyMDAiIGZpbGw9IiM2NDc0OGIiIGZvbnQtc2l6ZT0iOC41Ij7mgKc8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gMjg3IDE2MCBMIDI5OSAxNjAiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIzMDIiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIzMDIiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2VhYjMwOCIvPgogICAgPGNpcmNsZSBjeD0iMzI0IiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiNlYWIzMDgiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMzI0IiB5PSIxNDAiIGZpbGw9IiNlYWIzMDgiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JTkYtMzwvdGV4dD4KICAgIDxyZWN0IHg9IjM3MCIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSIzOTEiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNlY3VyaXR5PC90ZXh0PgogICAgPHRleHQgeD0iMzE0IiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj4wMyDlronlhajpmLLnt5o8L3RleHQ+CiAgICA8dGV4dCB4PSIzMTQiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPumYsuempuaPkOekuuipnuazqOWFpeiIh+apq+WQkeaTtOaVozwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA0MjEgMTYwIEwgNDMzIDE2MCIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjQzNiIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjQzNiIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZWFiMzA4Ii8+CiAgICA8Y2lyY2xlIGN4PSI0NTgiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI0NTgiIHk9IjE0MCIgZmlsbD0iI2VhYjMwOCIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklORi00PC90ZXh0PgogICAgPHJlY3QgeD0iNTA0IiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjUyNSIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q2lyY3VpdCBCcmVhazwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0OCIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+MDQg54We6LuK5qmf5Yi2PC90ZXh0PgogICAgPHRleHQgeD0iNDQ4IiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7lpLHmjqfov7TlnIjnm6PmjqfoiIfkuIDpjbXnhpTmlrc8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gNTU1IDE2MCBMIDU2NyAxNjAiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSI1NzAiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSI1NzAiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2VhYjMwOCIvPgogICAgPGNpcmNsZSBjeD0iNTkyIiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiNlYWIzMDgiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iNTkyIiB5PSIxNDAiIGZpbGw9IiNlYWIzMDgiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JTkYtNTwvdGV4dD4KICAgIDxyZWN0IHg9IjYzOCIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSI2NTkiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlByb2R1Y3Rpb248L3RleHQ+CiAgICA8dGV4dCB4PSI1ODIiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPuezu+e1seS6pOWxizwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4MiIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+5om/6LyJ6auY6aKo6Zqq55yf5a+m5LiW55WM5Lu75YuZPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDYyOCAyMTggQyA2MjggMjY1LCA5MiAyNjUsIDkyIDIxOCIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0IiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjM2MCIgeT0iMjYwIiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNTAwIj5BbnRocm9waWMg5bmz5Y+w6LKg6LKs5Lq65rSe6KaL77ya5a+r56iL5byP5Lqk57WmIEFJ77yM6Yuq6Kit6YGL566X44CB6Lqr5YiG44CB5a6J5YWo6IiH54We6LuK5Zub5qKd5Z+656SO6Kit5pa96Lev5Lqk57Wm5bel56iL5birPC90ZXh0Pgo8L3N2Zz4=",
+    "resultImage": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html",
+    "slideUrl": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html",
+    "objective": "1. 看清在「AI 會寫程式」之後，軟體工程師真正不可替代的平台與基礎設施建造價值。\n2. 掌握多 AI Agent 規模化運行必解的四大工程難題：運算資源調度、機器身分識別、安全沙盒隔離與可觀測性煞車系統。\n3. 學會為自動化 Agent 系統設計權限最小化原則與強制熔斷機制，防止失控與資安風險擴散。",
+    "tutorialSteps": [
+      {
+        "step": "步驟 1: 重新定義工程師價值 — 從寫單機程式碼到鋪設 Multi-Agent 基礎設施",
+        "description": "了解為何上千個 AI 代理協同工作時，基礎設施的穩定性決定了系統能否落地。"
+      },
+      {
+        "step": "步驟 2: 拆解四大支柱 — 運算資源 (Compute) 與機器身分 (Identity)",
+        "description": "深入探討高併發沙盒開銷、Token/算力配額管控，以及非人類代理人的獨立憑證與審計。"
+      },
+      {
+        "step": "步驟 3: 構築防禦工事 — 安全隔離 (Security) 與緊急煞車 (Brake)",
+        "description": "剖析如何防堵惡意污染在 Agent 間橫向傳染，並建立異常花費與無窮迴圈的即時熔斷煞車。"
+      },
+      {
+        "step": "步驟 4: 系統交屋檢核與時間軸逐字稿研讀",
+        "description": "對照檢核清單與完整逐字稿，將基礎設施思維應用於自身 AI 自動化與工控系統開發。"
+      }
+    ],
+    "promptTemplate": "你是一位負責打造企業級 Multi-Agent 平台的資深基礎設施架構師（遵循 Anthropic 平台架構原則）。\n請針對我準備上線的多 AI Agent 自動化工作流，幫我設計「運算、身分、安全、煞車」四大防護網：\n【應用場景】：（例如：自動巡檢工廠 PLC 日誌並生成維修工單的多代理系統）\n請具體列出：\n1. 【運算調度】：如何控制併發 Agent 數量與單次執行超時限制？\n2. 【身分權限】：每個 Agent 應持有什麼等級的唯讀/寫入憑證（Identity & RBAC）？\n3. 【安全隔離】：如何隔離外部不可信資料（防止 Prompt Injection 污染其他 Agent）？\n4. 【煞車熔斷】：觸發什麼異常指標（例如重試次數、異常 API 呼叫、費用暴增）時必須立即強制停機？",
+    "codeSnippet": {
+      "language": "yaml",
+      "code": "# Multi-Agent 基礎設施防禦契約範例 (Compute / Identity / Security / Brake)\nagent_policy:\n  compute:\n    max_concurrent_workers: 8\n    execution_timeout_sec: 120\n  identity:\n    role: plc-log-analyzer\n    permissions: ['logs:read', 'ticket:create'] # 嚴格禁止設備控制寫入權限\n  security:\n    sandbox_network: isolated-vpc\n    sanitize_external_inputs: true\n  brake:\n    max_retries_per_task: 3\n    circuit_breaker_token_limit: 50000\n    on_anomaly: HALT_AND_NOTIFY_HUMAN"
+    },
+    "references": [
+      {
+        "title": "AI 會寫程式了，工程師還要解什麼問題？多 AI Agent 時代工程師的新藍圖 (專屬互動頁面)",
+        "url": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html",
+        "bgColor": "rgba(234, 179, 8, 0.15)",
+        "borderColor": "rgba(234, 179, 8, 0.6)",
+        "color": "#facc15",
+        "icon": "fa-solid fa-compass-drafting",
+        "badge": "本單元專題"
+      },
+      {
+        "title": "YouTube 影片來源：Jerry_AI 工具X實作X新知 (leXX1dN9vPo)",
+        "url": "https://www.youtube.com/watch?v=leXX1dN9vPo"
+      },
+      {
+        "title": "DHH 談 AI Agent 時代：Linux 三大難題反成 AI 最愛 (單元 25)",
+        "url": "Vibe Coding/03.其他/DHH 談 AI Agent 時代：為滑鼠設計 40 年的系統已過時，Linux 三大難題反成 AI 最愛.html"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-shield-halved",
+        "scenario": "工業場域 AI Agent 授權與緊急停機安全設計",
+        "description": "在將 AI 代理引入產線排程或設備診斷時，透過最小權限身分與強制熔斷煞車確保不誤觸實體設備安全紅線。"
+      },
+      {
+        "icon": "fa-solid fa-server",
+        "scenario": "高併發 AI Coding Agent 團隊沙盒平台建置",
+        "description": "為企業內部多個開發 Agent 配置隔離容器、API 預算配額與操作審計軌跡，實現可信任的規模化協作。"
+      }
+    ]
+  },
+  {
+    "id": "vibe-git-kelly",
+    "labNumber": "28",
     "title": "Vibe Coding 必學的版本控制：從零搞懂 Git！｜Kelly Tsai",
     "shortTitle": "從零搞懂 Git 版本控制",
     "category": "版本控管",
@@ -2106,7 +2176,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-github-nontech",
-    "labNumber": "28",
+    "labNumber": "29",
     "title": "給非技術人員的 Github 教學，Vibe Coding 必學的基礎技能",
     "shortTitle": "非技術人員的 GitHub 教學",
     "category": "版本控管",
@@ -2179,7 +2249,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-cicd-gary",
-    "labNumber": "29",
+    "labNumber": "30",
     "title": "用 AI 寫程式你得懂的 CI/CD？新手一支影片看懂 (自動化軟體工廠指南)",
     "shortTitle": "新手看懂 CI/CD 自動化工廠",
     "category": "版本控管",
