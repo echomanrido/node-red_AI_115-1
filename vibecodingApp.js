@@ -231,6 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
         catClass = 'tag-category-skills';
       } else if (lab.category.includes('版本控管')) {
         catClass = 'tag-category-vcs';
+      } else if (lab.category.includes('專案')) {
+        catClass = 'tag-category-project';
       } else if (lab.category.includes('AI知識') || lab.category.includes('常識')) {
         catClass = 'tag-category-aiknowledge';
       } else if (lab.category.includes('其他')) {
@@ -388,6 +390,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (lab.category.includes('版本控管')) {
       catClass = 'tag-category-vcs';
       catIcon = 'fa-solid fa-code-branch';
+    } else if (lab.category.includes('專案')) {
+      catClass = 'tag-category-project';
+      catIcon = 'fa-solid fa-industry';
     } else if (lab.category.includes('AI知識') || lab.category.includes('常識')) {
       catClass = 'tag-category-aiknowledge';
       catIcon = 'fa-solid fa-brain';

@@ -2884,6 +2884,89 @@ unit_multi_agent_blueprint = {
     ]
 }
 
+
+# 專案分類單元 1：從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生
+unit_antigravity_fx3u_twin = {
+    "id": "vibe-antigravity-fx3u-twin",
+    "labNumber": "31",
+    "title": "從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生",
+    "shortTitle": "Antigravity 實戰：FX3U 監控 → 機丙二 → 3D 數位孿生",
+    "category": "專案",
+    "date": "2026-12-02",
+    "summary": "完整的工業級 Vibe Coding 三階段實戰手冊！手把手示範如何運用 Antigravity 的多元協作模式，從零打造 C# WinForms 三菱 FX3U PLC 監控系統：階段一用 /plan 與 /grill-me → Orchestrator 完成 Serial Port (9600, 7, E, 1) 通訊並推 v1.0；階段二用 /swarm → /goal 平行整合機電整合丙級第二題流程並推 v2.0；階段三用 /teamwork 掛上四道防造假審計關卡，實現 Three.js/WebGL 3D 數位孿生虛實同動並推 v3.0！內附互動式 FX3U 封包實測器與 16 組 Y ON/OFF 速查表。",
+    "flowTitle": "Antigravity 三階段工業專案演進流水線 (v1.0 -> v2.0 -> v3.0)",
+    "resultTitle": "8 步完整指令教學、Orchestrator 圖解、FX3U 封包實測與 Y 點速查表",
+    "flowImage": make_svg_diagram(
+        "FX3U -> 機丙二 -> 3D 數位孿生三階段演進",
+        "v1.0 (/plan+/grill-me -> Orchestrator) -> v2.0 (/swarm -> /goal) -> v3.0 (/teamwork 四道防造假審計)",
+        [
+            {"num": "STG-1", "title": "FX3U 通訊", "sub": "/plan /grill-me 推 v1.0", "tag": "SerialPort"},
+            {"num": "STG-2", "title": "機丙第二題", "sub": "/swarm /goal 整合推 v2.0", "tag": "PLC Control"},
+            {"num": "STG-3", "title": "3D 數位孿生", "sub": "/teamwork 虛實同動推 v3.0", "tag": "3D Twin"},
+            {"num": "CHK-4", "title": "防造假審計", "sub": "四道嚴格實機驗證關卡", "tag": "Verification"}
+        ],
+        loop_label="工業級 Agent 開發節奏：規格先鎖定再產碼，善用 Git 版控 Tag 分階段推進與嚴謹實機驗收",
+        accent="#10b981"
+    ),
+    "resultImage": "Vibe Coding/06.專題/從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生.html",
+    "slideUrl": "Vibe Coding/06.專題/從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生.html",
+    "objective": "1. 掌握 Antigravity 進階斜線指令的實戰分工節奏：/plan、/grill-me、Orchestrator、/swarm、/goal 與 /teamwork。\n2. 學會將大型工業控制專案切分為 v1.0 (基礎通訊)、v2.0 (機丙第二題自動流程) 與 v3.0 (3D 數位孿生) 三階段交付。\n3. 熟悉三菱 FX3U 編程口通訊協定（9600, 7, E, 1）的命令封包、LRC/SumCheck 計算與 16 組 Y 點強制控制指令。\n4. 實踐四道防造假審計關卡，確保 AI 產出的工控代碼真實連通 PLC 硬體並與 3D 數位孿生精準同步。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 階段一 (v1.0) — 使用 /plan 與 /grill-me 鎖定 FX3U 通訊規格",
+            "description": "在寫任何一行 C# 代碼前，讓 Antigravity 透過深度訪談釐清 Serial Port 參數、封包結構與超時重試邊界，並設定 Orchestrator 模式生成穩定基礎。"
+        },
+        {
+            "step": "步驟 2: 體驗互動工具 — Orchestrator 設定與 FX3U 封包實測器",
+            "description": "對照 SVG 設定位置圖開啟 Orchestrator，並透過內建的封包模擬器驗證讀取 D8001、X0~X17 與強制 Y0~Y17 的 Hex 編碼。"
+        },
+        {
+            "step": "步驟 3: 階段二 (v2.0) — 使用 /swarm 與 /goal 平行整合機丙第二題自動控制",
+            "description": "啟動多個 Agent 平行建置氣壓缸動作狀態機、計時/計數顯示與安全互鎖機制，達成機電整合丙級第二題全自動控制。"
+        },
+        {
+            "step": "步驟 4: 階段三 (v3.0) — 使用 /teamwork 與四道防造假審計打造 3D 數位孿生",
+            "description": "透過團隊 Agent 串接 WebGL/3D 數位孿生模型與實體 PLC I/O 狀態，並以嚴謹的防造假驗證關卡確保虛實同步零延遲。"
+        }
+    ],
+    "promptTemplate": "請啟動 /plan 與 /grill-me 模式，協助我規劃「三菱 FX3U PLC 監控與 3D 數位孿生」系統的第一階段（v1.0）：\n【硬體環境】：Mitsubishi FX3U PLC，透過 RS-232 / USB-Serial 連接 PC（波特率 9600、資料位元 7、偶同位 Even、停止位元 1）。\n【目標任務】：\n1. 請先對我進行規格訪談，確認 COM Port 斷線重連、Hex 封包 Checksum 校驗與 UI 執行緒安全（Invoke）的所有邊界條件。\n2. 規劃獨立的 Fx3uSerialClient 通訊類別，與 WinForms UI 層完全解耦。\n3. 實作 X0~X17 狀態讀取、D8001 型號讀取與 Y0~Y17 強制 ON/OFF 測試功能，並附上可直接驗證封包正確性的單元測試。",
+    "codeSnippet": {
+        "language": "text",
+        "code": "# Antigravity 三階段專案指揮節奏速查\n[階段一 v1.0：FX3U 通訊核心]\n  1. /grill-me   -> 釐清 SerialPort 與協定邊界規格\n  2. /plan       -> 產出 Fx3uSerialClient 分層架構計畫\n  3. Orchestrator -> 逐步實作並驗證封包收發\n\n[階段二 v2.0：機丙第二題自動流程]\n  4. /swarm      -> 平行開發 UI 儀表板、狀態機與安全互鎖\n  5. /goal       -> 持續迭代直到所有 I/O 測試全數通過\n\n[階段三 v3.0：3D 數位孿生與防造假審計]\n  6. /teamwork   -> 整合 3D 模型虛實同動 + 執行四道實機審計關卡"
+    },
+    "references": [
+        {
+            "title": "從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生 (專屬實戰手冊)",
+            "url": "Vibe Coding/06.專題/從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生.html",
+            "bgColor": "rgba(16, 185, 129, 0.15)",
+            "borderColor": "rgba(16, 185, 129, 0.6)",
+            "color": "#34d399",
+            "icon": "fa-solid fa-industry",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "專題：PC-Based 控制三菱 FX3U (完整硬體與協定詳解)",
+            "url": "project_plc_fx3u.html"
+        },
+        {
+            "title": "Vibe Coding × Grill Me Skill：實戰指南 (單元 02)",
+            "url": "Vibe Coding/02.Skills(技能)/vibe_coding_grill_me.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-cubes",
+            "scenario": "智慧產線 3D 數位孿生 (Digital Twin) 虛實同動監控",
+            "description": "將現場 PLC 的真實 X/Y 感測器與致動器訊號即時映射至 3D 虛擬機構模型，實現遠端可視化維運與異常預警。"
+        },
+        {
+            "icon": "fa-solid fa-robot",
+            "scenario": "Antigravity 多代理協作開發大型機電整合系統",
+            "description": "運用三階段版控策略與 /swarm、/teamwork 指令集，讓 AI Agent 團隊安全、可審計地交付高可靠度工控軟體。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -2914,7 +2997,8 @@ vibe_labs = [
     unit_multi_agent_blueprint,
     unit_20_git_kelly,
     unit_21_github_nontech,
-    unit_22_cicd_gary
+    unit_22_cicd_gary,
+    unit_antigravity_fx3u_twin
 ]
 
 # 自動依序重新編號所有單元 labNumber，確保 01, 02, 03 ... 完全連續且零填充

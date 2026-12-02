@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity 一步一步實戰手冊：C# WinForms 三菱 FX3U 監控 → 機電整合第二題 → 3D 數位孿生</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --ink-main: #0f172a;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    svg text {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .svg-stage {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .svg-stage.is-active .stage-box {
+      stroke-width: 2.6;
+      filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.16));
+    }
+    .svg-stage.is-dimmed {
+      opacity: 0.45;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .timeline-line {
+      position: absolute;
+      left: 1.125rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background: linear-gradient(180deg, #2563eb 0%, #059669 50%, #7c3aed 100%);
+    }
+    .led-green {
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Single-Line Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="../../vibecoding.html?id=vibe-antigravity-fx3u-twin"
+           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border border-emerald-500/30 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs sm:text-sm font-semibold transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          <span>返回 Vibe Coding</span>
+        </a>
+        <a href="#top" class="flex items-center gap-2 font-bold text-slate-900 text-sm sm:text-base shrink-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-extrabold">FX</span>
+          <span class="hidden sm:inline">FX3U × Antigravity 指令手冊</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#overview" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">一句話總覽</a>
+        <a href="#orchestrator-setup" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Orchestrator 設定</a>
+        <a href="#protocol-lab" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">FX3U 封包實測</a>
+        <a href="#stage-arch" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">三階段架構</a>
+        <a href="#playbook" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">8 步完整指令</a>
+        <a href="#cmd-table" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">指令總表</a>
+        <a href="#hex-table" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">16 組 Y 速查表</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" aria-label="切換選單" class="md:hidden px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">
+        選單 ▾
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-2 space-y-1 text-sm">
+      <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">一句話總覽</a>
+      <a href="#orchestrator-setup" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Orchestrator 設定位置（SVG）</a>
+      <a href="#protocol-lab" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">FX3U 封包實測器</a>
+      <a href="#stage-arch" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">三階段專案架構</a>
+      <a href="#playbook" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">8 步完整指令流程</a>
+      <a href="#cmd-table" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Antigravity 相關指令速查表</a>
+      <a href="#hex-table" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">16 組 Y ON/OFF 速查表</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
+
+    <!-- Top Reading Guide -->
+    <section id="overview" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">C# WinForms (Visual Studio)</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">三菱 FX3U Serial Port (9600, 7, E, 1)</span>
+        <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">3 階段 GitHub 版本演進</span>
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+          從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          這份實戰教學把整個開發旅程拆成 <strong>3 大階段、8 個精確步驟</strong>：每一步都給你<strong>「該切換哪個 Antigravity 模式」</strong>、<strong>「可直接複製貼上的完整指令」</strong>與<strong>「Antigravity 會產生什麼檔案與結果」</strong>，並附上互動式 FX3U 封包解碼與 16 顆 Y 強制開關模擬器。
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-slate-900 text-white p-5 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-300">一句話掌握三階段指令節奏</div>
+        <p class="text-sm sm:text-base leading-relaxed">
+          階段一用 <strong class="text-blue-300">/plan /grill-me → Orchestrator</strong> 穩紮穩打做出 WinForms + SerialPort 通訊類別並推 <code>v1.0</code>；
+          階段二用 <strong class="text-emerald-300">/swarm → /goal</strong> 平行整合機丙第二題並推 <code>v2.0</code>；
+          階段三用 <strong class="text-purple-300">/teamwork</strong> 掛上四道防造假審計關卡擴充 3D 數位孿生虛實同動並推 <code>v3.0</code>。
+        </p>
+      </div>
+
+      <!-- Spec Errata Alert -->
+      <div class="rounded-xl border border-amber-300 bg-amber-50/80 p-4 flex items-start gap-3 text-sm text-amber-950">
+        <span class="text-lg leading-none mt-0.5">⚠️</span>
+        <div class="space-y-1">
+          <div class="font-bold">貼給 Antigravity 前已先幫你修正規格中的兩處小筆誤：</div>
+          <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+            在「讀取 X0~X17」的說明中，第一個數值代表 <strong>X4~X7</strong>（非 Y4~Y7）；且 <code>0x35</code>（ASCII <code>'5'</code> = 二進位 <code>0101</code>）對應的是 <strong>X4:ON 與 X6:ON</strong>（bit 0 與 bit 2），不是 X7（bit 3 應為 <code>'8'</code>）。下方指令範本已自動採用正確解析規則。
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Milestone Summary Cards (with all step-by-step commands) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-blue-200 bg-blue-50/40 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold text-blue-700">
+            <span class="whitespace-nowrap">階段一・步驟 1-1 ~ 1-3</span>
+            <code class="px-2 py-0.5 rounded bg-blue-100 whitespace-nowrap">v1.0-plc-monitor</code>
+          </div>
+          <div class="font-bold text-slate-900">WinForms FX3U 監控與獨立通訊類</div>
+          <p class="text-xs text-slate-600">9600/7/Even/1 SerialPort、32 顆 X/Y 綠燈、16 顆 Y 狀態反相切換按鈕、單元測試＋推上 GitHub。</p>
+          <div class="pt-2 border-t border-blue-200/70 space-y-1.5 text-xs">
+            <div class="font-bold text-blue-800">本階段各步驟指令：</div>
+            <ul class="space-y-1 text-slate-700">
+              <li><strong class="text-blue-700">1-1：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-blue-200 font-semibold">/plan /grill-me</code> 訪談規劃</li>
+              <li><strong class="text-blue-700">1-2：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-blue-200 font-semibold">Orchestrator</code> ＋ <code class="px-1 py-0.5 rounded bg-white border border-slate-200">dotnet build/test</code></li>
+              <li><strong class="text-blue-700">1-3：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-blue-200 font-semibold">Orchestrator</code> ＋ <code class="px-1 py-0.5 rounded bg-white border border-slate-200">git init/commit/tag/push</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold text-emerald-700">
+            <span class="whitespace-nowrap">階段二・步驟 2-1 ~ 2-3</span>
+            <code class="px-2 py-0.5 rounded bg-emerald-100 whitespace-nowrap">v2.0-mechatronics-q2</code>
+          </div>
+          <div class="font-bold text-slate-900">支援機電整合丙級第二題</div>
+          <p class="text-xs text-slate-600">平行建立顏色辨別與姿勢調整狀態機、第二題專屬分頁與模擬測試，驗收後推 GitHub。</p>
+          <div class="pt-2 border-t border-emerald-200/70 space-y-1.5 text-xs">
+            <div class="font-bold text-emerald-800">本階段各步驟指令：</div>
+            <ul class="space-y-1 text-slate-700">
+              <li><strong class="text-emerald-700">2-1：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 font-semibold">/plan /grill-me</code> 鎖定第二題點位</li>
+              <li><strong class="text-emerald-700">2-2：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 font-semibold">/swarm</code>（4 具名代理平行開發）</li>
+              <li><strong class="text-emerald-700">2-3：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 font-semibold">/goal</code> ＋ <code class="px-1 py-0.5 rounded bg-white border border-slate-200">dotnet test</code> ＋ <code class="px-1 py-0.5 rounded bg-white border border-slate-200">git push</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-purple-200 bg-purple-50/40 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold text-purple-700">
+            <span class="whitespace-nowrap">階段三・步驟 3-1 ~ 3-2</span>
+            <code class="px-2 py-0.5 rounded bg-purple-100 whitespace-nowrap">v3.0-digital-twin</code>
+          </div>
+          <div class="font-bold text-slate-900">擴充 3D 數位孿生（虛實同動）</div>
+          <p class="text-xs text-slate-600">串接 C# 本地 WebSocket + WebView2 Three.js 3D 機構雙向同步，過四道審計後推 GitHub。</p>
+          <div class="pt-2 border-t border-purple-200/70 space-y-1.5 text-xs">
+            <div class="font-bold text-purple-800">本階段各步驟指令：</div>
+            <ul class="space-y-1 text-slate-700">
+              <li><strong class="text-purple-700">3-1：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-purple-200 font-semibold">/teamwork</code>（訪談＋四道防造假審計）</li>
+              <li><strong class="text-purple-700">3-2：</strong><code class="px-1.5 py-0.5 rounded bg-white border border-purple-200 font-semibold">Orchestrator</code> ＋ <code class="px-1 py-0.5 rounded bg-white border border-slate-200">dotnet test</code> ＋ <code class="px-1 py-0.5 rounded bg-white border border-slate-200">git push</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <span class="font-semibold text-slate-700">閱讀路線：</span>
+        <a href="#orchestrator-setup" class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold transition">0. 看 Orchestrator 設定位置</a>
+        <span>→</span>
+        <a href="#protocol-lab" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">1. 互動驗證 FX3U 封包與 16 鈕</a>
+        <span>→</span>
+        <a href="#stage-arch" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">2. 點擊架構圖看檔案結構</a>
+        <span>→</span>
+        <a href="#playbook" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">3. 照 8 步指令一步步做</a>
+        <span>→</span>
+        <a href="#cmd-table" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">4. 查 Antigravity 指令官網總表</a>
+        <span>→</span>
+        <a href="#hex-table" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">5. 查 16 組 Y Hex 指令表</a>
+      </div>
+    </section>
+
+    <!-- Setup Guide: Redrawn SVG of Antigravity Orchestrator Settings Location -->
+    <section id="orchestrator-setup" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">事前設定指引・SVG 重繪介面</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Orchestrator 在哪裡設定？<code>Models &amp; Usage</code> 介面位置圖解</h2>
+          <p class="text-sm text-slate-600 mt-1">在步驟 1-2 切換使用 <strong>Orchestrator</strong> 前，可先到 Antigravity 設定中的 <strong>Models &amp; Usage → Orchestrator Settings</strong> 指定規劃大模型與快速執行模型（也可在對話模型選單直接切換）。</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" data-orch-focus="all" class="orch-focus-btn px-3 py-1.5 rounded-lg border font-semibold transition tab-active">完整設定畫面</button>
+          <button type="button" data-orch-focus="planner" class="orch-focus-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold transition">標示 Orchestrator Model</button>
+          <button type="button" data-orch-focus="executor" class="orch-focus-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold transition">標示 Executor Model</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Redrawn SVG of image_957f20.png -->
+        <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-5 overflow-x-auto">
+          <svg id="orch-settings-svg" viewBox="0 0 760 660" class="w-full h-auto min-w-[540px] rounded-xl bg-white border border-slate-200 shadow-sm" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Antigravity Models and Usage 中 Orchestrator Settings 設定位置 SVG 示意圖">
+            <defs>
+              <filter id="orch-glow" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#2563eb" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <!-- Background -->
+            <rect x="0" y="0" width="760" height="660" rx="12" fill="#ffffff"/>
+
+            <!-- Header: Models & Usage -->
+            <text x="32" y="44" font-size="23" font-weight="700" fill="#111827">Models &amp; Usage</text>
+            <!-- Refresh icon -->
+            <g transform="translate(216, 27)" stroke="#6b7280" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 13 7 A 6 6 0 1 1 11.2 2.8"/>
+              <polyline points="11.5 0.5 11.5 3.5 8.5 3.5"/>
+            </g>
+            <text x="32" y="72" font-size="14" fill="#6b7280">Manage your model quota and credits.</text>
+
+            <!-- Section: Plan -->
+            <text x="32" y="116" font-size="15" font-weight="600" fill="#111827">Plan</text>
+            <rect x="32" y="130" width="696" height="74" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
+            <text x="52" y="160" font-size="15" font-weight="600" fill="#111827">Your plan: Google AI Pro</text>
+            <text x="52" y="183" font-size="13" fill="#6b7280">You can upgrade to a Google AI Ultra plan to receive higher rate limits.</text>
+            <!-- Upgrade button -->
+            <rect x="556" y="149" width="154" height="36" rx="8" fill="#2563eb"/>
+            <text x="633" y="172" text-anchor="middle" font-size="13.5" font-weight="600" fill="#ffffff">Upgrade to AI Ultra</text>
+
+            <!-- Section: Model Credits -->
+            <text x="32" y="246" font-size="15" font-weight="600" fill="#111827">Model Credits</text>
+            <rect x="32" y="260" width="696" height="86" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
+            <text x="52" y="289" font-size="15" font-weight="600" fill="#111827">Enable AI credit overages</text>
+            <text x="52" y="311" font-size="12.5" fill="#6b7280">When toggled on, Antigravity will use your AI credits to fulfill model requests once you're out of</text>
+            <text x="52" y="329" font-size="12.5" fill="#6b7280">model quota. Antigravity will always use your model quota first before using AI credits.</text>
+            <!-- Toggle Switch OFF -->
+            <rect x="664" y="289" width="46" height="26" rx="13" fill="#d1d5db"/>
+            <circle cx="677" cy="302" r="10" fill="#ffffff"/>
+
+            <!-- Highlight Frame around Orchestrator Settings -->
+            <rect id="orch-outer-highlight" x="20" y="366" width="720" height="274" rx="18" fill="#eff6ff" fill-opacity="0.45" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="536" y="354" width="192" height="24" rx="12" fill="#2563eb"/>
+            <text x="632" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">★ Orchestrator 設定位置</text>
+
+            <!-- Section: Orchestrator Settings -->
+            <text x="32" y="396" font-size="15.5" font-weight="700" fill="#111827">Orchestrator Settings</text>
+            <text x="32" y="420" font-size="13" fill="#4b5563">Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor</text>
+            <text x="32" y="439" font-size="13" fill="#4b5563">gives high quality for fewer tokens.</text>
+
+            <!-- Orchestrator Settings Card -->
+            <rect x="32" y="456" width="696" height="170" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" filter="url(#orch-glow)"/>
+
+            <!-- Row 1: Orchestrator Model -->
+            <g id="svg-orch-row-planner">
+              <rect id="svg-orch-planner-bg" x="34" y="458" width="692" height="90" rx="12" fill="transparent"/>
+              <text x="52" y="485" font-size="15" font-weight="700" fill="#111827">Orchestrator Model</text>
+              <text x="52" y="507" font-size="12.5" fill="#6b7280">Plans the work, makes design decisions, and reviews the result. Pick a top-</text>
+              <text x="52" y="525" font-size="12.5" fill="#6b7280">tier model. You can also pick one per conversation from the Orchestrator</text>
+              <text x="52" y="542" font-size="12.5" fill="#6b7280">row in the model menu.</text>
+              <!-- Dropdown Pill 1 -->
+              <rect x="536" y="485" width="174" height="36" rx="18" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+              <text x="550" y="508" font-size="13" font-weight="600" fill="#111827">Gemini 4 Neon</text>
+              <text x="649" y="508" font-size="12.5" fill="#6b7280">High</text>
+              <path d="M 688 501 L 693 506 L 698 501" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Divider between Row 1 and Row 2 -->
+            <line x1="32" y1="550" x2="728" y2="550" stroke="#e5e7eb" stroke-width="1.2"/>
+
+            <!-- Row 2: Executor Model -->
+            <g id="svg-orch-row-executor">
+              <rect id="svg-orch-executor-bg" x="34" y="552" width="692" height="72" rx="12" fill="transparent"/>
+              <text x="52" y="578" font-size="15" font-weight="700" fill="#111827">Executor Model</text>
+              <text x="52" y="600" font-size="12.5" fill="#6b7280">Carries out the plan: searches, edits, builds, and tests. Pick a faster,</text>
+              <text x="52" y="617" font-size="12.5" fill="#6b7280">cheaper model.</text>
+              <!-- Dropdown Pill 2 -->
+              <rect x="506" y="571" width="204" height="36" rx="18" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+              <text x="520" y="594" font-size="13" font-weight="600" fill="#111827">Gemini 4 Hydrogen</text>
+              <text x="649" y="594" font-size="12.5" fill="#6b7280">High</text>
+              <path d="M 688 587 L 693 592 L 698 587" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right: Explanation & Recommended Setup for FX3U Project -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="rounded-xl border border-blue-200 bg-blue-50/60 p-4 space-y-2">
+            <div class="text-xs font-bold text-blue-800">設定路徑</div>
+            <div class="text-sm font-bold text-slate-900">Settings → Models &amp; Usage → Orchestrator Settings</div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              將頁面往下滑到最底部的 <strong>Orchestrator Settings</strong> 區塊，即可分別指定負責「規劃」與「執行」的兩顆模型。
+            </p>
+          </div>
+
+          <div id="orch-card-planner" class="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-700">1. Orchestrator Model（規劃大腦）</span>
+              <code class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">Gemini 4 Neon High</code>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              負責讀懂你的 FX3U SerialPort 封包規格、設計 <code>Fx3uSerialClient</code> 類別架構並審查執行結果；也可在每次對話的模型選單單獨切換。
+            </p>
+          </div>
+
+          <div id="orch-card-executor" class="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-700">2. Executor Model（高速執行手腳）</span>
+              <code class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">Gemini 4 Hydrogen High</code>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              負責高速搜尋檔案、撰寫 32 顆燈號與 16 顆 Y 按鈕程式碼，並反覆執行 <code>dotnet build</code> 與 <code>dotnet test</code>，省 token 又低延遲。
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600 leading-relaxed">
+            <strong>小提示：</strong>截圖中的 <code>Google AI Pro</code> 方案即可使用 Orchestrator；若配額用盡時想自動扣 AI credits，可打開中間的 <strong>Enable AI credit overages</strong> 開關。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive FX3U Serial Protocol & 16-Button WinForms Simulator -->
+    <section id="protocol-lab" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">規格互動驗證</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">1. 三菱 FX3U 封包解碼 ＋ 16 顆 Y 反相按鈕實測器</h2>
+          <p class="text-sm text-slate-600 mt-1">先在瀏覽器直接驗證你的 Serial Port（<code>9600, 7, Even, 1</code>）通訊邏輯：左側輸入 4 碼 ASCII Hex 觀察 16 顆綠燈點亮規則；右側點擊 Y 按鈕模擬「依目前狀態自動反相送出 ON / OFF 封包」。</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">9600 bps</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">7-E-1</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Read X/Y Decoder -->
+        <div class="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-slate-900 text-sm">A. 讀取封包與 ASCII Nibble 解碼器</div>
+            <div class="flex gap-1.5 text-xs">
+              <button type="button" id="dec-target-y" class="px-3 py-1 rounded-lg border font-semibold transition tab-active">讀取 Y0~Y17</button>
+              <button type="button" id="dec-target-x" class="px-3 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold transition">讀取 X0~X17</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-600">送出給 PLC 的讀取指令（TX）：</span>
+              <button type="button" id="copy-read-tx" class="text-blue-600 hover:underline font-semibold">複製 TX</button>
+            </div>
+            <div id="read-tx-box" class="bg-slate-900 text-emerald-300 font-mono rounded-lg px-3 py-2 text-xs">02 30 30 30 41 30 30 32 03 36 36</div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <label for="ascii-hex-input" class="block font-semibold text-slate-600">
+              模擬 PLC 回傳的中間 4 碼 ASCII Hex（預設 <code class="text-blue-700">5584</code> = <code>02 35 35 38 34 03 43 33</code>）：
+            </label>
+            <div class="flex items-center gap-2">
+              <input id="ascii-hex-input" type="text" maxlength="4" value="5584" class="w-32 px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm font-bold uppercase tracking-widest text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <button type="button" id="preset-5584" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700">套用範例 5584</button>
+              <button type="button" id="preset-ffff" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700">全亮 FFFF</button>
+              <button type="button" id="preset-0000" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700">全滅 0000</button>
+            </div>
+            <div id="rx-bytes-preview" class="text-[11px] font-mono text-slate-500"></div>
+          </div>
+
+          <!-- 4 Nibble Breakdown -->
+          <div id="nibble-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono"></div>
+
+          <!-- 16 Decoded Green LEDs -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-slate-700">解碼結果（16 顆狀態綠燈）：</div>
+            <div id="decoded-leds" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Right: 16 Force-Y Toggle Buttons Simulator -->
+        <div class="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-950 text-slate-100 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white text-sm">B. WinForms 16 顆強制 Y 按鈕模擬</div>
+              <p class="text-xs text-slate-400 mt-0.5">目前 OFF → 按下送 ON 指令；目前 ON → 按下送 OFF 指令</p>
+            </div>
+            <button type="button" id="reset-y-sim" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-semibold transition">全部重置 OFF</button>
+          </div>
+
+          <div id="sim-y-buttons" class="grid grid-cols-4 gap-2"></div>
+
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span id="last-y-action" class="font-bold text-blue-300">尚未發送指令（請點擊上方任一 Y 按鈕）</span>
+              <button type="button" id="copy-last-y-hex" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition">複製此指令</button>
+            </div>
+            <div id="last-y-hex" class="font-mono text-xs text-emerald-300 bg-slate-950 rounded-lg px-3 py-2 border border-slate-800">
+              -- 等待點擊 Y0~Y17 --
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bidirectionally Linked 3-Stage Architecture SVG -->
+    <section id="stage-arch" class="space-y-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. 三階段專案演進架構圖（點擊查看對應 Visual Studio 檔案結構）</h2>
+        <p class="text-sm text-slate-600 mt-1">點擊下方任一階段方塊（支援拖曳反白複製文字），下方會即時切換該階段產出的 C# 專案目錄、核心類別與使用的 Antigravity 指令。</p>
+      </div>
+
+      <div class="space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 overflow-x-auto">
+          <svg id="stage-svg" viewBox="0 0 680 310" class="w-full max-w-4xl mx-auto h-auto min-w-[540px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FX3U WinForms 三階段演進架構圖">
+            <defs>
+              <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Stage 1 -->
+            <g class="svg-stage is-active" data-stage="stage1">
+              <rect class="stage-box" x="14" y="16" width="196" height="278" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="112" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">階段一・v1.0</text>
+              <text x="112" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">FX3U 監控 WinForms</text>
+
+              <rect x="28" y="82" width="168" height="52" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+              <text x="112" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Fx3uSerialClient</text>
+              <text x="112" y="122" text-anchor="middle" font-size="10.5" fill="#475569">9600/7/E/1・Hex 封包</text>
+
+              <rect x="28" y="146" width="168" height="52" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+              <text x="112" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Form1 (Tab 1)</text>
+              <text x="112" y="186" text-anchor="middle" font-size="10.5" fill="#475569">32 燈號＋16 反相鈕</text>
+
+              <rect x="28" y="216" width="168" height="62" rx="10" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2"/>
+              <text x="112" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">/plan /grill-me</text>
+              <text x="112" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">+ Orchestrator + Git</text>
+            </g>
+
+            <line x1="216" y1="155" x2="238" y2="155" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-b)"/>
+
+            <!-- Stage 2 -->
+            <g class="svg-stage" data-stage="stage2">
+              <rect class="stage-box" x="244" y="16" width="196" height="278" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+              <text x="342" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">階段二・v2.0</text>
+              <text x="342" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">機電整合丙級第二題</text>
+
+              <rect x="258" y="82" width="168" height="52" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="342" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Q2StateMachine</text>
+              <text x="342" y="122" text-anchor="middle" font-size="10.5" fill="#475569">顏色辨別＋姿勢調整</text>
+
+              <rect x="258" y="146" width="168" height="52" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="342" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Form1 (Tab 2)</text>
+              <text x="342" y="186" text-anchor="middle" font-size="10.5" fill="#475569">手動/自動/復歸＋計數</text>
+
+              <rect x="258" y="216" width="168" height="62" rx="10" fill="#d1fae5" stroke="#34d399" stroke-width="1.2"/>
+              <text x="342" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">/plan /grill-me</text>
+              <text x="342" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">+ /swarm + /goal</text>
+            </g>
+
+            <line x1="446" y1="155" x2="468" y2="155" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+
+            <!-- Stage 3 -->
+            <g class="svg-stage" data-stage="stage3">
+              <rect class="stage-box" x="474" y="16" width="192" height="278" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="570" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">階段三・v3.0</text>
+              <text x="570" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3D 數位孿生虛實同動</text>
+
+              <rect x="488" y="82" width="164" height="52" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+              <text x="570" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">TwinWebSocketServer</text>
+              <text x="570" y="122" text-anchor="middle" font-size="10.5" fill="#475569">雙向推播 &lt;= 100ms</text>
+
+              <rect x="488" y="146" width="164" height="52" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+              <text x="570" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">WebView2 + Three.js</text>
+              <text x="570" y="186" text-anchor="middle" font-size="10.5" fill="#475569">3D 機構狀態驅動</text>
+
+              <rect x="488" y="216" width="164" height="62" rx="10" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.2"/>
+              <text x="570" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">/teamwork</text>
+              <text x="570" y="260" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Critic・Challenger・Auditor</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="stage-detail-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 8-Step Interactive Command Playbook (Single-Column Vertical Timeline) -->
+    <section id="playbook" class="space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">一步一步照著貼</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">3. 完整 8 步指令實戰清單（輸入什麼 → 產生什麼）</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-xs font-bold text-slate-700">完成進度：<span id="progress-label" class="text-blue-600">0 / 8</span></div>
+            <div class="w-32 h-2.5 rounded-full bg-slate-200 overflow-hidden">
+              <div id="progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-pb-filter="all" class="pb-filter-btn px-3 py-1.5 rounded-lg border font-semibold transition tab-active">全部 8 步</button>
+            <button type="button" data-pb-filter="s1" class="pb-filter-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold transition">階段一：FX3U 監控</button>
+            <button type="button" data-pb-filter="s2" class="pb-filter-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold transition">階段二：機丙第二題</button>
+            <button type="button" data-pb-filter="s3" class="pb-filter-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold transition">階段三：3D 數位孿生</button>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+            <input id="toggle-full-hex" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>步驟 1-1 指令內含完整 16 組 Y ON/OFF Hex 表</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Single-Column Vertical Timeline -->
+      <div class="relative pl-10 space-y-6" id="playbook-timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 4: Antigravity Related Commands Reference Table -->
+    <section id="cmd-table" class="space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">官方指令速查</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">4. Antigravity 相關指令總表（附官網文件連結）</h2>
+        <p class="text-sm text-slate-600 mt-1">整理本專案使用到與可延伸搭配的所有 Google Antigravity 指令與模式，方便隨時查閱官方說明。</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-semibold">指令 / 模式</th>
+                <th class="py-3.5 px-4 font-semibold">簡單說明</th>
+                <th class="py-3.5 px-4 font-semibold">本專案適用情境</th>
+                <th class="py-3.5 px-4 font-semibold whitespace-nowrap">官網連結</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">/plan</td>
+                <td class="py-3 px-4 text-slate-700">動手改碼前先探索專案並產出可審查的實作計畫（Implementation Plan）。</td>
+                <td class="py-3 px-4 text-slate-600">階段一、二開工前鎖定架構</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/implementation-plan/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方文件</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">/grill-me</td>
+                <td class="py-3 px-4 text-slate-700">開工前一次問一題（附建議答案）逐項訪談需求，常與 <code>/plan /grill-me</code> 並用。</td>
+                <td class="py-3 px-4 text-slate-600">釐清 .NET 版本、FX3U 點位與互鎖</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/commands/grill-me/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方文件</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">Orchestrator</td>
+                <td class="py-3 px-4 text-slate-700">模型選單模式：大模型規劃＋快速模型（Hydrogen）寫碼與跑測試，遇錯自動回溯重規劃。</td>
+                <td class="py-3 px-4 text-slate-600">階段一建立 WinForms 與通訊類</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/learn/how-agents-work/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方文件</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-emerald-700 whitespace-nowrap">/swarm</td>
+                <td class="py-3 px-4 text-slate-700">將可拆分任務派給多個具名工作代理與 <code>@verifier</code>，在共享即時看板平行協作。</td>
+                <td class="py-3 px-4 text-slate-600">階段二平行開發第二題邏輯、UI 與測試</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/learn/how-agents-work/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方文件</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-amber-700 whitespace-nowrap">/goal</td>
+                <td class="py-3 px-4 text-slate-700">掛載自檢停止鉤子，持續修復不中途停頓，直到測試與建置真實通過才結束。</td>
+                <td class="py-3 px-4 text-slate-600">階段二全自動跑完測試並推 GitHub</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/commands/goal/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方文件</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-purple-700 whitespace-nowrap">/teamwork</td>
+                <td class="py-3 px-4 text-slate-700">長週期多里程碑專案團隊：先範圍訪談，再經 Critic / Challenger / Auditor 防造假審計。</td>
+                <td class="py-3 px-4 text-slate-600">階段三擴充 3D 數位孿生（虛實同動）</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/blog/teamwork-when-ai-becomes-a-research-partner/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方部落格</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-rose-700 whitespace-nowrap">/boost</td>
+                <td class="py-3 px-4 text-slate-700">多代理深度推理管線（實作 → 質疑 → 修復 → 再驗證），專攻高難度 Bug 與競態條件。</td>
+                <td class="py-3 px-4 text-slate-600">除錯 SerialPort 逾時或氣壓缸時序死鎖</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/boost?hl=zh-cn" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方文件</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-slate-800 whitespace-nowrap">/run-workflow</td>
+                <td class="py-3 px-4 text-slate-700">撰寫並執行 Python 編排腳本（<code>parallel()</code> / <code>pipeline()</code>），可存進 repo 重複掃描。</td>
+                <td class="py-3 px-4 text-slate-600">批次回歸檢查多份 PLC 點位表與測試</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/dynamic-workflows/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 官方文件</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-slate-800 whitespace-nowrap">/browser・/schedule</td>
+                <td class="py-3 px-4 text-slate-700"><code>/browser</code> 委派瀏覽器子代理做 UI 實測與截圖；<code>/schedule</code> 設定定時喚醒與週期任務。</td>
+                <td class="py-3 px-4 text-slate-600">實測 3D 網頁渲染截圖或每日 CI 巡檢</td>
+                <td class="py-3 px-4 whitespace-nowrap"><a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ 指令總覽</a></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-mono font-bold text-slate-800 whitespace-nowrap">Subagents &amp; SDK</td>
+                <td class="py-3 px-4 text-slate-700">透過 <code>.agents/agents/*.md</code> 定義可共用審計角色，或用 Python SDK 在外部程式編排代理。</td>
+                <td class="py-3 px-4 text-slate-600">建立團隊專用 PLC 審查代理或 CI 自動化</td>
+                <td class="py-3 px-4 whitespace-nowrap">
+                  <a href="https://antigravity.google/docs/plugins/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ Plugins</a>
+                  <span class="text-slate-300 mx-1">|</span>
+                  <a href="https://antigravity.google/docs/sdk/subagents/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">↗ SDK</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Searchable 16-Point Y0~Y17 ON/OFF Hex Reference Table -->
+    <section id="hex-table" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">5. 三菱 FX3U 強制 Y0~Y17 ON/OFF 指令速查表</h2>
+          <p class="text-sm text-slate-600 mt-1">完整收錄你提供的 16 個輸出點（共 32 組 Hex 封包），可搜尋點位並一鍵複製供除錯或對照 <code>Fx3uSerialClient.cs</code>。</p>
+        </div>
+        <input id="hex-search-input" type="text" placeholder="搜尋點位（如 Y12）或 Hex..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 font-semibold">Y 點位</th>
+                <th class="py-3 px-4 font-semibold">強制 ON 指令（Hex）</th>
+                <th class="py-3 px-4 font-semibold">強制 OFF 指令（Hex）</th>
+              </tr>
+            </thead>
+            <tbody id="hex-table-body" class="divide-y divide-slate-200 font-mono">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Sources Footer -->
+    <footer class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 text-sm text-slate-600">
+      <div class="font-bold text-slate-900">參考與官方文件來源</div>
+      <ul class="space-y-2 text-xs sm:text-sm">
+        <li><a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">↗ Google Antigravity Docs: Slash commands (/plan, /grill-me)</a></li>
+        <li><a href="https://antigravity.google/docs/learn/how-agents-work/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">↗ Google Antigravity Docs: How AI agents work (Orchestrator / Swarm)</a></li>
+        <li><a href="https://antigravity.google/docs/commands/goal/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">↗ Google Antigravity Docs: Goal command (/goal)</a></li>
+        <li><a href="https://antigravity.google/blog/teamwork-when-ai-becomes-a-research-partner/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">↗ Google Antigravity Blog: Teamwork Research Partner</a></li>
+        <li><a href="https://medium.com/google-cloud/a-practitioners-cheat-sheet-to-multi-agent-workflows-in-google-antigravity-93520180bfea" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">↗ Google Cloud Community: Multi-Agent Cheat Sheet</a></li>
+        <li><a href="https://www.auto520.net/practical-program-and-exam-questions/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">↗ 機電整合丙級第二題：顏色辨別與姿勢調整考題參考</a></li>
+      </ul>
+    </footer>
+  </main>
+
+  <!-- Toast -->
+  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg">
+    已複製到剪貼簿！
+  </div>
+
+  <script>
+    // ---------- Exact FX3U Protocol Data (Verbatim from User Spec) ----------
+    const FX3U_READ = {
+      Y: { label: 'Y', tx: '02 30 30 30 41 30 30 32 03 36 36' },
+      X: { label: 'X', tx: '02 30 30 30 38 30 30 32 03 35 44' }
+    };
+
+    const FX3U_Y_COMMANDS = [
+      { pt: 'Y0',  on: '02 37 30 30 30 35 03 46 46', off: '02 38 30 30 30 35 03 30 30' },
+      { pt: 'Y1',  on: '02 37 30 31 30 35 03 30 30', off: '02 38 30 31 30 35 03 30 31' },
+      { pt: 'Y2',  on: '02 37 30 32 30 35 03 30 31', off: '02 38 30 32 30 35 03 30 32' },
+      { pt: 'Y3',  on: '02 37 30 33 30 35 03 30 32', off: '02 38 30 33 30 35 03 30 33' },
+      { pt: 'Y4',  on: '02 37 30 34 30 35 03 30 33', off: '02 38 30 34 30 35 03 30 34' },
+      { pt: 'Y5',  on: '02 37 30 35 30 35 03 30 34', off: '02 38 30 35 30 35 03 30 35' },
+      { pt: 'Y6',  on: '02 37 30 36 30 35 03 30 35', off: '02 38 30 36 30 35 03 30 36' },
+      { pt: 'Y7',  on: '02 37 30 37 30 35 03 30 36', off: '02 38 30 37 30 35 03 30 37' },
+      { pt: 'Y10', on: '02 37 30 38 30 35 03 30 37', off: '02 38 30 38 30 35 03 30 38' },
+      { pt: 'Y11', on: '02 37 30 39 30 35 03 30 38', off: '02 38 30 39 30 35 03 30 39' },
+      { pt: 'Y12', on: '02 37 30 41 30 35 03 31 30', off: '02 38 30 41 30 35 03 31 31' },
+      { pt: 'Y13', on: '02 37 30 42 30 35 03 31 31', off: '02 38 30 42 30 35 03 31 32' },
+      { pt: 'Y14', on: '02 37 30 43 30 35 03 31 32', off: '02 38 30 43 30 35 03 31 33' },
+      { pt: 'Y15', on: '02 37 30 44 30 35 03 31 33', off: '02 38 30 44 30 35 03 31 34' },
+      { pt: 'Y16', on: '02 37 30 45 30 35 03 31 34', off: '02 38 30 45 30 35 03 31 35' },
+      { pt: 'Y17', on: '02 37 30 46 30 35 03 31 35', off: '02 38 30 46 30 35 03 31 36' }
+    ];
+
+    const OCTAL_POINTS = ['0','1','2','3','4','5','6','7','10','11','12','13','14','15','16','17'];
+
+    // ---------- Helpers ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('copy-toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function copyText(text) {
+      const fallback = (str) => {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製到剪貼簿！');
+        } catch (e) {
+          showToast('複製失敗，請手動選取複製');
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('已複製到剪貼簿！'),
+          () => fallback(text)
+        );
+      } else {
+        fallback(text);
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ---------- 1. Protocol Decoder & 16-Button Simulator ----------
+    let decoderTarget = 'Y';
+    const simYState = {};
+    FX3U_Y_COMMANDS.forEach(c => { simYState[c.pt] = false; });
+    let lastSentYHex = '';
+
+    function renderDecoder() {
+      const prefix = decoderTarget;
+      document.getElementById('read-tx-box').textContent = FX3U_READ[prefix].tx;
+      const raw = (document.getElementById('ascii-hex-input').value || '').toUpperCase().replace(/[^0-9A-F]/g, '').padEnd(4, '0').slice(0, 4);
+
+      const asciiBytes = raw.split('').map(ch => ch.charCodeAt(0).toString(16).toUpperCase());
+      document.getElementById('rx-bytes-preview').textContent = `對應完整 RX 封包：02 ${asciiBytes.join(' ')} 03 [Checksum]`;
+
+      // Nibble mapping: [0]=4~7, [1]=0~3, [2]=14~17, [3]=10~13
+      const nibbles = [
+        { ch: raw[0], val: parseInt(raw[0], 16), range: `${prefix}4~${prefix}7`, indices: [4,5,6,7] },
+        { ch: raw[1], val: parseInt(raw[1], 16), range: `${prefix}0~${prefix}3`, indices: [0,1,2,3] },
+        { ch: raw[2], val: parseInt(raw[2], 16), range: `${prefix}14~${prefix}17`, indices: [12,13,14,15] },
+        { ch: raw[3], val: parseInt(raw[3], 16), range: `${prefix}10~${prefix}13`, indices: [8,9,10,11] }
+      ];
+
+      document.getElementById('nibble-breakdown').innerHTML = nibbles.map((n, idx) => `
+        <div class="rounded-lg bg-white border border-slate-200 p-2 text-center">
+          <div class="text-[10px] text-slate-400">第 ${idx + 1} 碼 (${n.range})</div>
+          <div class="text-sm font-extrabold text-blue-700 mt-0.5">'${n.ch}' → ${n.val.toString(2).padStart(4, '0')}</div>
+        </div>
+      `).join('');
+
+      const bits = new Array(16).fill(false);
+      nibbles.forEach(n => {
+        for (let b = 0; b < 4; b++) {
+          bits[n.indices[b]] = ((n.val >> b) & 1) === 1;
+        }
+      });
+
+      document.getElementById('decoded-leds').innerHTML = OCTAL_POINTS.map((oct, i) => {
+        const on = bits[i];
+        return `
+          <div class="flex flex-col items-center justify-center rounded-lg border py-1.5 px-1 ${on ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-slate-200'}">
+            <span class="w-3 h-3 rounded-full ${on ? 'bg-emerald-500 led-green' : 'bg-slate-300'}"></span>
+            <span class="text-[11px] font-mono font-bold mt-1 ${on ? 'text-emerald-800' : 'text-slate-500'}">${prefix}${oct}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSimYButtons() {
+      const container = document.getElementById('sim-y-buttons');
+      container.innerHTML = FX3U_Y_COMMANDS.map(c => {
+        const isOn = simYState[c.pt];
+        return `
+          <button type="button" data-sim-y="${c.pt}" class="sim-y-btn flex items-center justify-between rounded-lg px-2.5 py-2 border font-mono text-xs font-bold transition ${isOn ? 'bg-emerald-900/60 border-emerald-500 text-emerald-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'}">
+            <span>${c.pt}</span>
+            <span class="flex items-center gap-1.5">
+              <span class="text-[10px]">${isOn ? 'ON' : 'OFF'}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${isOn ? 'bg-emerald-400 led-green' : 'bg-slate-600'}"></span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.sim-y-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pt = btn.getAttribute('data-sim-y');
+          const cmdObj = FX3U_Y_COMMANDS.find(x => x.pt === pt);
+          const wasOn = simYState[pt];
+          const nextOn = !wasOn;
+          simYState[pt] = nextOn;
+          lastSentYHex = nextOn ? cmdObj.on : cmdObj.off;
+          document.getElementById('last-y-action').textContent = `原狀態 ${wasOn ? 'ON' : 'OFF'} → 發送 ${pt} ${nextOn ? 'ON' : 'OFF'} 指令：`;
+          document.getElementById('last-y-hex').textContent = lastSentYHex;
+          renderSimYButtons();
+        });
+      });
+    }
+
+    // ---------- 2. Stage Architecture Details ----------
+    const STAGE_DETAILS = {
+      stage1: {
+        badge: '階段一・Git Tag: v1.0-plc-monitor',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        title: 'C# WinForms + 獨立 FX3U SerialPort 類別',
+        modes: '/plan /grill-me → Orchestrator → Git Push',
+        tree: `Fx3uMonitor/
+├── Fx3uMonitor.sln
+├── .gitignore                 # 排除 bin/ obj/ .vs/
+├── Fx3uMonitor/
+│   ├── Communication/
+│   │   ├── IFx3uClient.cs     # 通訊介面（方便切 Mock）
+│   │   ├── Fx3uSerialClient.cs# 9600/7/E/1 + Hex 封包解析
+│   │   └── MockFx3uClient.cs  # 無硬體測試模擬器
+│   ├── Form1.cs               # 32 綠燈 + 16 反相 Y 按鈕
+│   └── Form1.Designer.cs
+└── Fx3uMonitor.Tests/
+    └── Fx3uProtocolTests.cs   # 驗證 5584 解碼與 32 組 Y 指令`,
+        note: '先把通訊層與 UI 切乾淨，後面第二題與 3D 數位孿生才能無痛掛上去。'
+      },
+      stage2: {
+        badge: '階段二・Git Tag: v2.0-mechatronics-q2',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: '平行整合機電整合丙級第二題（顏色辨別與姿勢調整）',
+        modes: '/plan /grill-me → /swarm → /goal + Git Push',
+        tree: `Fx3uMonitor/
+├── Fx3uMonitor/
+│   ├── Communication/         # 保留階段一不動
+│   ├── Mechatronics/
+│   │   ├── MechatronicsQ2Map.cs   # X/Y 點位常數對照
+│   │   └── Q2StateMachine.cs      # 顏色/姿勢/急停復歸邏輯
+│   └── Form1.cs               # Tab 1: FX3U 通用 / Tab 2: 第二題
+└── Fx3uMonitor.Tests/
+    ├── Fx3uProtocolTests.cs
+    └── MechatronicsQ2Tests.cs # 三種工件＋急停復歸測試`,
+        note: '用 /swarm 把點位邏輯、WinForms UI、測試拆給三個具名代理並由 @verifier 交叉驗證。'
+      },
+      stage3: {
+        badge: '階段三・Git Tag: v3.0-digital-twin',
+        badgeClass: 'bg-purple-100 text-purple-800',
+        title: '3D 數位孿生（WebSocket 雙向虛實同動）',
+        modes: '/teamwork (四道審計關卡) → Git Push',
+        tree: `Fx3uMonitor/
+├── Fx3uMonitor/
+│   ├── DigitalTwin/
+│   │   ├── TwinWebSocketServer.cs # 本地 WS 雙向推播 <=100ms
+│   │   └── TwinStateFrame.cs      # JSON Schema 狀態契約
+│   ├── wwwroot/twin3d/
+│   │   └── index.html             # Three.js 3D 第二題機構
+│   └── Form1.cs               # 新增 Tab 3: WebView2 3D 畫面
+└── README.md                  # 接線、啟動與 3D 實測說明`,
+        note: '用 /teamwork 的 Critic / Challenger / Auditor 關卡確保 3D 動畫 100% 由 PLC 狀態驅動、絕不造假。'
+      }
+    };
+
+    function renderStageDetail(key) {
+      const d = STAGE_DETAILS[key];
+      const panel = document.getElementById('stage-detail-panel');
+      panel.innerHTML = `
+        <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${d.badgeClass}">${d.badge}</span>
+        <h3 class="text-lg font-extrabold text-slate-900">${d.title}</h3>
+        <div class="text-xs font-semibold text-slate-600">使用指令組合：<code class="text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">${d.modes}</code></div>
+        <pre class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs leading-relaxed overflow-x-auto">${escapeHtml(d.tree)}</pre>
+        <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3 leading-relaxed"><strong>設計重點：</strong>${d.note}</p>
+      `;
+      document.querySelectorAll('#stage-svg .svg-stage').forEach(el => {
+        const active = el.getAttribute('data-stage') === key;
+        el.classList.toggle('is-active', active);
+        el.classList.toggle('is-dimmed', !active);
+      });
+    }
+
+    // ---------- 3. 8-Step Interactive Playbook ----------
+    function buildFullHexListText() {
+      return FX3U_Y_COMMANDS.map(c => `${c.pt.padEnd(3,' ')} ON:  ${c.on} | OFF: ${c.off}`).join('\n');
+    }
+
+    function getPlaybookSteps(includeFullHex) {
+      const hexBlock = includeFullHex
+        ? buildFullHexListText()
+        : 'Y0 ON: 02 37 30 30 30 35 03 46 46 / Y0 OFF: 02 38 30 30 30 35 03 30 30 ... 依序至 Y17 ON: 02 37 30 46 30 35 03 31 35 / Y17 OFF: 02 38 30 46 30 35 03 31 36';
+
+      return [
+        {
+          id: 'step-1-1', stage: 's1', num: '1-1', color: 'bg-blue-600', border: 'border-blue-200',
+          mode: '/plan /grill-me', modeClass: 'bg-blue-100 text-blue-800',
+          title: '階段一：需求訪談並產出 WinForms 架構計畫',
+          prompt: `/plan /grill-me 我要在 Visual Studio 建立一套 C# WinForms 程式，透過 Serial Port（Baud Rate: 9600, Data Bits: 7, Parity: Even, Stop Bits: 1）監控三菱 PLC FX3U。
+需求如下：
+1. 獨立通訊類別 Fx3uSerialClient（並抽出 IFx3uClient 介面與無硬體 MockFx3uClient）：
+   - 讀取 Y0~Y17：02 30 30 30 41 30 30 32 03 36 36
+   - 讀取 X0~X17：02 30 30 30 38 30 30 32 03 35 44
+   - 回傳範例：02 35 35 38 34 03 43 33，中間 4 byte 轉 ASCII Hex nibble：
+     第1碼=點4~7、第2碼=點0~3、第3碼=點14~17、第4碼=點10~13（例：'5'=0101 代表 bit0 與 bit2 ON）。
+   - 強制 Y0~Y17 ON/OFF 指令表：
+${hexBlock}
+2. WinForms 介面：
+   - 16 個按鈕對應 Y0~Y7、Y10~Y17：依目前讀取到的 Y 狀態自動反相送出 ON 或 OFF。
+   - 32 個燈號對應 X0~X7、X10~X17、Y0~Y7、Y10~Y17：ON 亮綠燈，OFF 熄滅。
+請先逐題訪談我確認 .NET 版本、Polling 週期與執行緒安全設計，再產出 Implementation Plan。`,
+          outputs: [
+            'Antigravity 一次問一題（附建議答案），確認 .NET 8 WinForms 或 .NET Framework 4.8、SerialPort 讀寫鎖與輪詢週期。',
+            '產出可審核的 <strong>Implementation Plan Artifact</strong>（列出檔案結構與測試計畫，此時尚未改檔）。'
+          ]
+        },
+        {
+          id: 'step-1-2', stage: 's1', num: '1-2', color: 'bg-blue-600', border: 'border-blue-200',
+          mode: '模型選單：Orchestrator', modeClass: 'bg-blue-100 text-blue-800',
+          title: '階段一：實作 WinForms 專案、獨立通訊類別與單元測試',
+          prompt: `核准計畫，請開始實作階段一。請完整建立 Visual Studio C# WinForms 專案（Fx3uMonitor.sln），包含獨立的 Fx3uSerialClient.cs、IFx3uClient.cs、MockFx3uClient.cs、Form1（COM Port 選單、32 顆 X/Y 綠燈與 16 顆 Y 反相切換按鈕），以及針對 02 35 35 38 34 03 43 33 解碼與全部 32 組 Y ON/OFF 封包的單元測試。完成後執行 dotnet build 與 dotnet test 確認全數通過。`,
+          outputs: [
+            '建立 <code>Fx3uMonitor.sln</code>、<code>Fx3uSerialClient.cs</code>（封裝 9600/7/E/1 與全部 Hex 封包）、<code>MockFx3uClient.cs</code>。',
+            '完成 <code>Form1.cs</code> 32 顆綠燈＋16 顆反相切換按鈕，並附 <code>Fx3uProtocolTests.cs</code> 與 <code>dotnet test</code> 通過證據。'
+          ]
+        },
+        {
+          id: 'step-1-3', stage: 's1', num: '1-3', color: 'bg-slate-800', border: 'border-slate-300',
+          mode: 'Orchestrator + Git', modeClass: 'bg-slate-200 text-slate-800',
+          title: '階段一：建立 .gitignore 並上傳 GitHub（v1.0）',
+          prompt: `請建立標準 Visual Studio C# .gitignore（排除 bin/、obj/、.vs/、*.user），初始化 Git，提交階段一版本（commit message: "feat: Mitsubishi FX3U WinForms monitor with serial protocol class"），打標籤 v1.0-plc-monitor，並推送至我的 GitHub 倉庫 <貼上你的 GitHub Repo URL>。`,
+          outputs: [
+            '產生 <code>.gitignore</code>，完成首次 commit、標籤 <code>v1.0-plc-monitor</code> 與 <code>git push -u origin main --tags</code>。'
+          ]
+        },
+        {
+          id: 'step-2-1', stage: 's2', num: '2-1', color: 'bg-emerald-600', border: 'border-emerald-200',
+          mode: '/plan /grill-me', modeClass: 'bg-emerald-100 text-emerald-800',
+          title: '階段二：訪談鎖定「機電整合丙級第二題」點位與流程',
+          prompt: `/plan /grill-me 我要在現有的 Fx3uMonitor WinForms 專案中新增「機電整合丙級第二題（顏色辨別與姿勢調整）」功能分頁，顯示工件顏色、姿勢狀態、步進階段、良品/分流計數，並提供手動/自動/原點復歸與急停互鎖。請先逐題訪談我確認 X0~X17 與 Y0~Y17 的實際感測器與氣壓缸點位對照，再產出擴充計畫。`,
+          outputs: [
+            '逐題核對你實機的顏色光電、姿勢感測、輸送帶與氣壓缸 X/Y 編號對照表。',
+            '產出階段二擴充計畫（確保保留階段一分頁不破壞原有功能）。'
+          ]
+        },
+        {
+          id: 'step-2-2', stage: 's2', num: '2-2', color: 'bg-emerald-600', border: 'border-emerald-200',
+          mode: '/swarm（平行協作）', modeClass: 'bg-emerald-100 text-emerald-800',
+          title: '階段二：用 /swarm 平行開發第二題邏輯、UI 與測試',
+          prompt: `/swarm 依據核准計畫，在 Fx3uMonitor 專案平行擴充「機電整合丙級第二題（顏色辨別與姿勢調整）」：
+- @plc-mapping：建立 MechatronicsQ2Map.cs 與 Q2StateMachine.cs，封裝點位對照、顏色/姿勢判別、計數與急停原點復歸互鎖，並擴充 MockFx3uClient 支援投入紅色正面/紅色反面/黑色工件模擬。
+- @winform-ui：在 Form1 新增 TabControl（分頁一保留原 32 燈號＋16 按鈕，分頁二為第二題專屬監控與操作面板），跨執行緒更新一律使用 Invoke。
+- @qa-test：撰寫第二題狀態機與急停復歸單元測試，涵蓋三種工件與急停中斷情境。
+- @verifier：在看板交叉比對點位常數、UI 綁定與測試斷言，並執行 dotnet build 與 dotnet test 確認通過。`,
+          outputs: [
+            '產出 <code>MechatronicsQ2Map.cs</code>、<code>Q2StateMachine.cs</code>、擴充版 <code>MockFx3uClient.cs</code> 與雙分頁 <code>Form1</code>。',
+            '產出 <code>MechatronicsQ2Tests.cs</code> 與 <code>@verifier</code> 交叉核對報告。'
+          ]
+        },
+        {
+          id: 'step-2-3', stage: 's2', num: '2-3', color: 'bg-emerald-700', border: 'border-emerald-300',
+          mode: '/goal + Git', modeClass: 'bg-amber-100 text-amber-900',
+          title: '階段二：全自動測試驗收並上傳 GitHub（v2.0）',
+          prompt: `/goal 執行並修復 Fx3uMonitor 全部測試（含 FX3U 封包解析測試與機丙第二題全部情境測試），直到 dotnet build 與 dotnet test 100% 通過；確認通過後 commit（"feat: add mechatronics Q2 color & posture control panel"），打標籤 v2.0-mechatronics-q2 並 push 到 GitHub。`,
+          outputs: [
+            '透過 stop-hook 自檢迴圈確保 0 failed 才放行，自動完成 commit、標籤 <code>v2.0-mechatronics-q2</code> 與 <code>git push</code>。'
+          ]
+        },
+        {
+          id: 'step-3-1', stage: 's3', num: '3-1', color: 'bg-purple-600', border: 'border-purple-200',
+          mode: '/teamwork（四道審計）', modeClass: 'bg-purple-100 text-purple-800',
+          title: '階段三：用 /teamwork 擴充 3D 數位孿生（虛實同動）',
+          prompt: `/teamwork 將現有的 C# WinForms 三菱 FX3U 監控與機電整合丙級第二題專案，擴充支援「3D 數位孿生（虛實同動）」。
+
+目標（What）：
+1. 在 C# WinForms 端新增本地 WebSocket Server（TwinWebSocketServer），將 Fx3uSerialClient（或 MockFx3uClient）即時讀取的 X0~X17、Y0~Y17 與第二題步進/計數狀態，以 <= 100ms 延遲推播給 3D 畫面。
+2. 使用 Three.js 建立第二題 3D 機構場景（輸送帶、顏色/姿勢感測站、姿勢翻轉氣壓缸、黑色分流推桿、警示燈與紅黑工件），整合進 WinForms 的 WebView2 第三分頁（同時支援外部瀏覽器開啟）。
+3. 雙向虛實同動：PLC 輸出改變時 3D 機構即時同步運動；手動模式下點擊 3D 介面 Y 控制項，經 WebSocket 回傳 C# 做急停互鎖檢查後寫入強制 Y ON/OFF 指令。
+4. 嚴禁 3D 端使用假計時器自演動畫，所有機構位置必須嚴格綁定 WebSocket 真實 PLC 狀態幀。
+5. 採用 development Integrity Mode，要求 Auditor 驗證真實 dotnet test、WebSocket 雙向封包紀錄與無頭瀏覽器 3D 渲染零錯誤。`,
+          outputs: [
+            '<strong>Phase 1：</strong>訪談確認 WebView2 相容性、延遲門檻與專案目錄（<code>~/teamwork_projects/</code>），產出 Prompt Artifact 供簽核。',
+            '<strong>Phase 2：</strong>依里程碑完成 <code>TwinWebSocketServer.cs</code>、<code>wwwroot/twin3d/index.html</code> 與 <code>WebView2</code> 分頁，並通過 <strong>Critic / Challenger / Auditor / Success Auditor</strong> 四道防造假審計。'
+          ]
+        },
+        {
+          id: 'step-3-2', stage: 's3', num: '3-2', color: 'bg-slate-900', border: 'border-slate-300',
+          mode: 'Orchestrator + Git', modeClass: 'bg-slate-200 text-slate-800',
+          title: '階段三：更新 README 並推送最終版至 GitHub（v3.0）',
+          prompt: `請確認 3D 數位孿生程式碼已合併回主專案，更新 README.md（補上 Visual Studio 啟動步驟、FX3U Serial Port 9600/7/E/1 接線設定與 3D 數位孿生操作說明），執行最終 dotnet build 與 dotnet test，然後 commit（"feat: integrate 3D digital twin bidirectional sync via WebSocket and Three.js"），打標籤 v3.0-digital-twin 並 push 到 GitHub。`,
+          outputs: [
+            '更新完成且含操作教學的 <code>README.md</code>、最終綠燈測試結果、以及 GitHub <code>v3.0-digital-twin</code> 正式發布。'
+          ]
+        }
+      ];
+    }
+
+    let activePbFilter = 'all';
+    const completedSteps = {};
+
+    function updateProgressUI() {
+      const done = Object.values(completedSteps).filter(Boolean).length;
+      document.getElementById('progress-label').textContent = `${done} / 8`;
+      document.getElementById('progress-bar').style.width = `${(done / 8) * 100}%`;
+    }
+
+    function renderPlaybook() {
+      const includeFullHex = document.getElementById('toggle-full-hex').checked;
+      const steps = getPlaybookSteps(includeFullHex);
+      const filtered = activePbFilter === 'all' ? steps : steps.filter(s => s.stage === activePbFilter);
+      const container = document.getElementById('playbook-timeline');
+
+      const html = filtered.map(st => {
+        const isDone = !!completedSteps[st.id];
+        return `
+          <article class="relative bg-white rounded-2xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : st.border} shadow-sm p-5 sm:p-6 space-y-4 transition">
+            <div class="absolute -left-[2.6rem] top-6 w-8 h-8 rounded-full ${isDone ? 'bg-emerald-600' : st.color} text-white text-[11px] font-extrabold flex items-center justify-center shadow">
+              ${isDone ? '✓' : st.num}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${st.modeClass}">${st.mode}</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${st.title}</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+                <input type="checkbox" class="step-done-cb rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" data-step-id="${st.id}" ${isDone ? 'checked' : ''} />
+                <span>標記完成</span>
+              </label>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-blue-700">▶ 你輸入的指令：</span>
+                <button type="button" class="pb-copy-btn px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold transition" data-copy-step="${st.id}">複製此步指令</button>
+              </div>
+              <pre class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs leading-relaxed whitespace-pre-wrap overflow-x-auto">${escapeHtml(st.prompt)}</pre>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+              <div class="text-xs font-bold text-emerald-700">📦 Antigravity 會產生什麼內容：</div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                ${st.outputs.map(o => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">•</span><span>${o}</span></li>`).join('')}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `<div class="timeline-line" aria-hidden="true"></div>${html}`;
+
+      container.querySelectorAll('.pb-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = steps.find(x => x.id === btn.getAttribute('data-copy-step'));
+          if (found) copyText(found.prompt);
+        });
+      });
+
+      container.querySelectorAll('.step-done-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          completedSteps[cb.getAttribute('data-step-id')] = cb.checked;
+          updateProgressUI();
+          renderPlaybook();
+        });
+      });
+    }
+
+    // ---------- 4. Searchable 16-Point Hex Table ----------
+    function renderHexTable() {
+      const q = (document.getElementById('hex-search-input').value || '').trim().toLowerCase();
+      const rows = FX3U_Y_COMMANDS.filter(c =>
+        !q || c.pt.toLowerCase().includes(q) || c.on.toLowerCase().includes(q) || c.off.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('hex-table-body');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="py-4 px-4 text-center text-slate-400 font-sans">找不到符合條件的 Y 點位或指令</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(c => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 font-bold text-slate-900">${c.pt}</td>
+          <td class="py-2.5 px-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-emerald-700">${c.on}</span>
+              <button type="button" class="hex-copy-btn px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-sans font-semibold" data-hex="${c.on}">複製 ON</button>
+            </div>
+          </td>
+          <td class="py-2.5 px-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-700">${c.off}</span>
+              <button type="button" class="hex-copy-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-sans font-semibold" data-hex="${c.off}">複製 OFF</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.hex-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-hex')));
+      });
+    }
+
+    // ---------- Init ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mobile nav
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      mBtn.addEventListener('click', () => mMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => mMenu.classList.add('hidden'));
+      });
+
+      // Decoder controls
+      const btnY = document.getElementById('dec-target-y');
+      const btnX = document.getElementById('dec-target-x');
+      btnY.addEventListener('click', () => {
+        decoderTarget = 'Y';
+        btnY.classList.add('tab-active'); btnY.classList.remove('bg-white', 'text-slate-700');
+        btnX.classList.remove('tab-active'); btnX.classList.add('bg-white', 'text-slate-700');
+        renderDecoder();
+      });
+      btnX.addEventListener('click', () => {
+        decoderTarget = 'X';
+        btnX.classList.add('tab-active'); btnX.classList.remove('bg-white', 'text-slate-700');
+        btnY.classList.remove('tab-active'); btnY.classList.add('bg-white', 'text-slate-700');
+        renderDecoder();
+      });
+      document.getElementById('copy-read-tx').addEventListener('click', () => copyText(FX3U_READ[decoderTarget].tx));
+      document.getElementById('ascii-hex-input').addEventListener('input', renderDecoder);
+      document.getElementById('preset-5584').addEventListener('click', () => { document.getElementById('ascii-hex-input').value = '5584'; renderDecoder(); });
+      document.getElementById('preset-ffff').addEventListener('click', () => { document.getElementById('ascii-hex-input').value = 'FFFF'; renderDecoder(); });
+      document.getElementById('preset-0000').addEventListener('click', () => { document.getElementById('ascii-hex-input').value = '0000'; renderDecoder(); });
+
+      // 16-button Y simulator controls
+      document.getElementById('reset-y-sim').addEventListener('click', () => {
+        FX3U_Y_COMMANDS.forEach(c => { simYState[c.pt] = false; });
+        lastSentYHex = '';
+        document.getElementById('last-y-action').textContent = '已將 Y0~Y17 模擬狀態全部重置為 OFF';
+        document.getElementById('last-y-hex').textContent = '-- 等待點擊 Y0~Y17 --';
+        renderSimYButtons();
+      });
+      document.getElementById('copy-last-y-hex').addEventListener('click', () => {
+        if (lastSentYHex) copyText(lastSentYHex);
+        else showToast('請先點擊任一 Y 按鈕產生指令');
+      });
+
+      // Stage SVG clicks (drag-safe)
+      document.querySelectorAll('#stage-svg .svg-stage').forEach(el => {
+        el.addEventListener('click', () => {
+          if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+          renderStageDetail(el.getAttribute('data-stage'));
+        });
+      });
+
+      // Playbook filters & full-hex toggle
+      document.querySelectorAll('.pb-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePbFilter = btn.getAttribute('data-pb-filter');
+          document.querySelectorAll('.pb-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('tab-active', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-slate-700', !active);
+          });
+          renderPlaybook();
+        });
+      });
+      document.getElementById('toggle-full-hex').addEventListener('change', renderPlaybook);
+
+      // Hex table search
+      document.getElementById('hex-search-input').addEventListener('input', renderHexTable);
+
+      // Orchestrator SVG focus highlight controls
+      const orchFocusBtns = document.querySelectorAll('.orch-focus-btn');
+      const plannerBg = document.getElementById('svg-orch-planner-bg');
+      const executorBg = document.getElementById('svg-orch-executor-bg');
+      const cardPlanner = document.getElementById('orch-card-planner');
+      const cardExecutor = document.getElementById('orch-card-executor');
+
+      function setOrchFocus(mode) {
+        orchFocusBtns.forEach(b => {
+          const active = b.getAttribute('data-orch-focus') === mode;
+          b.classList.toggle('tab-active', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-slate-700', !active);
+        });
+        if (plannerBg && executorBg) {
+          plannerBg.setAttribute('fill', mode === 'planner' ? '#dbeafe' : 'transparent');
+          executorBg.setAttribute('fill', mode === 'executor' ? '#d1fae5' : 'transparent');
+        }
+        if (cardPlanner && cardExecutor) {
+          cardPlanner.classList.toggle('ring-2', mode === 'planner');
+          cardPlanner.classList.toggle('ring-blue-500', mode === 'planner');
+          cardExecutor.classList.toggle('ring-2', mode === 'executor');
+          cardExecutor.classList.toggle('ring-emerald-500', mode === 'executor');
+        }
+      }
+      orchFocusBtns.forEach(btn => {
+        btn.addEventListener('click', () => setOrchFocus(btn.getAttribute('data-orch-focus')));
+      });
+
+      // Initial renders
+      renderDecoder();
+      renderSimYButtons();
+      renderStageDetail('stage1');
+      renderPlaybook();
+      updateProgressUI();
+      renderHexTable();
+    });
+  </script>
+</body>
+</html>
