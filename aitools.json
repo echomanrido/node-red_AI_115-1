@@ -981,7 +981,7 @@
     "toolNumber": "17",
     "title": "Google AI Studio - New app: 圖片/文字輸入轉 Node-RED 流程與 JSON 程式碼",
     "date": "2026-09-03",
-    "category": "Google AI 實用工具",
+    "category": "Google AI Studio",
     "summary": "在 Google AI Studio 透過「+ New app」建立專屬 Node-RED 流程生成器應用（AI Node-RED Flow Generator）。支援上傳手繪/截圖或輸入文字需求，由 Gemini 視覺模型自動識別節點拓撲，一鍵生成流程視覺圖 (SVG) 與標準 Node-RED JSON 程式碼。",
     "webUrl": "https://aistudio.google.com",
     "flowImage": [
@@ -1050,7 +1050,7 @@
     "toolNumber": "18",
     "title": "Google AI Studio - 查詢 Gemini API Key 使用量與速率限制 (Rate Limits)",
     "date": "2026-09-03",
-    "category": "Google AI 實用工具",
+    "category": "Google AI Studio",
     "summary": "在開發 Node-RED 或 AI 應用時，常會遇到 HTTP 429 請求過多或模型配額超額問題。本指南引導您如何在 Google AI Studio 儀表板中即時監控 Gemini 各模型之 RPM (每分鐘請求)、TPM (每分鐘 Token) 與 RPD (每日請求) 使用量，並掌握升級 Tier 1、設定自動重試與流量調步 (Rate Limiting) 的實務技巧。",
     "webUrl": "https://ai.google.dev/gemini-api/docs/rate-limits?hl=zh-tw#tier-1",
     "flowImage": [
@@ -2009,6 +2009,69 @@
       {
         "title": "Google Antigravity 官方多 Agent 協作文件",
         "url": "https://antigravity.google/docs"
+      }
+    ]
+  },
+  {
+    "id": "tool-ai-studio-llm-params",
+    "toolNumber": "32",
+    "title": "Google AI Studio - 一次搞懂 Temperature、Top-P、Top-K 與 Thinking Level 核心推理參數",
+    "date": "2026-12-02",
+    "category": "Google AI Studio",
+    "summary": "在 Google AI Studio 調校模型時，Temperature、Top-P、Top-K 與 Thinking Level 究竟如何影響輸出品質？深度拆解「一個 Token 是如何誕生的」全景管線（內部推論思考階段 ➔ 逐字機率採樣解碼階段），並透過「50,000 名參賽者決選」生動比喻 Logits 與 Softmax 機率轉換。同時揭秘為什麼在 Google AI Studio 介面中，Gemini 2.5 系列顯示 Thinking Budget，而 Gemini 3 系列全面轉向 Thinking Level 離散層級與預設參數！內含互動參數模擬實驗室與電商客服實戰範例。",
+    "webUrl": "AI工具/Google_ AI  Studio_一次搞懂 Temperature、Top-P、Top-K 與 Thinking Level.html",
+    "flowImage": [
+      "images_src/ok/20261202_ai_studio_llm_params_arch.png"
+    ],
+    "objective": "1. 掌握 LLM 生成每一個 Token 的底層雙階段管線：階段 A（內部推論與思考）與階段 B（Logits 評分 ➔ Temperature 調整 ➔ Softmax 機率 ➔ Top-K/Top-P 篩選採樣）。\n2. 深入理解四大推理參數的數學直覺與實戰意義：\n   • Temperature（溫度）：控制機率分佈的平坦度與創意發散程度（0.0 絕對嚴謹 ～ 2.0 高度發散）。\n   • Top-K（海選名額）：強制只保留機率最高的前 K 個候選字。\n   • Top-P（核心累積機率 Nucleus Sampling）：動態取累積機率達 P% 的最小候選字集合。\n   • Thinking Level（思考層級）：控制模型在開口回答前花多少推論算力進行內部思維鏈驗證。\n3. 釐清 Google AI Studio 介面差異：了解 Gemini 2.5（thinking_budget 連續 Token 數）與 Gemini 3 系列（thinking_level 離散層級 MINIMAL/LOW/MEDIUM/HIGH）的演進邏輯。\n4. 學會針對不同業務場景（工控 JSON 解析、程式碼生成、創意文案、複雜故障診斷）設定最佳參數組合。",
+    "tutorialSteps": [
+      {
+        "step": "1. 階段 A：內部推論與思考控制 (Thinking Budget vs Thinking Level)",
+        "description": "模型在輸出第一個可見字之前，會先進入內部草稿演算階段。在 Gemini 2.5 系列使用 thinking_budget (0~32768) 精細控制思考 Token 上限；而在 Gemini 3 系列則抽象化為更直覺的 thinking_level（MINIMAL / LOW / MEDIUM / HIGH），由模型依題目難度自動調節最佳思考深度。"
+      },
+      {
+        "step": "2. 階段 B：Logits 原始評分與 Temperature (溫度旋鈕)",
+        "description": "模型對詞典中數萬個候選 Token 打出原始分數（Logits）。Temperature 負責調整「評審的嚴肅度」：低溫（T = 0.0 ~ 0.3）會把強弱差距極端放大，幾乎只選最高分字詞（適合程式/JSON 輸出）；高溫（T = 1.0 ~ 1.8）則把分數差距拉平，讓冷門詞彙也有機會被選中（適合創意發想）。"
+      },
+      {
+        "step": "3. Softmax 機率轉換與 Top-K / Top-P 雙重過濾門檻",
+        "description": "分數經 Softmax 轉為總和 100% 的勝率後：\n• Top-K 就像「海選只錄取前 K 名」（如 K=40）。\n• Top-P（如 P=0.95）則更聰明，從第一名開始累加機率直到總和超過 95% 即止，能依據語境自動伸縮候選詞數量，兼顧穩定與流暢。"
+      },
+      {
+        "step": "4. 為什麼 Google AI Studio 介面會因模型而隱藏部分參數？",
+        "description": "新一代原生推理模型（如 Gemini 3 Pro / Flash 思考模式）高度依賴預設的推理分佈與自適應採樣策略，官方建議保持 Temperature = 1.0 並改以調整 thinking_level 控制邏輯深度，以免過低的溫度鎖死模型的跳躍式探索思維。"
+      }
+    ],
+    "applications": [
+      {
+        "scenario": "工控 PLC / Node-RED 結構化 JSON 解析與指令生成",
+        "icon": "fa-solid fa-code",
+        "description": "設定 Temperature = 0.0 ~ 0.2、Top-P = 0.85，確保產出的 Modbus 暫存器讀寫 JSON 格式 100% 穩定可解析，絕不出現幻覺語法。"
+      },
+      {
+        "scenario": "智慧工廠跨系統故障根因深度診斷 (RCA)",
+        "icon": "fa-solid fa-brain",
+        "description": "調高 Thinking Level 至 HIGH 並保留標準 Temperature = 1.0，讓模型有充裕的內部思維鏈推敲感測器異常數據背後的連鎖因果。"
+      },
+      {
+        "scenario": "客戶技術支援機器人與自動化文案寫作",
+        "icon": "fa-solid fa-comments",
+        "description": "使用 Temperature = 0.7、Top-P = 0.95、Thinking Level = LOW，在維持事實準確與政策合規的前提下，產出自然親切的對話回覆。"
+      }
+    ],
+    "aiPrompt": "你是一位精通 Google AI Studio 與 Gemini API 參數調校的資深 AI 工程師。\n請根據「Temperature、Top-P、Top-K 與 Thinking Level」四大核心推理參數的底層運作機制，為以下三個工控與企業實戰任務設計最佳 API 參數組合：\n\n1. 【任務一】從廠區異常日誌純文字中精準萃取 JSON 欄位（設備編號、錯誤碼、時間戳）。\n2. 【任務二】根據多組震動與溫度時序波形數據，推演大型馬達軸承磨損的深層可能成因。\n3. 【任務三】為企業新產品撰寫 5 個風格截然不同的創新行銷標語。\n\n請針對每個任務列出推薦的 Temperature、Top-P、Top-K 與 Thinking Level 設定值，並說明背後的機率分佈原理。",
+    "references": [
+      {
+        "title": "LLM 核心推理參數完整教學：Temperature、Top-P、Top-K 與 Thinking Level（互動模擬實驗室）",
+        "url": "AI工具/Google_ AI  Studio_一次搞懂 Temperature、Top-P、Top-K 與 Thinking Level.html"
+      },
+      {
+        "title": "Google AI Studio 官方開發工作台 (aistudio.google.com)",
+        "url": "https://aistudio.google.com/"
+      },
+      {
+        "title": "Google Gemini API 官方思考模式 (Thinking) 技術指南",
+        "url": "https://ai.google.dev/gemini-api/docs/thinking"
       }
     ]
   }

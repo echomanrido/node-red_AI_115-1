@@ -214,6 +214,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const swarmTeamworkStep = tool.id === 'tool-antigravity-swarm-teamwork';
     const swarmTeamworkImgUrl = 'images_src/ok/20261202_antigravity_swarm_teamwork_arch.png';
 
+    // 檢查是否有獨立的 Google AI Studio 核心推理參數特寫
+    const aiStudioParamsStep = tool.id === 'tool-ai-studio-llm-params';
+    const aiStudioParamsImgUrl = 'images_src/ok/20261202_ai_studio_llm_params_arch.png';
+
     let turboHighlightHtml = '';
     if (turboStep) {
       turboHighlightHtml = `
@@ -886,6 +890,67 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
 
+    let aiStudioParamsHighlightHtml = '';
+    if (aiStudioParamsStep) {
+      aiStudioParamsHighlightHtml = `
+        <!-- (2.577) 核心特寫：Google AI Studio 四大核心推理參數與雙階段生成管線 -->
+        <section class="section-card" style="border: 2px solid #f59e0b; background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(245, 158, 11, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #fbbf24; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-sliders" style="color: #fbbf24; font-size: 1.2rem;"></i>
+              <span>Google AI Studio 核心推理參數 · 一個 Token 的誕生管線</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(245, 158, 11, 0.2); color: #fde68a; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(245, 158, 11, 0.4);">
+              <i class="fa-solid fa-flask"></i> 互動實驗室 · Logits &amp; Softmax 圖解
+            </span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <!-- 獨立圖片框 -->
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(245, 158, 11, 0.4); background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${aiStudioParamsImgUrl}" alt="LLM Token 生成雙階段與推理參數全景架構圖" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" onerror="this.src='https://via.placeholder.com/600x300?text=LLM+Parameters+Pipeline'" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視「Token 生成雙階段管線全景圖」
+              </div>
+            </div>
+
+            <!-- 四大參數速覽框 -->
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #f59e0b;">
+                <div style="font-weight: 700; color: #fde68a; font-size: 0.88rem; margin-bottom: 2px;">
+                  🌡️ <code style="background:rgba(245,158,11,0.2); padding:1px 5px; border-radius:4px; color:#fef08a;">Temperature</code>（溫度旋鈕）
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">控制 Softmax 機率分佈平坦度：0.0 精確嚴謹（寫程式/JSON）；1.0+ 發散有創意（腦力激盪）。</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #06b6d4;">
+                <div style="font-weight: 700; color: #67e8f9; font-size: 0.88rem; margin-bottom: 2px;">
+                  🎯 <code style="background:rgba(6,182,212,0.2); padding:1px 5px; border-radius:4px; color:#a5f3fc;">Top-P</code> &amp; <code style="background:rgba(16,185,129,0.2); padding:1px 5px; border-radius:4px; color:#a7f3d0;">Top-K</code>（雙重篩選門檻）
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">Top-K 固定截取前 K 個候選字；Top-P 動態累加機率至 P%（如 0.95），依語境彈性放行候選詞。</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 8px; padding: 10px 14px; border-left: 4px solid #6366f1;">
+                <div style="font-weight: 700; color: #a5b4fc; font-size: 0.88rem; margin-bottom: 2px;">
+                  🧠 <code style="background:rgba(99,102,241,0.2); padding:1px 5px; border-radius:4px; color:#c7d2fe;">Thinking Level</code>（思考層級）
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">Gemini 3 系列新標準！以 MINIMAL～HIGH 離散層級控制模型開口前的內部推論深度，取代傳統手調預算。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 獨立按鈕直達互動模擬實驗室 -->
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google_ AI  Studio_一次搞懂 Temperature、Top-P、Top-K 與 Thinking Level.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #d97706, #f59e0b); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4); font-size: 0.92rem; transition: transform 0.2s ease;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「LLM 推理參數互動模擬實驗室」親手調參看機率變化</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
     let usageHighlightHtml = '';
     if (usageStep) {
       usageHighlightHtml = `
@@ -952,7 +1017,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tool.flowImage) {
       const rawImages = Array.isArray(tool.flowImage) ? tool.flowImage : [tool.flowImage];
       // 若已有獨立展示特寫圖片，則在頂部通用畫廊中過濾掉，避免重複
-      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch') && !url.includes('20261202_antigravity_7_skills_arch') && !url.includes('20261202_antigravity_swarm_teamwork_arch'));
+      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch') && !url.includes('20261202_antigravity_7_skills_arch') && !url.includes('20261202_antigravity_swarm_teamwork_arch') && !url.includes('20261202_ai_studio_llm_params_arch'));
 
       if (images.length > 0) {
         const imgCardsHtml = images.map((imgUrl, index) => `
@@ -1022,6 +1087,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <!-- (2.576) 獨立設定專區框框：/swarm vs /teamwork 自主團隊 -->
       ${swarmTeamworkHighlightHtml}
+
+      <!-- (2.577) 獨立設定專區框框：Google AI Studio 核心推理參數 -->
+      ${aiStudioParamsHighlightHtml}
 
       <!-- (2.58) 獨立設定專區框框：Manus Database -->
       ${manusDatabaseHighlightHtml}
