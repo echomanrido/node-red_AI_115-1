@@ -210,6 +210,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const sevenSkillsStep = tool.id === 'tool-antigravity-7-skills';
     const sevenSkillsImgUrl = 'images_src/ok/20261202_antigravity_7_skills_arch.png';
 
+    // 檢查是否有獨立的 /swarm vs /teamwork 自主團隊特寫
+    const swarmTeamworkStep = tool.id === 'tool-antigravity-swarm-teamwork';
+    const swarmTeamworkImgUrl = 'images_src/ok/20261202_antigravity_swarm_teamwork_arch.png';
+
     let turboHighlightHtml = '';
     if (turboStep) {
       turboHighlightHtml = `
@@ -822,6 +826,66 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
 
+    let swarmTeamworkHighlightHtml = '';
+    if (swarmTeamworkStep) {
+      swarmTeamworkHighlightHtml = `
+        <!-- (2.576) 核心特寫：/swarm 跟 /teamwork 怎麼選？自主團隊推進架構 -->
+        <section class="section-card" style="border: 2px solid #0ea5e9; background: linear-gradient(145deg, rgba(14, 165, 233, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(14, 165, 233, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(14, 165, 233, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #38bdf8; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-people-group" style="color: #38bdf8; font-size: 1.2rem;"></i>
+              <span>/swarm vs /teamwork 多代理協作 · 自主團隊推進流程</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(14, 165, 233, 0.2); color: #bae6fd; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(14, 165, 233, 0.4);">
+              <i class="fa-solid fa-diagram-project"></i> 監工派工 vs 自主團隊
+            </span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <!-- 獨立圖片框 -->
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(14, 165, 233, 0.4); background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${swarmTeamworkImgUrl}" alt="/teamwork 自主推進流程圖" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" onerror="this.src='https://via.placeholder.com/600x300?text=Swarm+vs+Teamwork'" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視「/teamwork 自主團隊推進流程圖」
+              </div>
+            </div>
+
+            <!-- 選型速覽對照框 -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px; padding: 14px; border-left: 4px solid #f59e0b;">
+                <div style="font-weight: 700; color: #fbbf24; font-size: 0.95rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-solid fa-hard-hat"></i>
+                  <span>/swarm：監工式平行派工（重複性批處理）</span>
+                </div>
+                <div style="font-size: 0.84rem; color: #cbd5e1; line-height: 1.6;">
+                  由你親自拆解並派發相同規格的獨立任務切片（如同時翻譯 50 支檔案、批次補齊 100 個單元測試），Worker 彼此不需溝通，追求極致平行吞吐量。
+                </div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(14, 165, 233, 0.35); border-radius: 10px; padding: 14px; border-left: 4px solid #0ea5e9;">
+                <div style="font-weight: 700; color: #38bdf8; font-size: 0.95rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-solid fa-users-gear"></i>
+                  <span>/teamwork：自主角色協作（跨模組大專案）</span>
+                </div>
+                <div style="font-size: 0.84rem; color: #cbd5e1; line-height: 1.6;">
+                  你只需下達一句話產品目標，團隊自動分化出架構師、前後端開發與 QA 測試員，透過共享看板自動溝通對接、除錯回歸並完成整合交付！
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 獨立按鈕直達互動工作台 -->
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google-Antigravity_swarm_teamwork.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4); font-size: 0.92rem; transition: transform 0.2s ease;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「/swarm vs /teamwork」互動選型器與指令產生器工作台</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
     let usageHighlightHtml = '';
     if (usageStep) {
       usageHighlightHtml = `
@@ -888,7 +952,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tool.flowImage) {
       const rawImages = Array.isArray(tool.flowImage) ? tool.flowImage : [tool.flowImage];
       // 若已有獨立展示特寫圖片，則在頂部通用畫廊中過濾掉，避免重複
-      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch') && !url.includes('20261202_antigravity_7_skills_arch'));
+      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch') && !url.includes('20261202_antigravity_7_skills_arch') && !url.includes('20261202_antigravity_swarm_teamwork_arch'));
 
       if (images.length > 0) {
         const imgCardsHtml = images.map((imgUrl, index) => `
@@ -955,6 +1019,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <!-- (2.575) 獨立設定專區框框：7 大開源神裝 Skill & 插件 -->
       ${sevenSkillsHighlightHtml}
+
+      <!-- (2.576) 獨立設定專區框框：/swarm vs /teamwork 自主團隊 -->
+      ${swarmTeamworkHighlightHtml}
 
       <!-- (2.58) 獨立設定專區框框：Manus Database -->
       ${manusDatabaseHighlightHtml}
