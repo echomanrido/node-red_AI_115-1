@@ -1822,9 +1822,69 @@ var INITIAL_AI_TOOLS_DATA = [
         "url": "https://antigravity.google/docs"
       }
     ]
+  },
+  {
+    "id": "tool-antigravity-orchestrator",
+    "toolNumber": "29",
+    "title": "Google Antigravity - Orchestrator 模式：強大腦規劃 (Carbon/Neon) ＋ 快雙手執行 (Hydrogen) 雙向閉環協作",
+    "date": "2026-12-02",
+    "category": "Google Antigravity 自主代理",
+    "summary": "免手動切換模型、省下高達 80% 高階額度！深入解析 Google Antigravity 的 Orchestrator 模式：它不是單純的單向難度路由（Router），而是「雙向閉環協作（Bidirectional Closed-Loop）」。由強推理模型（Carbon／Neon）擔任 Planner 在唯讀階段盤點架構並定案藍圖，退出 Plan Mode 後自動交棒給快速模型（Hydrogen）擔任 Executor 改檔與跑測試；一旦驗證連續失敗或遇到設計決策，控制權會自動回報給大腦重算修正，徹底將「思考」與「體力活」拆開！附有互動式雙向閉環架構圖、3 種開發情境模擬器與完整時間軸逐字稿。",
+    "webUrl": "AI工具/Google_Antigravity_Orchestrator.html",
+    "flowImage": [],
+    "objective": "1. 理解 Google Antigravity Orchestrator 模式的「雙向閉環協作」原理，區分與傳統單向難度路由（Router）的本質差異。\n2. 掌握 Planner（Carbon／Neon，唯讀規劃架構）與 Executor（Hydrogen，高速改檔與跑測試）的分工與交棒機制。\n3. 學會評估使用時機：單純問答或小幅修改直接使用單模型最快；跨檔案開發、架構重構或修復複雜測試時開啟 Orchestrator 效益最高。\n4. 實戰操作 Plan Mode 流程：下達需求後先確認藍圖再交棒自動執行，並了解「出錯回報重算」的自動容錯閉環。\n5. 透過互動網頁中的 3 種情境模擬器與時間軸逐字稿，掌握節省 80% 高階模型額度的實務策略。",
+    "tutorialSteps": [
+      {
+        "step": "1. 核心定位：免手動切模型，自動接力協作",
+        "description": "告別在強模型與快模型之間人工來回切換的煩躁，也不必擔心全程使用高階推理模型導致配額快速耗盡。開啟 Orchestrator 模式後，系統會依據任務階段自動調度最適合的模型接力完成。"
+      },
+      {
+        "step": "2. 雙向閉環機制：思考與體力活徹底拆開",
+        "description": "• Planner（強大腦 Carbon／Neon）：以唯讀方式盤點專案結構、釐清依賴並撰寫實作藍圖（Plan Mode）。\n• Executor（快雙手 Hydrogen）：接手定案後的計畫，高速進行多檔案修改與執行測試指令。\n• 雙向回報重算：若驗證連續失敗、介面行為異常或遇未定設計決策，控制權自動回報給 Planner 修正計畫，而非小模型原地打轉。"
+      },
+      {
+        "step": "3. 場景分流決策：何時該開 Orchestrator？",
+        "description": "• 單純問答、小幅修改（單檔微調）：直接用單一模型反應最快、開銷最低。\n• 跨檔案開發、大型重構、多步驟除錯與測試修復：開啟 Orchestrator，讓高階模型把關架構，低成本快模型執行大量程式碼修改，可大幅節省高階額度。"
+      },
+      {
+        "step": "4. 實戰工作流：Plan Mode 定案後自動交棒執行",
+        "description": "下達開發需求後，先於 Plan Mode 審閱強模型產出的步驟藍圖；確認定案並退出 Plan Mode 後，執行權立即交棒給 Hydrogen 寫完程式碼並自動跑完測試驗證。"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-diagram-project",
+        "scenario": "跨檔案重構與功能開發",
+        "description": "由 Carbon/Neon 全面盤點專案相依性與型別定義後，交由 Hydrogen 批次更新多個元件、服務層與設定檔，兼顧架構正確性與修改速度。"
+      },
+      {
+        "icon": "fa-solid fa-vial-circle-check",
+        "scenario": "自動化除錯與測試修復閉環",
+        "description": "Executor 執行測試失敗時自動擷取錯誤堆疊並持續修復；若連續卡關則回報 Planner 重新診斷根因，避免盲目試錯浪費額度。"
+      },
+      {
+        "icon": "fa-solid fa-coins",
+        "scenario": "高階模型額度最佳化（節省約 80% 配額）",
+        "description": "將昂貴的高階推理 Token 集中用於系統設計與關鍵決策，把大量重複編輯與指令執行交給快速模型處理。"
+      }
+    ],
+    "aiPrompt": "【Google Antigravity Orchestrator 實戰指令範本】：\n請先進入 Plan Mode（唯讀規劃階段）盤點目前專案的架構與相關檔案，提出包含檔案清單、實作步驟與驗證測試計畫的完整藍圖。\n待我確認計畫定案後，再交由快速執行模型依序完成程式碼修改並執行對應測試；若連續測試失敗或發現未預期的架構衝突，請暫停修改並回報規劃階段重新評估方案。",
+    "references": [
+      {
+        "title": "EP06｜Google Antigravity Orchestrator 互動教學與時間軸逐字稿（專屬互動網頁）",
+        "url": "AI工具/Google_Antigravity_Orchestrator.html"
+      },
+      {
+        "title": "YouTube 原片：免手動切模型！開 Orchestrator 強大腦規劃＋快雙手執行，省 80% 額度！（Elvis Chen）",
+        "url": "https://www.youtube.com/watch?v=TBS9PuFP9aI"
+      },
+      {
+        "title": "Google Antigravity Orchestrator 機制解析（i10X）",
+        "url": "https://i10x.ai/news/google-antigravity-orchestrator-settings-planner-executor-what-to-check"
+      }
+    ]
   }
 ];
-
 if (typeof window !== "undefined") {
   window.INITIAL_AI_TOOLS_DATA = INITIAL_AI_TOOLS_DATA;
 }
