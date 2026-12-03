@@ -2082,7 +2082,7 @@ unit_value_shift_spec_arch_verify = {
         },
         {
             "title": "AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答",
-            "url": "Vibe Coding/01.軟體工程/AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html"
+            "url": "Vibe Coding/01.軟體工程/水球_AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html"
         },
         {
             "title": "軟體工程演進全景圖：從混沌到 Vibe Coding",
@@ -2099,94 +2099,6 @@ unit_value_shift_spec_arch_verify = {
             "icon": "fa-solid fa-microchip",
             "scenario": "工控邊緣通訊與狀態轉換防禦",
             "description": "在 PLC / SCADA 邊緣採集與控制情境中，以嚴格狀態機和驗收契約阻斷異常連線重試風暴與未授權寫入。"
-        }
-    ]
-}
-
-
-# 軟體工程新單元 2：AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答
-unit_engineer_skills_sdd_tdd_bdd_ddd = {
-    "id": "vibe-engineer-skills-sdd-tdd-bdd-ddd",
-    "labNumber": "12",
-    "title": "AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答",
-    "shortTitle": "AI 時代工程師必備：規格、驗收標準與 SDD/TDD/BDD/DDD",
-    "category": "軟體工程",
-    "date": "2026-11-27",
-    "summary": "水球潘（服務 20+ 企業之軟工顧問）與外商前端主管 JW 深度對談：在 AI 狂潮下，代碼生成已被自動化，工程師的護城河正式轉移至「最上游的複雜技術決策與規格定義」！本單元徹底解密 SDD、TDD、BDD、DDD 的核心本質皆為「拆解 LLM 注意力」，搭配產品生命週期與 Kano Model 技術選型矩陣、Evaluator Skill 雙模型架構審查、以及打破穀倉效應的 DDD 統一語言與 Shared Context 認知超前，助你打造不可替代的高階工程思維。",
-    "flowTitle": "AI 時代軟工上下游價值鏈與 LLM 注意力拆解流水線",
-    "resultTitle": "水球潘 × JW 實戰問答解析、決策矩陣模擬器與時間軸逐字稿",
-    "flowImage": make_svg_diagram(
-        "AI 時代工程師價值鏈與注意力拆解架構",
-        "複雜決策 (最上游·極高稀缺) -> 規格定義 (SDD/DDD) -> 注意力拆解 (TDD/BDD) -> AI 產碼 (下游) -> 雙模型 Review (Evaluator)",
-        [
-            {"num": "ENG-1", "title": "複雜決策", "sub": "最上游技術與架構權衡", "tag": "Upstream"},
-            {"num": "ENG-2", "title": "規格契約", "sub": "SDD 規格與 DDD 統一語言", "tag": "Spec/DDD"},
-            {"num": "ENG-3", "title": "注意力拆解", "sub": "TDD/BDD 單一職責化邊界", "tag": "Decompose"},
-            {"num": "ENG-4", "title": "AI 執行產碼", "sub": "LLM 落地高品質代碼", "tag": "AI Coding"},
-            {"num": "ENG-5", "title": "雙模型審查", "sub": "Evaluator 切除架構腫瘤", "tag": "Evaluator"}
-        ],
-        loop_label="打破穀倉效應：用 Shared Context 認知超前，以 SDD/TDD/BDD 成為 LLM 的頂級領航員",
-        accent="#0ea5e9"
-    ),
-    "resultImage": "Vibe Coding/01.軟體工程/AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
-    "slideUrl": "Vibe Coding/01.軟體工程/AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
-    "objective": "1. 掌握 AI 海嘯下的「上下游思維」：分清下游易替代的產碼勞務與最上游極高稀缺的架構決策。\n2. 深入理解 SDD、TDD、BDD、DDD 的共同本質：透過邊界約束化解 LLM 幻覺並「拆解大模型注意力」。\n3. 熟悉 Kano Model 與產品生命週期選型矩陣：學會在 MVP 敏捷摸索期（Vibe Coding）與核心成熟期（AI-BDD）之間切換。\n4. 掌握 Evaluator Skill 雙模型 Code Review 策略與 Shared Context 企業落地指引。",
-    "tutorialSteps": [
-        {
-            "step": "步驟 1: 建立上下游思維 — 認識軟體工程價值鏈中的稀缺技術決策",
-            "description": "剖析工程師核心資產如何從編寫程式碼轉移為規格邊界劃分與非功能性決策。"
-        },
-        {
-            "step": "步驟 2: 破解四大 D 的本質 — SDD、TDD、BDD、DDD 如何拆解 LLM 注意力",
-            "description": "掌握透過規格驅動、測試驅動與領域驅動，將龐大需求拆解為精準上下文的精髓。"
-        },
-        {
-            "step": "步驟 3: 操作互動決策器 — 需求一直改，到底該 Vibe Coding 還是 AI-BDD？",
-            "description": "運用 Kano Model 與產品生命週期矩陣，評估專案應採取的最佳工程規範等級。"
-        },
-        {
-            "step": "步驟 4: 落地 Evaluator Skill — 建立雙模型架構審查與 Shared Context 認知超前",
-            "description": "運用 Evaluator Agent 實施架構體檢，建立全團隊統一語言跨越溝通鴻溝。"
-        }
-    ],
-    "promptTemplate": "你是一位頂級軟體工程架構師兼 AI 輔助開發教練（具備水球潘顧問實戰體系）。\n請針對我即將交付給 AI Coding Agent 實作的功能模組：\n1. 【注意力拆解】：依據單一職責原則，將本功能拆解為不超過 300 行代碼的獨立驗證小任務。\n2. 【SDD 規格定義】：列出清晰的輸入/輸出邊界、型別宣告、Pre-conditions 與 Post-conditions。\n3. 【BDD 驗收案例】：以 Gherkin 語法撰寫至少 3 組 Given-When-Then 驗收測試。\n4. 【Evaluator 審查清單】：列出在 AI 產碼完成後，用來切除「架構腫瘤」的 5 個核心檢查點（如職責蔓延、過度工程、隱式耦合等）。",
-    "codeSnippet": {
-        "language": "gherkin",
-        "code": "# AI-BDD 驗收規格範例 (拆解 LLM 注意力)\nFeature: 智慧電表即時負載異常監控\n\n  Scenario: 用電功率超出安全閥值觸發警報\n    Given 產線智慧電表目前取樣週期為 1 秒\n    And 額定安全功率上限為 50.0 kW\n    When 傳感器連續 3 秒回傳功率讀數為 52.3 kW, 53.1 kW, 52.8 kW\n    Then 系統應判定為「過載警報」狀態\n    And 應發送警報推播並於 500ms 內觸發 PLC 卸載接點"
-    },
-    "references": [
-        {
-            "title": "AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答 (專屬互動頁面)",
-            "url": "Vibe Coding/01.軟體工程/AI 時代工程師還要會什麼？規格、驗收標準與 SDD、TDD、BDD、DDD 實戰問答.html",
-            "bgColor": "rgba(14, 165, 233, 0.15)",
-            "borderColor": "rgba(14, 165, 233, 0.6)",
-            "color": "#38bdf8",
-            "icon": "fa-solid fa-code-compare",
-            "badge": "本單元專題"
-        },
-        {
-            "title": "YouTube 官方原片：水球潘 × 外商前端主管 JW",
-            "url": "https://www.youtube.com/watch?v=mNQNKLhQp6E"
-        },
-        {
-            "title": "當 Vibe Coding 遇上嚴謹工程學：SDD vs BDD vs TDD 深入解析",
-            "url": "Vibe Coding/02.Skills(技能)/vibe_coding_sdd_vs_bdd_vs_tdd.html"
-        },
-        {
-            "title": "Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證",
-            "url": "Vibe Coding/01.軟體工程/Vibe Coding 時代，程式碼本身已經不值錢。真正值錢的是：需求、規格、流程、架構、驗證.html"
-        }
-    ],
-    "applications": [
-        {
-            "icon": "fa-solid fa-brain",
-            "scenario": "複雜工業物聯網 (IIoT) 數據中台架構審查",
-            "description": "在龐大時序資料流與多通訊協定整合時，以 Evaluator 審查機制切除代碼膨脹與高耦合架構腫瘤。"
-        },
-        {
-            "icon": "fa-solid fa-diagram-project",
-            "scenario": "領域驅動設計 (DDD) 統一語言與跨部門協同",
-            "description": "利用 DDD 限界上下文與 Shared Context，使產線工程師、IT 開發者與業務決策者精準同頻。"
         }
     ]
 }
@@ -3306,7 +3218,6 @@ vibe_labs = [
     unit_06_claude,
     unit_07_google,
     unit_value_shift_spec_arch_verify,
-    unit_engineer_skills_sdd_tdd_bdd_ddd,
     unit_waterball_sdd_tdd_bdd_ddd,
     unit_08_uml_blueprint,
     unit_09_uml_advanced,
