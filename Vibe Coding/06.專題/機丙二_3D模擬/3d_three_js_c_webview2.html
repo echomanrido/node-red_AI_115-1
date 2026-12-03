@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #0b1120;
+      color: #e2e8f0;
+      font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .panel-glass {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      backdrop-filter: blur(8px);
+    }
+    .led-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      transition: all 0.12s ease;
+    }
+    .led-on-green {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e, 0 0 14px rgba(34, 197, 94, 0.65);
+    }
+    .led-on-amber {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b, 0 0 14px rgba(245, 158, 11, 0.65);
+    }
+    .led-on-red {
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444, 0 0 14px rgba(239, 68, 68, 0.7);
+    }
+    .led-off {
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    .pilot-lamp {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 3px solid #475569;
+      transition: all 0.1s ease;
+    }
+    .pilot-rl-on {
+      background: radial-gradient(circle at 35% 35%, #fca5a5, #ef4444 55%, #991b1b);
+      box-shadow: 0 0 16px #ef4444, 0 0 28px rgba(239, 68, 68, 0.7);
+      border-color: #f87171;
+    }
+    .pilot-rl-off {
+      background: radial-gradient(circle at 35% 35%, #451a1a, #2a0d0d);
+    }
+    .pilot-yl-on {
+      background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 55%, #92400e);
+      box-shadow: 0 0 16px #f59e0b, 0 0 28px rgba(245, 158, 11, 0.7);
+      border-color: #fbbf24;
+    }
+    .pilot-yl-off {
+      background: radial-gradient(circle at 35% 35%, #423315, #241b09);
+    }
+    .pilot-gl-on {
+      background: radial-gradient(circle at 35% 35%, #86efac, #22c55e 55%, #166534);
+      box-shadow: 0 0 16px #22c55e, 0 0 28px rgba(34, 197, 94, 0.7);
+      border-color: #4ade80;
+    }
+    .pilot-gl-off {
+      background: radial-gradient(circle at 35% 35%, #143622, #091c11);
+    }
+    .ems-btn {
+      background: radial-gradient(circle at 35% 30%, #f87171, #dc2626 60%, #7f1d1d);
+      border: 4px solid #facc15;
+      box-shadow: 0 4px 0 #7f1d1d, 0 6px 14px rgba(0, 0, 0, 0.6);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .ems-btn.pressed {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7f1d1d, 0 0 18px rgba(239, 68, 68, 0.9);
+      border-color: #ef4444;
+    }
+    .st-btn {
+      background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a 65%, #14532d);
+      border: 3px solid #94a3b8;
+      box-shadow: 0 3px 0 #14532d;
+      transition: transform 0.08s ease;
+    }
+    .st-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #14532d;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #0f172a; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    #viewport3d canvas { display: block; position: absolute; inset: 0; width: 100% !important; height: 100% !important; cursor: grab; }
+    #viewport3d canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
+
+  <!-- Top Header -->
+  <header class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-700/80 shrink-0">
+    <div class="flex items-center gap-3">
+      <a href="../../../vibecoding.html?id=vibe-3d-twin-webview2"
+         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        <span>返回 Vibe Coding</span>
+      </a>
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center font-bold text-white text-sm shadow">
+        3D
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-white leading-tight">機電整合丙級 3D 數位孿生模擬器</h1>
+        <p class="text-[11px] text-slate-400">翻轉與真空吸盤搬運機構 · Mitsubishi FX3U I/O · C# WebView2 Ready</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Bridge Mode Selector -->
+      <div class="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700 text-xs">
+        <button id="btnModeSim" class="px-2.5 py-1 rounded-md font-medium bg-sky-600 text-white transition">內建 PLC 模擬</button>
+        <button id="btnModeTwin" class="px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition">C# 外部驅動 (Slave)</button>
+      </div>
+
+      <!-- Speed -->
+      <div class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 text-xs">
+        <span class="text-slate-400">速度</span>
+        <input id="speedSlider" type="range" min="0.5" max="3" step="0.25" value="1" class="w-16 accent-sky-500" />
+        <span id="speedVal" class="font-mono text-sky-400 w-8 text-right">1.0x</span>
+      </div>
+
+      <!-- C# Integration Modal -->
+      <button id="btnOpenCSharp" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition shadow-sm">
+        C# 數位孿生整合
+      </button>
+
+      <!-- Download standalone HTML -->
+      <button id="btnDownloadHtml" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition shadow-sm">
+        下載 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Grid -->
+  <main class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-y-auto lg:overflow-hidden">
+
+    <!-- Left: 3D Viewport + HUD -->
+    <section class="relative flex-1 min-h-[380px] lg:min-h-0 bg-slate-950 flex flex-col">
+      <div id="viewport3d" class="relative flex-1 w-full h-full overflow-hidden"></div>
+
+      <!-- Top-Left Status HUD -->
+      <div class="absolute top-3 left-3 pointer-events-none flex flex-col gap-1.5 max-w-[300px]">
+        <div class="panel-glass rounded-xl px-3 py-2 pointer-events-auto">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">SFC 動作狀態</span>
+            <span id="originBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">原點就緒</span>
+          </div>
+          <div id="sfcStepText" class="text-sm font-bold text-sky-300 mt-0.5">Step 1 · 待機狀態 (GL 亮)</div>
+          <div id="sfcDetailText" class="text-[11px] text-slate-300 mt-0.5 leading-snug">請放置圓料並切至工作模式後按 ST/RST</div>
+          <div id="timerBarWrap" class="hidden mt-1.5">
+            <div class="flex justify-between text-[10px] text-amber-300 mb-0.5">
+              <span id="timerLabel">計時中</span>
+              <span id="timerRemain" class="font-mono">0.0s</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="timerBar" class="h-full bg-amber-400 transition-all duration-75" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Counters -->
+        <div class="panel-glass rounded-xl px-3 py-1.5 flex items-center gap-3 text-xs pointer-events-auto">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+            <span class="text-slate-400">紅料:</span>
+            <span id="cntRed" class="font-mono font-bold text-white">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-400 border border-slate-500 inline-block"></span>
+            <span class="text-slate-400">黑料:</span>
+            <span id="cntBlack" class="font-mono font-bold text-white">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">翻轉:</span>
+            <span id="cntFlip" class="font-mono font-bold text-amber-300">0</span>
+          </div>
+          <button id="btnClearTray" class="ml-auto text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">清空出料</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Camera Presets -->
+      <div class="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5">
+        <button data-cam="overview" class="cam-btn px-2.5 py-1 rounded-lg panel-glass text-[11px] text-slate-200 hover:border-sky-400 transition">總覽視角</button>
+        <button data-cam="feed" class="cam-btn px-2.5 py-1 rounded-lg panel-glass text-[11px] text-slate-200 hover:border-sky-400 transition">進料/夾爪</button>
+        <button data-cam="suction" class="cam-btn px-2.5 py-1 rounded-lg panel-glass text-[11px] text-slate-200 hover:border-sky-400 transition">吸盤/出料</button>
+        <button data-cam="top" class="cam-btn px-2.5 py-1 rounded-lg panel-glass text-[11px] text-slate-200 hover:border-sky-400 transition">俯視圖</button>
+        <span class="hidden sm:inline-block text-[10px] text-slate-400 bg-slate-900/75 px-2 py-1 rounded-lg border border-slate-800">左鍵旋轉 · 右鍵平移 · 滾輪縮放</span>
+      </div>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="hidden absolute top-3 right-3 px-3 py-2 rounded-lg bg-slate-800/95 border border-sky-500/60 text-xs text-sky-200 shadow-lg transition-all z-20"></div>
+    </section>
+
+    <!-- Right Dock: Control Panel + Workpiece Feeder + Simultaneous FX3U I/O Monitor -->
+    <aside class="w-full lg:w-[580px] xl:w-[680px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-700/80 flex flex-col md:flex-row shrink-0 lg:h-full overflow-hidden">
+
+      <!-- Left Column: Control Panel & Workpiece Feeder -->
+      <div id="panelColumn" class="w-full md:w-[310px] xl:w-[340px] shrink-0 overflow-y-auto scrollbar-thin p-2.5 space-y-2.5 border-b md:border-b-0 md:border-r border-slate-700/80">
+
+        <!-- Physical Control Panel Box -->
+        <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-3.5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">六、控制面板 (Operator Panel)</h2>
+            <span id="bridgeStatusBadge" class="text-[10px] px-2 py-0.5 rounded bg-slate-700 text-slate-300 font-mono">LOCAL SIM</span>
+          </div>
+
+          <!-- 3 Pilot Lamps: RL, YL, GL -->
+          <div class="grid grid-cols-3 gap-2 bg-slate-900/90 rounded-lg p-2.5 border border-slate-700/70">
+            <div class="flex flex-col items-center gap-1">
+              <div id="lampRL" class="pilot-lamp pilot-rl-off"></div>
+              <span class="text-[11px] font-bold text-red-400">RL (Y15)</span>
+              <span class="text-[10px] text-slate-400">運轉燈</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="lampYL" class="pilot-lamp pilot-yl-off"></div>
+              <span class="text-[11px] font-bold text-amber-400">YL (Y16)</span>
+              <span class="text-[10px] text-slate-400">復歸燈</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="lampGL" class="pilot-lamp pilot-gl-on"></div>
+              <span class="text-[11px] font-bold text-emerald-400">GL (Y17)</span>
+              <span class="text-[10px] text-slate-400">待機燈</span>
+            </div>
+          </div>
+
+          <!-- Selector Switches: COS1 & COS2 -->
+          <div class="space-y-2.5">
+            <!-- COS1 -->
+            <div class="bg-slate-900/70 rounded-lg p-2.5 border border-slate-700/70">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-semibold text-slate-200">COS1 二段選擇開關 <span class="text-slate-400 font-mono">(X13)</span></span>
+                <span id="cos1Label" class="text-[11px] font-bold text-sky-400">工作模式 (右切)</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btnCos1Reset" class="py-1.5 rounded-md text-xs font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">◀ 復歸模式 (0)</button>
+                <button id="btnCos1Work" class="py-1.5 rounded-md text-xs font-semibold border border-sky-500 bg-sky-600/30 text-sky-200 transition">工作模式 (1) ▶</button>
+              </div>
+            </div>
+
+            <!-- COS2 -->
+            <div class="bg-slate-900/70 rounded-lg p-2.5 border border-slate-700/70">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-semibold text-slate-200">COS2 三段選擇開關 <span class="text-slate-400 font-mono">(X14/X15)</span></span>
+                <span id="cos2Label" class="text-[11px] font-bold text-sky-400">單一循環 (中立)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="btnCos2Flip" class="py-1.5 rounded-md text-[11px] font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">◀ 指定翻料</button>
+                <button id="btnCos2Single" class="py-1.5 rounded-md text-[11px] font-semibold border border-sky-500 bg-sky-600/30 text-sky-200 transition">單一循環</button>
+                <button id="btnCos2Cont" class="py-1.5 rounded-md text-[11px] font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">連續循環 ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pushbuttons: ST/RST & EMS -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="flex flex-col items-center justify-center bg-slate-900/70 rounded-xl p-3 border border-slate-700/70">
+              <button id="btnStRst" class="st-btn w-16 h-16 rounded-full text-white font-bold text-xs flex flex-col items-center justify-center leading-tight">
+                <span>ST/RST</span>
+                <span class="text-[9px] opacity-85">啟動/復歸</span>
+              </button>
+              <span class="text-[10px] text-slate-400 mt-2 font-mono">X16 · 復歸式按鈕</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center bg-slate-900/70 rounded-xl p-3 border border-slate-700/70">
+              <button id="btnEms" class="ems-btn w-16 h-16 rounded-full text-white font-extrabold text-xs flex flex-col items-center justify-center leading-tight">
+                <span>EMS</span>
+                <span id="emsStateTxt" class="text-[9px] font-normal">正常 (NC)</span>
+              </button>
+              <span class="text-[10px] text-slate-400 mt-2 font-mono">X17 · 壓扣式急停</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workpiece Feeding Station Controls -->
+        <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">人工進料座投料 (圓形料)</h2>
+            <span id="feedStatusTxt" class="text-[11px] font-mono text-slate-400">進料座：空 (s0=0)</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button data-part="red-up" class="feed-btn flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-700/80 border border-slate-600 text-left transition">
+              <span class="w-4 h-4 rounded-full bg-red-500 border-2 border-red-200 shrink-0"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-100">紅料 · 開口朝上</div>
+                <div class="text-[10px] text-slate-400 font-mono">s2=1, s1=1 (直接吸取)</div>
+              </div>
+            </button>
+            <button data-part="red-down" class="feed-btn flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-700/80 border border-slate-600 text-left transition">
+              <span class="w-4 h-4 rounded-full bg-red-600 border-2 border-slate-800 shrink-0"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-100">紅料 · 開口朝下</div>
+                <div class="text-[10px] text-slate-400 font-mono">s2=1, s1=0 (翻轉後吸)</div>
+              </div>
+            </button>
+            <button data-part="black-up" class="feed-btn flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-700/80 border border-slate-600 text-left transition">
+              <span class="w-4 h-4 rounded-full bg-zinc-700 border-2 border-zinc-300 shrink-0"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-100">黑料 · 開口朝上</div>
+                <div class="text-[10px] text-slate-400 font-mono">s2=0, s1=1 (RL閃爍)</div>
+              </div>
+            </button>
+            <button data-part="black-down" class="feed-btn flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-700/80 border border-slate-600 text-left transition">
+              <span class="w-4 h-4 rounded-full bg-zinc-900 border-2 border-zinc-600 shrink-0"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-100">黑料 · 開口朝下</div>
+                <div class="text-[10px] text-slate-400 font-mono">s2=0, s1=0 (翻轉+閃爍)</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="btnRandomFeed" class="flex-1 py-1.5 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/50 text-amber-200 text-xs font-semibold transition">
+              隨機放料
+            </button>
+            <button id="btnRemoveFeed" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs transition">
+              取走進料
+            </button>
+            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+              <input id="chkAutoFeed" type="checkbox" class="accent-sky-500 rounded" />
+              連續自動補料
+            </label>
+          </div>
+
+          <!-- T0 Delay Config -->
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-700/70">
+            <span>進料延遲 T0 (規格 3~5 秒)</span>
+            <div class="flex items-center gap-1.5">
+              <input id="t0Slider" type="range" min="1" max="5" step="0.5" value="3" class="w-20 accent-sky-500" />
+              <span id="t0Val" class="font-mono text-sky-300 w-7 text-right">3.0s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Simultaneous FX3U I/O Monitor (X0~X17, Y0~Y17) & SFC Log -->
+      <div id="ioColumn" class="flex-1 flex flex-col min-w-0 overflow-y-auto scrollbar-thin p-2.5 space-y-2.5">
+        <!-- Hex Summary -->
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <div class="rounded-lg bg-slate-800/90 border border-slate-700 px-2.5 py-1.5 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-semibold">輸入 X0–X17</span>
+            <span id="hexX" class="font-mono text-xs font-bold text-emerald-400">0x0000</span>
+          </div>
+          <div class="rounded-lg bg-slate-800/90 border border-slate-700 px-2.5 py-1.5 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-semibold">輸出 Y0–Y17</span>
+            <span id="hexY" class="font-mono text-xs font-bold text-amber-400">0x0000</span>
+          </div>
+        </div>
+
+        <!-- Inputs X -->
+        <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-2 shrink-0">
+          <h3 class="text-[11px] font-bold text-emerald-400 mb-1.5">輸入端 Input (X0–X17 · 八進位)</h3>
+          <div id="ioInputsGrid" class="grid grid-cols-2 gap-1 text-[10px]"></div>
+        </div>
+
+        <!-- Outputs Y -->
+        <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-2 shrink-0">
+          <div class="flex items-center justify-between mb-1.5 gap-1">
+            <h3 class="text-[11px] font-bold text-amber-400">輸出端 Output (Y0–Y17)</h3>
+            <span id="yHintText" class="text-[9px] text-slate-400 truncate">Slave 模式可點擊切換</span>
+          </div>
+          <div id="ioOutputsGrid" class="grid grid-cols-2 gap-1 text-[10px]"></div>
+        </div>
+
+        <!-- Compact SFC Event Log -->
+        <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-2 flex flex-col min-h-[120px] flex-1">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-[11px] font-bold text-slate-300">SFC 動作日誌</h3>
+            <button id="btnClearLog" class="text-[10px] px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-700 text-slate-300 border border-slate-600">清除</button>
+          </div>
+          <div id="eventLog" class="flex-1 overflow-y-auto scrollbar-thin bg-slate-950 rounded-lg border border-slate-800 p-2 font-mono text-[10px] space-y-1 max-h-40 lg:max-h-none"></div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- C# WebView2 Digital Twin Integration Modal -->
+  <div id="csharpModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-700 bg-slate-950/60">
+        <div>
+          <h2 class="text-base font-bold text-white">C# WinForms / WPF WebView2 數位孿生整合指南</h2>
+          <p class="text-xs text-slate-400">雙向 JSON 通訊介面：C# 下發 PLC 輸出 (Y0–Y17) 驅動 3D，3D 即時回傳感測器 (X0–X17) 給 C#</p>
+        </div>
+        <button id="btnCloseCSharp" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">關閉</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto scrollbar-thin p-5 space-y-4 text-xs">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-3">
+            <div class="font-bold text-sky-400 mb-1">1. C# → 3D (驅動機構與燈號)</div>
+            <p class="text-slate-300 leading-relaxed">在 C# 透過 <code class="text-amber-300">ExecuteScriptAsync</code> 或 <code class="text-amber-300">PostWebMessageAsJson</code> 傳送 FX3U 輸出狀態：</p>
+            <pre class="mt-2 p-2 rounded bg-slate-950 text-emerald-300 overflow-x-auto text-[11px]">{ "type": "setMode", "mode": "twin" }
+{ "type": "plcOutputs", "Y": { "Y0":0, "Y1":0, "Y2":1, "Y5":1, "Y15":1 } }
+// 或直接傳送 16-bit 整數遮罩 (bit0=Y0 ... bit15=Y17):
+{ "type": "plcOutputsMask", "mask": 32768 }</pre>
+          </div>
+          <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-3">
+            <div class="font-bold text-emerald-400 mb-1">2. 3D → C# (感測器與面板回授)</div>
+            <p class="text-slate-300 leading-relaxed">當任何感測器 (<code class="text-emerald-300">a0, a1, b0, b1, c0, ps1, e0, e1, s0~s2</code>) 或面板按鈕改變時，自動呼叫 <code class="text-amber-300">window.chrome.webview.postMessage</code>：</p>
+            <pre class="mt-2 p-2 rounded bg-slate-950 text-sky-300 overflow-x-auto text-[11px]">{
+  "type": "plcInputs",
+  "X": { "X0":0, "X1":1, "X3":1, "X4":1, "X7":1, "X17":1 },
+  "mask": 32922,
+  "hex": "0x809A",
+  "step": 1
+}</pre>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-indigo-300">3. C# WinForms (WebView2) 整合範例程式碼</span>
+            <button id="btnCopyCSharp" class="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-medium">複製 C# 程式碼</button>
+          </div>
+          <pre id="csharpSnippet" class="p-3 rounded-lg bg-slate-950 text-slate-200 overflow-x-auto text-[11px] leading-relaxed">using Microsoft.Web.WebView2.WinForms;
+using System.Text.Json;
+
+// 1. 初始化 WebView2 並載入下載的 mechatronics_class_c_3d_twin.html
+await webView21.EnsureCoreWebView2Async();
+webView21.CoreWebView2.WebMessageReceived += (s, e) =&gt;
+{
+    using var doc = JsonDocument.Parse(e.WebMessageAsJson);
+    var root = doc.RootElement;
+    if (root.GetProperty("type").GetString() == "plcInputs")
+    {
+        int xMask = root.GetProperty("mask").GetInt32(); // 16-bit X0~X17
+        string hex = root.GetProperty("hex").GetString() ?? "0x0000";
+        // 更新 C# WinForms LED 或寫入虛擬 PLC / 紀錄
+        this.BeginInvoke(() =&gt; lblInputHex.Text = $"3D X0-X17: {hex}");
+    }
+};
+string htmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "mechatronics_class_c_3d_twin.html");
+webView21.Source = new Uri(htmlPath);
+
+// 2. 切換 3D 進入外部 PLC 驅動模式 (Slave)
+void EnableDigitalTwinSlaveMode()
+{
+    webView21.CoreWebView2.PostWebMessageAsJson(
+        JsonSerializer.Serialize(new { type = "setMode", mode = "twin" }));
+}
+
+// 3. 在 FX3U SerialPort 輪詢收到 Y0~Y17 (16-bit) 時同步推送給 3D
+void SyncPlcOutputsTo3D(int yMask16Bit)
+{
+    webView21.CoreWebView2.PostWebMessageAsJson(
+        JsonSerializer.Serialize(new { type = "plcOutputsMask", mask = yMask16Bit }));
+}</pre>
+        </div>
+
+        <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-bold text-amber-300">4. 即時測試 JSON 封包 (模擬 C# 下發指令)</span>
+            <button id="btnTestJson" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-medium">發送測試封包</button>
+          </div>
+          <p class="text-slate-400 text-[11px] mb-1.5">此視窗可直接呼叫 <code class="text-sky-300">window.DigitalTwinAPI.receiveFromHost(json)</code> 驗證與 C# 相同的訊息格式：</p>
+          <textarea id="testJsonInput" rows="2" class="w-full p-2 rounded bg-slate-950 border border-slate-700 font-mono text-[11px] text-emerald-300">{"type":"plcOutputs","Y":{"Y2":1,"Y5":1,"Y15":1,"Y17":0}}</textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // =========================================================================
+    // 1. I/O DEFINITIONS (Official Taiwan Mechatronics Class C Spec)
+    // =========================================================================
+    const INPUT_DEFS = [
+      { addr: 'X0',  bit: 0,  sym: 'a1',     desc: '垂直缸上端點' },
+      { addr: 'X1',  bit: 1,  sym: 'a0',     desc: '垂直缸下端點' },
+      { addr: 'X2',  bit: 2,  sym: 'b1',     desc: '迴轉缸進料端點' },
+      { addr: 'X3',  bit: 3,  sym: 'b0',     desc: '迴轉缸出料端點' },
+      { addr: 'X4',  bit: 4,  sym: 'c0',     desc: '氣壓夾爪開極限' },
+      { addr: 'X5',  bit: 5,  sym: 'ps1',    desc: '真空吸盤壓力開關' },
+      { addr: 'X6',  bit: 6,  sym: 'e1',     desc: '迴轉馬達正轉端點' },
+      { addr: 'X7',  bit: 7,  sym: 'e0',     desc: '迴轉馬達反轉端點' },
+      { addr: 'X10', bit: 8,  sym: 's0',     desc: '進料感測器' },
+      { addr: 'X11', bit: 9,  sym: 's1',     desc: '姿勢感測器(朝上=1)' },
+      { addr: 'X12', bit: 10, sym: 's2',     desc: '顏色感測器(紅=1)' },
+      { addr: 'X13', bit: 11, sym: 'COS1',   desc: '復歸(0)/工作(1)' },
+      { addr: 'X14', bit: 12, sym: 'COS2_L', desc: '單一(0)/指定翻料(1)' },
+      { addr: 'X15', bit: 13, sym: 'COS2_R', desc: '單一(0)/連續循環(1)' },
+      { addr: 'X16', bit: 14, sym: 'ST/RST', desc: '啟動鈕/復歸鈕' },
+      { addr: 'X17', bit: 15, sym: 'EMS',    desc: '緊急停止(NC正常=1)' }
+    ];
+
+    const OUTPUT_DEFS = [
+      { addr: 'Y0',  bit: 0,  sym: 'A+', desc: '垂直缸上升' },
+      { addr: 'Y1',  bit: 1,  sym: 'A-', desc: '垂直缸下降' },
+      { addr: 'Y2',  bit: 2,  sym: 'B',  desc: '迴轉缸轉至進料端' },
+      { addr: 'Y3',  bit: 3,  sym: 'C+', desc: '氣壓夾爪夾料' },
+      { addr: 'Y4',  bit: 4,  sym: 'C-', desc: '氣壓夾爪放鬆' },
+      { addr: 'Y5',  bit: 5,  sym: 'D+', desc: '真空吸盤吸' },
+      { addr: 'Y6',  bit: 6,  sym: 'R1', desc: '迴轉馬達正轉(M+)' },
+      { addr: 'Y7',  bit: 7,  sym: 'R2', desc: '迴轉馬達反轉(M-)' },
+      { addr: 'Y10', bit: 8,  sym: 'D-', desc: '真空吸盤放' },
+      { addr: 'Y15', bit: 13, sym: 'RL', desc: '紅燈 (運轉燈)' },
+      { addr: 'Y16', bit: 14, sym: 'YL', desc: '黃燈 (復歸燈)' },
+      { addr: 'Y17', bit: 15, sym: 'GL', desc: '綠燈 (待機燈)' }
+    ];
+
+    // =========================================================================
+    // 2. MACHINE & PLC STATE
+    // =========================================================================
+    const X = {};
+    INPUT_DEFS.forEach(d => { X[d.addr] = 0; });
+    const Y = {};
+    OUTPUT_DEFS.forEach(d => { Y[d.addr] = 0; });
+
+    // Panel switches default: Work mode (COS1=1), Single Cycle (COS2=center), EMS released (NC=1)
+    X.X13 = 1; // COS1 = Work
+    X.X14 = 0; // COS2_L = 0
+    X.X15 = 0; // COS2_R = 0
+    X.X16 = 0; // ST/RST
+    X.X17 = 1; // EMS NC (1 = normal, 0 = E-STOP pressed)
+
+    const mech = {
+      // Normalized actuator positions
+      liftPos: 0.0,        // 0 = a0 (bottom), 1 = a1 (top)
+      armAngle: 0.0,       // 0 = b0 (discharge), 1 = b1 (feed)
+      jawClose: 0.0,       // 0 = c0 (open), 1 = closed
+      motorAngle: 0.0,     // 0 = e0 (0 deg), 1 = e1 (180 deg)
+      vacuumActive: false, // double-solenoid latched vacuum valve state
+      gripperLatched: false, // double-solenoid latched gripper state (true = closed)
+      lastInputMask: -1
+    };
+
+    const sim = {
+      controlMode: 'sim', // 'sim' | 'twin'
+      speed: 1.0,
+      t0Duration: 3.0,    // 3~5s per spec
+      autoFeed: false,
+      step: 1,            // SFC step number
+      stepName: 'Step 1 · 待機狀態',
+      stepDetail: '機構位於原點，請放置圓料後按 ST/RST 啟動',
+      timer: 0,
+      timerTarget: 0,
+      timerLabel: '',
+      blinkClock: 0,
+      blinkState: false,
+      // Latched workpiece inspection memory (Step 2)
+      memColorRed: true,
+      memFaceUp: true,
+      blackBlinkActive: false,
+      homingTimer: 0,
+      homingStartedWithGripClosed: false,
+      motorTargetDir: 1, // +1 for R1 (e0->e1), -1 for R2 (e1->e0)
+      stPulse: false,
+      counters: { red: 0, black: 0, flip: 0 }
+    };
+
+    // Active workpiece in station + discharged workpieces sliding/resting on chute
+    // part: { id, color: 'red'|'black', faceUp: bool, holder: 'feed'|'gripper'|'suction'|'chute'|'done', mesh, chuteT }
+    let activePart = null;
+    const dischargedParts = [];
+    let partIdCounter = 1;
+
+    // =========================================================================
+    // 3. THREE.JS 3D SCENE SETUP
+    // =========================================================================
+    const container = document.getElementById('viewport3d');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d1526);
+    scene.fog = new THREE.FogExp2(0x0d1526, 0.032);
+
+    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / Math.max(container.clientHeight, 1), 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
+    dirLight.position.set(5.5, 9.5, 6.0);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.camera.near = 1;
+    dirLight.shadow.camera.far = 25;
+    const d = 5.5;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    rimLight.position.set(-6, 5, -5);
+    scene.add(rimLight);
+
+    // Floor Grid
+    const gridHelper = new THREE.GridHelper(22, 22, 0x334155, 0x1e293b);
+    gridHelper.position.y = -0.02;
+    scene.add(gridHelper);
+
+    // Materials
+    const matAlum = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.72, roughness: 0.28 });
+    const matAlumDark = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.65, roughness: 0.35 });
+    const matSteel = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.15 });
+    const matRedAnod = new THREE.MeshStandardMaterial({ color: 0xc81e1e, metalness: 0.58, roughness: 0.32 });
+    const matYellowLabel = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.15, roughness: 0.5 });
+    const matBlackBody = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.35, roughness: 0.55 });
+    const matBlueTube = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.1, roughness: 0.35 });
+    const matSuctionWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.05, roughness: 0.45 });
+    const matChuteSteel = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.22 });
+
+    // Sensor LED Helper
+    const sensorLeds = {};
+    function createSensorLed(name, radius = 0.045) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        emissive: 0x000000,
+        emissiveIntensity: 1.4,
+        roughness: 0.3
+      });
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 12), mat);
+      sensorLeds[name] = { mesh, mat };
+      return mesh;
+    }
+
+    function setSensorLed(name, isOn, hexColor = 0x22c55e) {
+      const item = sensorLeds[name];
+      if (!item) return;
+      if (isOn) {
+        item.mat.color.setHex(hexColor);
+        item.mat.emissive.setHex(hexColor);
+      } else {
+        item.mat.color.setHex(0x1e293b);
+        item.mat.emissive.setHex(0x000000);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 01: Aluminum T-Slot Base Plate (基板)
+    // -------------------------------------------------------------------------
+    const stationGroup = new THREE.Group();
+    scene.add(stationGroup);
+
+    const basePlate = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.22, 4.8), matAlum);
+    basePlate.position.set(0.15, 0.11, 0.2);
+    basePlate.receiveShadow = true;
+    basePlate.castShadow = true;
+    stationGroup.add(basePlate);
+
+    // T-Slot grooves on base plate
+    const grooveMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.6 });
+    for (let z = -1.9; z <= 2.3; z += 0.35) {
+      const groove = new THREE.Mesh(new THREE.BoxGeometry(6.78, 0.015, 0.06), grooveMat);
+      groove.position.set(0.15, 0.222, z);
+      stationGroup.add(groove);
+    }
+
+    // Rear DIN rail: Module 06 (端子台/繼電器) & Module 07 (電磁閥組)
+    const manifoldBase = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.38, 0.52), matAlumDark);
+    manifoldBase.position.set(-1.6, 0.41, -1.95);
+    manifoldBase.castShadow = true;
+    stationGroup.add(manifoldBase);
+    for (let i = 0; i < 5; i++) {
+      const valve = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.42, 0.38), matBlackBody);
+      valve.position.set(-2.35 + i * 0.38, 0.72, -1.95);
+      valve.castShadow = true;
+      stationGroup.add(valve);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.34), matBlueTube);
+      cap.position.set(-2.35 + i * 0.38, 0.96, -1.95);
+      stationGroup.add(cap);
+    }
+
+    const terminalBlock = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.28, 0.45), matBlackBody);
+    terminalBlock.position.set(1.5, 0.36, -1.95);
+    terminalBlock.castShadow = true;
+    stationGroup.add(terminalBlock);
+
+    // -------------------------------------------------------------------------
+    // MODULE 04: Feeding Station (進料座) at (0, y, -1.1)
+    // -------------------------------------------------------------------------
+    const FEED_X = 0.0;
+    const FEED_Z = -1.1;
+    const FEED_TOP_Y = 1.48; // bottom of workpiece sits here
+
+    const feedPost = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.05, 0.56), matAlum);
+    feedPost.position.set(FEED_X, 0.22 + 0.525, FEED_Z);
+    feedPost.castShadow = true;
+    feedPost.receiveShadow = true;
+    stationGroup.add(feedPost);
+
+    // Feed cup base + outer ring
+    const feedCupBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.22, 32), matAlum);
+    feedCupBase.position.set(FEED_X, 1.37, FEED_Z);
+    feedCupBase.castShadow = true;
+    feedCupBase.receiveShadow = true;
+    stationGroup.add(feedCupBase);
+
+    // Subtle rim lip around feed nest
+    const feedRim = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.035, 12, 32), matAlumDark);
+    feedRim.rotation.x = Math.PI / 2;
+    feedRim.position.set(FEED_X, 1.49, FEED_Z);
+    stationGroup.add(feedRim);
+
+    // s0 (Presence) & s1 (Posture) sensor probes inside/under feed cup
+    const s0Led = createSensorLed('s0', 0.05);
+    s0Led.position.set(FEED_X - 0.26, 1.34, FEED_Z + 0.35);
+    stationGroup.add(s0Led);
+
+    const s1Led = createSensorLed('s1', 0.05);
+    s1Led.position.set(FEED_X + 0.26, 1.34, FEED_Z + 0.35);
+    stationGroup.add(s1Led);
+
+    // s2 (Color Sensor) on L-bracket behind/side of feed cup
+    const s2Bracket = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 0.14), matAlumDark);
+    s2Bracket.position.set(FEED_X, 1.35, FEED_Z - 0.72);
+    stationGroup.add(s2Bracket);
+    const s2Body = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.36, 16), matBlackBody);
+    s2Body.rotation.x = Math.PI / 2;
+    s2Body.position.set(FEED_X, 1.68, FEED_Z - 0.56);
+    stationGroup.add(s2Body);
+    const s2Led = createSensorLed('s2', 0.048);
+    s2Led.position.set(FEED_X, 1.76, FEED_Z - 0.62);
+    stationGroup.add(s2Led);
+
+    // -------------------------------------------------------------------------
+    // MODULE 02: Vertical Dual-Rod Slide (A) + DC Motor (E) + Gripper (C)
+    // Positioned at left of Feeding Station
+    // -------------------------------------------------------------------------
+    const SLIDE_X = -2.15;
+    const SLIDE_Z = FEED_Z;
+
+    // Vertical column frame
+    const slideFrame = new THREE.Mesh(new THREE.BoxGeometry(0.45, 3.4, 0.65), matAlum);
+    slideFrame.position.set(SLIDE_X - 0.35, 0.22 + 1.7, SLIDE_Z);
+    slideFrame.castShadow = true;
+    slideFrame.receiveShadow = true;
+    stationGroup.add(slideFrame);
+
+    // Top & bottom plates of dual-rod slide
+    const slideTopCap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.14, 0.72), matBlackBody);
+    slideTopCap.position.set(SLIDE_X - 0.08, 3.55, SLIDE_Z);
+    slideTopCap.castShadow = true;
+    stationGroup.add(slideTopCap);
+
+    const slideBotCap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.16, 0.72), matAlumDark);
+    slideBotCap.position.set(SLIDE_X - 0.08, 0.30, SLIDE_Z);
+    stationGroup.add(slideBotCap);
+
+    // Dual stainless steel vertical guide rods
+    [-0.22, 0.22].forEach(dz => {
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 3.15, 16), matSteel);
+      rod.position.set(SLIDE_X + 0.12, 1.92, SLIDE_Z + dz);
+      rod.castShadow = true;
+      stationGroup.add(rod);
+    });
+
+    // Limit switch LEDs a0 (bottom) & a1 (top)
+    const a1Led = createSensorLed('a1', 0.05);
+    a1Led.position.set(SLIDE_X - 0.10, 2.95, SLIDE_Z + 0.36);
+    stationGroup.add(a1Led);
+    const a0Led = createSensorLed('a0', 0.05);
+    a0Led.position.set(SLIDE_X - 0.10, 1.50, SLIDE_Z + 0.36);
+    stationGroup.add(a0Led);
+
+    // Moving Vertical Carriage Group (A)
+    const LIFT_Y_MIN = 1.72; // aligned with workpiece center at FEED_TOP_Y + 0.24
+    const LIFT_Y_MAX = 2.85; // high enough to flip 180 deg clear of feed cup
+    const verticalCarriage = new THREE.Group();
+    verticalCarriage.position.set(SLIDE_X + 0.15, LIFT_Y_MIN, SLIDE_Z);
+    stationGroup.add(verticalCarriage);
+
+    const carriageBlock = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.68), matAlum);
+    carriageBlock.castShadow = true;
+    verticalCarriage.add(carriageBlock);
+
+    // DC Motor (E) mounted on carriage facing +X
+    const motorHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.56, 24), matBlackBody);
+    motorHousing.rotation.z = Math.PI / 2;
+    motorHousing.position.set(0.45, 0, 0);
+    motorHousing.castShadow = true;
+    verticalCarriage.add(motorHousing);
+
+    const e0Led = createSensorLed('e0', 0.045);
+    e0Led.position.set(0.45, -0.22, 0.24);
+    verticalCarriage.add(e0Led);
+    const e1Led = createSensorLed('e1', 0.045);
+    e1Led.position.set(0.45, 0.22, 0.24);
+    verticalCarriage.add(e1Led);
+
+    // Rotary Shaft + Pneumatic Gripper Assembly (rotates around X-axis by 0..PI)
+    const gripperPivot = new THREE.Group();
+    gripperPivot.position.set(0.75, 0, 0);
+    verticalCarriage.add(gripperPivot);
+
+    // Coupling + mounting flange (red anodized like photo)
+    const flange = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.44, 0.44), matRedAnod);
+    flange.position.set(0.08, 0, 0);
+    flange.castShadow = true;
+    gripperPivot.add(flange);
+
+    // Gripper silver body
+    const gripperBody = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.28, 0.42), matAlum);
+    gripperBody.position.set(0.38, 0, 0);
+    gripperBody.castShadow = true;
+    gripperPivot.add(gripperBody);
+
+    const c0Led = createSensorLed('c0', 0.042);
+    c0Led.position.set(0.38, 0.16, 0.18);
+    gripperPivot.add(c0Led);
+
+    // Two parallel red anodized fingers extending to FEED_X (x_local = 2.0 - 0.75 = 1.25)
+    // Distance from verticalCarriage.x (-2.0) to FEED_X (0.0) is 2.0.
+    // gripperPivot is at +0.75 -> local X to workpiece center is 1.25!
+    const JAW_OPEN_Z = 0.52;
+    const JAW_CLOSED_Z = 0.34;
+
+    function buildJaw(sign) {
+      const jawGroup = new THREE.Group();
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.14, 0.10), matRedAnod);
+      arm.position.set(0.95, 0, 0);
+      arm.castShadow = true;
+      jawGroup.add(arm);
+      // Curved tip pad gripping the cylinder
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.08), matRedAnod);
+      pad.position.set(1.25, 0, -sign * 0.04);
+      jawGroup.add(pad);
+      jawGroup.position.set(0, 0, sign * JAW_OPEN_Z);
+      return jawGroup;
+    }
+
+    const jawFront = buildJaw(1);
+    const jawBack = buildJaw(-1);
+    gripperPivot.add(jawFront);
+    gripperPivot.add(jawBack);
+
+    // Attachment point on gripper for held workpiece (center of jaws)
+    const gripperHoldAnchor = new THREE.Group();
+    gripperHoldAnchor.position.set(1.25, 0, 0);
+    gripperPivot.add(gripperHoldAnchor);
+
+    // -------------------------------------------------------------------------
+    // MODULE 05: Discharge Station & Sloped Chute (出料座及斜坡道)
+    // Positioned at (0, y, +1.80)
+    // -------------------------------------------------------------------------
+    const DISCH_X = 0.0;
+    const DISCH_Z = 1.80;
+
+    // Discharge support column
+    const dischBase = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.45, 0.92), matAlum);
+    dischBase.position.set(DISCH_X, 0.22 + 0.225, DISCH_Z);
+    dischBase.castShadow = true;
+    dischBase.receiveShadow = true;
+    stationGroup.add(dischBase);
+
+    // Silver discharge ring funnel
+    const dischRing = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.48, 32, 1, true), matAlum);
+    dischRing.position.set(DISCH_X, 0.91, DISCH_Z);
+    dischRing.castShadow = true;
+    stationGroup.add(dischRing);
+
+    const dischRim = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.04, 12, 32), matSteel);
+    dischRim.rotation.x = Math.PI / 2;
+    dischRim.position.set(DISCH_X, 1.15, DISCH_Z);
+    stationGroup.add(dischRim);
+
+    // Stainless sloped chute (斜坡道) extending toward -X / front-left
+    const chuteGroup = new THREE.Group();
+    chuteGroup.position.set(DISCH_X - 0.95, 0.56, DISCH_Z);
+    chuteGroup.rotation.z = 0.22; // slopes down toward -X
+    stationGroup.add(chuteGroup);
+
+    const chuteFloor = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.05, 0.88), matChuteSteel);
+    chuteFloor.receiveShadow = true;
+    chuteFloor.castShadow = true;
+    chuteGroup.add(chuteFloor);
+
+    [-0.44, 0.44].forEach(dz => {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.20, 0.04), matChuteSteel);
+      wall.position.set(0, 0.10, dz);
+      chuteGroup.add(wall);
+    });
+    // End stopper at bottom of chute
+    const chuteStop = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.92), matChuteSteel);
+    chuteStop.position.set(-0.88, 0.10, 0);
+    chuteGroup.add(chuteStop);
+
+    // -------------------------------------------------------------------------
+    // MODULE 03: Rotary Cylinder (B) + Belt Swing Arm + Vacuum Cup (D)
+    // Pivot at (x=1.45, y=2.58, z=0.35), arm radius R = 1.45 in Y-Z plane!
+    // At angle=0 (b0): z = 0.35 + 1.45 = +1.80 (DISCH_Z)
+    // At angle=PI (b1): z = 0.35 - 1.45 = -1.10 (FEED_Z)
+    // -------------------------------------------------------------------------
+    const ARM_PIVOT_X = 1.48;
+    const ARM_PIVOT_Y = 2.58;
+    const ARM_PIVOT_Z = 0.35;
+    const ARM_RADIUS  = 1.45;
+
+    // Vertical aluminum extrusion column on right side
+    const rotCol = new THREE.Mesh(new THREE.BoxGeometry(0.52, 3.65, 0.52), matAlum);
+    rotCol.position.set(ARM_PIVOT_X + 0.65, 0.22 + 1.825, ARM_PIVOT_Z);
+    rotCol.castShadow = true;
+    rotCol.receiveShadow = true;
+    stationGroup.add(rotCol);
+
+    // Rotary Actuator Cylinder (B)
+    const rotActuator = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.65, 24), matAlumDark);
+    rotActuator.rotation.z = Math.PI / 2;
+    rotActuator.position.set(ARM_PIVOT_X + 0.15, ARM_PIVOT_Y, ARM_PIVOT_Z);
+    rotActuator.castShadow = true;
+    stationGroup.add(rotActuator);
+
+    const b0Led = createSensorLed('b0', 0.05);
+    b0Led.position.set(ARM_PIVOT_X + 0.15, ARM_PIVOT_Y + 0.34, ARM_PIVOT_Z + 0.18);
+    stationGroup.add(b0Led);
+    const b1Led = createSensorLed('b1', 0.05);
+    b1Led.position.set(ARM_PIVOT_X + 0.15, ARM_PIVOT_Y + 0.34, ARM_PIVOT_Z - 0.18);
+    stationGroup.add(b1Led);
+
+    // Rotary Swing Arm Group (rotates around X-axis)
+    const rotaryArmPivot = new THREE.Group();
+    rotaryArmPivot.position.set(ARM_PIVOT_X - 0.18, ARM_PIVOT_Y, ARM_PIVOT_Z);
+    stationGroup.add(rotaryArmPivot);
+
+    // Red anodized timing-belt arm extending along +Z by ARM_RADIUS
+    const armBeam = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.32, ARM_RADIUS + 0.32), matRedAnod);
+    armBeam.position.set(0, 0, ARM_RADIUS / 2);
+    armBeam.castShadow = true;
+    rotaryArmPivot.add(armBeam);
+
+    // Belt pulley cover hubs
+    [0, ARM_RADIUS].forEach(zPos => {
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.26, 20), matAlumDark);
+      hub.rotation.z = Math.PI / 2;
+      hub.position.set(0, 0, zPos);
+      rotaryArmPivot.add(hub);
+    });
+
+    // Vacuum Suction Head (counter-rotated by -armAngle to stay vertical via internal belt!)
+    const suctionHeadGroup = new THREE.Group();
+    suctionHeadGroup.position.set(0, 0, ARM_RADIUS);
+    rotaryArmPivot.add(suctionHeadGroup);
+
+    // Horizontal cantilever bar from arm tip (x = 1.30) over to center (x = 0.0)
+    const CANTILEVER_LEN = ARM_PIVOT_X - 0.18; // 1.30
+    const cantBar = new THREE.Mesh(new THREE.BoxGeometry(CANTILEVER_LEN + 0.22, 0.24, 0.26), matRedAnod);
+    cantBar.position.set(-CANTILEVER_LEN / 2, 0, 0);
+    cantBar.castShadow = true;
+    suctionHeadGroup.add(cantBar);
+
+    // Yellow "吸盤組" housing block at x = -CANTILEVER_LEN (world X = 0.0!)
+    const suctionBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.36), matYellowLabel);
+    suctionBox.position.set(-CANTILEVER_LEN, -0.26, 0);
+    suctionBox.castShadow = true;
+    suctionHeadGroup.add(suctionBox);
+
+    // Vacuum pressure sensor LED (ps1) on the yellow housing
+    const ps1Led = createSensorLed('ps1', 0.048);
+    ps1Led.position.set(-CANTILEVER_LEN, -0.22, 0.20);
+    suctionHeadGroup.add(ps1Led);
+
+    // Steel stem + white bellows vacuum suction cup (D)
+    const cupStem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.20, 16), matSteel);
+    cupStem.position.set(-CANTILEVER_LEN, -0.52, 0);
+    suctionHeadGroup.add(cupStem);
+
+    const cupBellows = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.19, 0.16, 20), matSuctionWhite);
+    cupBellows.position.set(-CANTILEVER_LEN, -0.66, 0);
+    cupBellows.castShadow = true;
+    suctionHeadGroup.add(cupBellows);
+
+    // Vacuum tube loop (decorative blue air hose)
+    const tubeCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-CANTILEVER_LEN, 0.12, 0),
+      new THREE.Vector3(-CANTILEVER_LEN + 0.35, 0.58, 0.1),
+      new THREE.Vector3(-0.2, 0.45, 0.05),
+      new THREE.Vector3(0, 0.16, 0)
+    ]);
+    const airTube = new THREE.Mesh(new THREE.TubeGeometry(tubeCurve, 20, 0.025, 8, false), matBlueTube);
+    suctionHeadGroup.add(airTube);
+
+    // Attachment anchor directly under suction cup
+    // World Y at angle=0 or PI: ARM_PIVOT_Y (2.58) - 0.74 (cup bottom) = 1.84.
+    // Workpiece height = 0.44 -> center at FEED_TOP_Y + 0.22 = 1.70, top at 1.92.
+    // So anchor at y = -0.88 puts workpiece top flush against the cup!
+    const suctionHoldAnchor = new THREE.Group();
+    suctionHoldAnchor.position.set(-CANTILEVER_LEN, -0.90, 0);
+    suctionHeadGroup.add(suctionHoldAnchor);
+
+    // -------------------------------------------------------------------------
+    // WORKPIECE FACTORY (09 圓形料：紅 / 黑，有開口端與封閉端)
+    // -------------------------------------------------------------------------
+    const PART_RADIUS = 0.33;
+    const PART_HEIGHT = 0.44;
+
+    function createWorkpieceMesh(colorName, faceUp) {
+      const group = new THREE.Group();
+      const isRed = colorName === 'red';
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: isRed ? 0xdc2626 : 0x18181b,
+        metalness: 0.15,
+        roughness: 0.38
+      });
+      const cavityMat = new THREE.MeshStandardMaterial({
+        color: isRed ? 0x450a0a : 0x050507,
+        metalness: 0.1,
+        roughness: 0.85
+      });
+      const rimAccentMat = new THREE.MeshStandardMaterial({
+        color: isRed ? 0xfca5a5 : 0x71717a,
+        metalness: 0.2,
+        roughness: 0.35
+      });
+
+      // Outer cylinder
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(PART_RADIUS, PART_RADIUS, PART_HEIGHT, 32), bodyMat);
+      cyl.castShadow = true;
+      cyl.receiveShadow = true;
+      group.add(cyl);
+
+      // Opening side (local +Y): dark inner recess + bright top bevel ring so user clearly sees opening!
+      const recess = new THREE.Mesh(new THREE.CylinderGeometry(PART_RADIUS * 0.72, PART_RADIUS * 0.72, 0.03, 28), cavityMat);
+      recess.position.y = PART_HEIGHT / 2 + 0.002;
+      group.add(recess);
+
+      const openRing = new THREE.Mesh(new THREE.TorusGeometry(PART_RADIUS * 0.84, 0.035, 10, 32), rimAccentMat);
+      openRing.rotation.x = Math.PI / 2;
+      openRing.position.y = PART_HEIGHT / 2;
+      group.add(openRing);
+
+      // Closed flat bottom side (local -Y): solid cap
+      const bottomCap = new THREE.Mesh(new THREE.CylinderGeometry(PART_RADIUS * 0.92, PART_RADIUS * 0.92, 0.015, 24), bodyMat);
+      bottomCap.position.y = -PART_HEIGHT / 2 - 0.002;
+      group.add(bottomCap);
+
+      // Orientation: if faceUp=true -> opening on +Y (rotX = 0); if faceUp=false -> opening on -Y (rotX = Math.PI)
+      group.rotation.x = faceUp ? 0 : Math.PI;
+      return group;
+    }
+
+    function spawnPartOnFeed(colorName, faceUp) {
+      if (activePart && activePart.holder === 'feed') {
+        scene.remove(activePart.mesh);
+        activePart = null;
+      } else if (activePart) {
+        showToast('機構正在處理料件中，請稍候再投料');
+        return false;
+      }
+      const mesh = createWorkpieceMesh(colorName, faceUp);
+      mesh.position.set(FEED_X, FEED_TOP_Y + PART_HEIGHT / 2, FEED_Z);
+      scene.add(mesh);
+      activePart = {
+        id: partIdCounter++,
+        color: colorName,
+        faceUp: faceUp,
+        holder: 'feed',
+        mesh: mesh,
+        chuteT: 0
+      };
+      addLog(`人工投料：${colorName === 'red' ? '紅料' : '黑料'} (開口${faceUp ? '朝上' : '朝下'})`);
+      updateFeedStatusUI();
+      return true;
+    }
+
+    function removeFeedPart() {
+      if (activePart && activePart.holder === 'feed') {
+        scene.remove(activePart.mesh);
+        activePart = null;
+        addLog('已手動取走進料座料件');
+        updateFeedStatusUI();
+      } else {
+        showToast('進料座目前沒有可取走的料件');
+      }
+    }
+
+    // =========================================================================
+    // 4. CUSTOM ORBIT / PAN / ZOOM CAMERA CONTROLLER (Zero external plugins)
+    // =========================================================================
+    const camState = {
+      target: new THREE.Vector3(0.0, 1.45, 0.25),
+      radius: 8.6,
+      theta: 0.62,   // horizontal angle
+      phi: 1.08,     // vertical polar angle
+      isDragging: false,
+      isPanning: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function updateCameraTransform() {
+      camState.phi = Math.max(0.18, Math.min(Math.PI / 2 - 0.04, camState.phi));
+      camState.radius = Math.max(3.2, Math.min(18, camState.radius));
+      const sinPhi = Math.sin(camState.phi);
+      camera.position.set(
+        camState.target.x + camState.radius * sinPhi * Math.sin(camState.theta),
+        camState.target.y + camState.radius * Math.cos(camState.phi),
+        camState.target.z + camState.radius * sinPhi * Math.cos(camState.theta)
+      );
+      camera.lookAt(camState.target);
+    }
+    updateCameraTransform();
+
+    const domEl = renderer.domElement;
+    domEl.addEventListener('contextmenu', e => e.preventDefault());
+    domEl.addEventListener('pointerdown', e => {
+      camState.isDragging = true;
+      camState.isPanning = (e.button === 2 || e.shiftKey);
+      camState.lastX = e.clientX;
+      camState.lastY = e.clientY;
+      domEl.setPointerCapture(e.pointerId);
+    });
+    domEl.addEventListener('pointermove', e => {
+      if (!camState.isDragging) return;
+      const dx = e.clientX - camState.lastX;
+      const dy = e.clientY - camState.lastY;
+      camState.lastX = e.clientX;
+      camState.lastY = e.clientY;
+      if (camState.isPanning) {
+        const panSpeed = camState.radius * 0.0014;
+        const right = new THREE.Vector3();
+        camera.getWorldDirection(right);
+        right.cross(camera.up).normalize();
+        camState.target.addScaledVector(right, -dx * panSpeed);
+        camState.target.y += dy * panSpeed;
+      } else {
+        camState.theta -= dx * 0.007;
+        camState.phi -= dy * 0.007;
+      }
+      updateCameraTransform();
+    });
+    domEl.addEventListener('pointerup', e => {
+      camState.isDragging = false;
+      try { domEl.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+    domEl.addEventListener('wheel', e => {
+      e.preventDefault();
+      camState.radius += e.deltaY * 0.006;
+      updateCameraTransform();
+    }, { passive: false });
+
+    function setCameraPreset(preset) {
+      if (preset === 'overview') {
+        camState.target.set(0.0, 1.45, 0.25); camState.radius = 8.6; camState.theta = 0.62; camState.phi = 1.08;
+      } else if (preset === 'feed') {
+        camState.target.set(-0.65, 1.75, -1.05); camState.radius = 4.9; camState.theta = 0.25; camState.phi = 1.18;
+      } else if (preset === 'suction') {
+        camState.target.set(0.35, 1.55, 1.25); camState.radius = 5.4; camState.theta = 0.95; camState.phi = 1.05;
+      } else if (preset === 'top') {
+        camState.target.set(0.0, 1.2, 0.25); camState.radius = 9.0; camState.theta = 0.01; camState.phi = 0.22;
+      }
+      updateCameraTransform();
+    }
+
+    // =========================================================================
+    // 5. PHYSICS & ACTUATOR KINEMATICS (Driven purely by Y0–Y10!)
+    // =========================================================================
+    function stepPhysics(dt) {
+      const emsPressed = (X.X17 === 0);
+
+      // Pneumatic double-solenoid latching for Gripper (C+/C-) and Vacuum (D+/D-)
+      // Even if EMS cuts power, double-solenoid keeps holding the part so it NEVER drops!
+      if (!emsPressed) {
+        if (Y.Y3 && !Y.Y4) mech.gripperLatched = true;
+        else if (Y.Y4 && !Y.Y3) mech.gripperLatched = false;
+
+        if (Y.Y5 && !Y.Y10) mech.vacuumActive = true;
+        else if (Y.Y10 && !Y.Y5) mech.vacuumActive = false;
+
+        // Vertical Cylinder A (double-solenoid: Y0=A+, Y1=A-)
+        const liftSpeed = 1.45;
+        if (Y.Y0 && !Y.Y1) mech.liftPos = Math.min(1, mech.liftPos + liftSpeed * dt);
+        else if (Y.Y1 && !Y.Y0) mech.liftPos = Math.max(0, mech.liftPos - liftSpeed * dt);
+
+        // Rotary Cylinder B (single-solenoid spring return: Y2=1 -> b1 feed, Y2=0 -> b0 discharge)
+        const armSpeed = 1.25;
+        if (Y.Y2) mech.armAngle = Math.min(1, mech.armAngle + armSpeed * dt);
+        else mech.armAngle = Math.max(0, mech.armAngle - armSpeed * dt);
+
+        // DC Motor E (Y6=R1 forward e0->e1, Y7=R2 reverse e1->e0)
+        const motorSpeed = 1.4;
+        if (Y.Y6 && !Y.Y7) mech.motorAngle = Math.min(1, mech.motorAngle + motorSpeed * dt);
+        else if (Y.Y7 && !Y.Y6) mech.motorAngle = Math.max(0, mech.motorAngle - motorSpeed * dt);
+      }
+
+      // Gripper finger mechanical motion (follows latched pneumatic air pressure)
+      const jawSpeed = 4.0;
+      if (mech.gripperLatched) mech.jawClose = Math.min(1, mech.jawClose + jawSpeed * dt);
+      else mech.jawClose = Math.max(0, mech.jawClose - jawSpeed * dt);
+
+      // Update 3D transforms
+      verticalCarriage.position.y = LIFT_Y_MIN + mech.liftPos * (LIFT_Y_MAX - LIFT_Y_MIN);
+      gripperPivot.rotation.x = mech.motorAngle * Math.PI;
+      const jawZ = JAW_OPEN_Z - mech.jawClose * (JAW_OPEN_Z - JAW_CLOSED_Z);
+      jawFront.position.z = jawZ;
+      jawBack.position.z = -jawZ;
+
+      const radArm = mech.armAngle * Math.PI;
+      // Rotate negative X so +Z arm swings UP (+Y) and over to -Z (Feed)!
+      rotaryArmPivot.rotation.x = -radArm;
+      // Counter-rotate suction head via internal timing belt so it stays vertical!
+      suctionHeadGroup.rotation.x = radArm;
+
+      // Handle Workpiece Attachment / Transfer
+      if (activePart) {
+        // 1. Gripper grabs part from feed station when at bottom (a0) and jaws close
+        if (activePart.holder === 'feed' && mech.liftPos < 0.05 && mech.jawClose > 0.85) {
+          activePart.holder = 'gripper';
+          gripperHoldAnchor.add(activePart.mesh);
+          activePart.mesh.position.set(0, 0, 0);
+          // Preserve world orientation relative to current gripperPivot.rotation.x
+          const worldRotX = activePart.faceUp ? 0 : Math.PI;
+          activePart.mesh.rotation.set(worldRotX - gripperPivot.rotation.x, 0, 0);
+        }
+        // 2. Gripper releases part back onto feed station when at bottom (a0) and jaws open
+        else if (activePart.holder === 'gripper' && mech.liftPos < 0.05 && mech.jawClose < 0.25) {
+          // Compute resulting world orientation (whether flipped!)
+          const totalRot = (activePart.mesh.rotation.x + gripperPivot.rotation.x) % (2 * Math.PI);
+          const normCos = Math.cos(totalRot);
+          const newFaceUp = normCos >= 0;
+          if (newFaceUp !== activePart.faceUp) {
+            sim.counters.flip++;
+          }
+          activePart.faceUp = newFaceUp;
+          activePart.holder = 'feed';
+          scene.add(activePart.mesh);
+          activePart.mesh.position.set(FEED_X, FEED_TOP_Y + PART_HEIGHT / 2, FEED_Z);
+          activePart.mesh.rotation.set(activePart.faceUp ? 0 : Math.PI, 0, 0);
+          updateFeedStatusUI();
+        }
+        // 3. Suction cup picks up part from feed station when at b1 (armAngle > 0.96) and vacuum active
+        else if (activePart.holder === 'feed' && mech.armAngle > 0.96 && mech.vacuumActive) {
+          activePart.holder = 'suction';
+          suctionHoldAnchor.add(activePart.mesh);
+          activePart.mesh.position.set(0, 0, 0);
+          activePart.mesh.rotation.set(activePart.faceUp ? 0 : Math.PI, 0, 0);
+          updateFeedStatusUI();
+        }
+        // 4. Suction cup releases part when vacuum turned OFF
+        else if (activePart.holder === 'suction' && !mech.vacuumActive) {
+          const wpWorld = new THREE.Vector3();
+          activePart.mesh.getWorldPosition(wpWorld);
+          scene.add(activePart.mesh);
+          activePart.mesh.position.copy(wpWorld);
+          activePart.mesh.rotation.set(activePart.faceUp ? 0 : Math.PI, 0, 0);
+
+          if (mech.armAngle < 0.12) {
+            // Dropped into discharge station!
+            activePart.holder = 'chute';
+            activePart.chuteT = 0;
+            activePart.startY = wpWorld.y;
+            if (activePart.color === 'red') sim.counters.red++;
+            else sim.counters.black++;
+            dischargedParts.push(activePart);
+            activePart = null;
+            updateCountersUI();
+          } else if (mech.armAngle > 0.88) {
+            // Released back on feed station
+            activePart.holder = 'feed';
+            activePart.mesh.position.set(FEED_X, FEED_TOP_Y + PART_HEIGHT / 2, FEED_Z);
+            updateFeedStatusUI();
+          } else {
+            // Dropped mid-air (rare manual mode) -> send to chute tray
+            activePart.holder = 'chute';
+            activePart.chuteT = 0;
+            activePart.startY = wpWorld.y;
+            dischargedParts.push(activePart);
+            activePart = null;
+          }
+        }
+      }
+
+      // Animate discharged parts dropping through funnel & sliding down sloped chute
+      const maxStack = 6;
+      dischargedParts.forEach((p, idx) => {
+        if (p.holder === 'chute') {
+          p.chuteT = Math.min(1, p.chuteT + dt * 1.15);
+          if (p.chuteT < 0.35) {
+            // Vertical drop into discharge funnel
+            const u = p.chuteT / 0.35;
+            p.mesh.position.set(DISCH_X, p.startY - u * (p.startY - 0.92), DISCH_Z);
+          } else {
+            // Slide down sloped chute toward -X
+            const u = (p.chuteT - 0.35) / 0.65;
+            const slotOffset = Math.min(idx, maxStack - 1) * 0.24;
+            const endX = DISCH_X - 1.55 + slotOffset;
+            const curX = DISCH_X + u * (endX - DISCH_X);
+            const curY = 0.92 - u * (0.92 - (0.58 + slotOffset * 0.05));
+            p.mesh.position.set(curX, curY, DISCH_Z + ((idx % 2 === 0 ? -1 : 1) * 0.14));
+          }
+          if (p.chuteT >= 1) p.holder = 'done';
+        }
+      });
+      // Keep tray clean if > 8 parts
+      while (dischargedParts.length > 8) {
+        const old = dischargedParts.shift();
+        scene.remove(old.mesh);
+      }
+
+      // Update Physical Limit Switches & Sensors (X0–X12)
+      X.X0  = mech.liftPos >= 0.98 ? 1 : 0;   // a1 top
+      X.X1  = mech.liftPos <= 0.02 ? 1 : 0;   // a0 bottom
+      X.X2  = mech.armAngle >= 0.98 ? 1 : 0;  // b1 feed end
+      X.X3  = mech.armAngle <= 0.02 ? 1 : 0;  // b0 discharge end
+      X.X4  = mech.jawClose <= 0.05 ? 1 : 0;  // c0 gripper open
+      X.X5  = (activePart && activePart.holder === 'suction' && mech.vacuumActive) ? 1 : 0; // ps1 vacuum switch
+      X.X6  = mech.motorAngle >= 0.98 ? 1 : 0; // e1 motor fwd
+      X.X7  = mech.motorAngle <= 0.02 ? 1 : 0; // e0 motor rev
+
+      const partOnFeed = (activePart && activePart.holder === 'feed');
+      X.X10 = partOnFeed ? 1 : 0;                               // s0 presence
+      X.X11 = (partOnFeed && activePart.faceUp) ? 1 : 0;        // s1 posture (up=1, down=0)
+      X.X12 = (partOnFeed && activePart.color === 'red') ? 1 : 0; // s2 color (red=1, black=0)
+
+      // Update 3D glowing sensor LEDs
+      setSensorLed('a1', X.X0 === 1, 0x22c55e);
+      setSensorLed('a0', X.X1 === 1, 0x22c55e);
+      setSensorLed('b1', X.X2 === 1, 0x38bdf8);
+      setSensorLed('b0', X.X3 === 1, 0x38bdf8);
+      setSensorLed('c0', X.X4 === 1, 0xf59e0b);
+      setSensorLed('ps1', X.X5 === 1, 0x22c55e);
+      setSensorLed('e1', X.X6 === 1, 0xa855f7);
+      setSensorLed('e0', X.X7 === 1, 0xa855f7);
+      setSensorLed('s0', X.X10 === 1, 0x22c55e);
+      setSensorLed('s1', X.X11 === 1, 0x38bdf8);
+      setSensorLed('s2', X.X12 === 1, 0xef4444);
+    }
+
+    // =========================================================================
+    // 6. OFFICIAL SFC STATE MACHINE (Mechatronics Class C Spec)
+    // =========================================================================
+    function isAtOrigin() {
+      return X.X1 === 1 && X.X3 === 1 && X.X4 === 1 && (X.X6 === 1 || X.X7 === 1) && X.X5 === 0;
+    }
+
+    function clearActuatorOutputs() {
+      Y.Y0 = 0; Y.Y1 = 0; Y.Y2 = 0; Y.Y3 = 0; Y.Y4 = 0;
+      Y.Y5 = 0; Y.Y6 = 0; Y.Y7 = 0; Y.Y10 = 0;
+    }
+
+    function setStep(num, name, detail) {
+      if (sim.step !== num) {
+        addLog(`[Step ${num}] ${name} — ${detail}`);
+      }
+      sim.step = num;
+      sim.stepName = `Step ${num} · ${name}`;
+      sim.stepDetail = detail;
+    }
+
+    function stepPLC(dt) {
+      // 0.5s ON / 0.5s OFF blink clock (real time / sim speed)
+      sim.blinkClock += dt;
+      if (sim.blinkClock >= 0.5) {
+        sim.blinkClock -= 0.5;
+        sim.blinkState = !sim.blinkState;
+      }
+
+      if (sim.controlMode !== 'sim') {
+        sim.stepName = '外部驅動模式 (C# Slave)';
+        sim.stepDetail = '由 C# WebView2 或右側 Y0–Y17 按鈕直接驅動 3D 機構';
+        sim.timerTarget = 0;
+        return;
+      }
+
+      const stRising = sim.stPulse;
+      sim.stPulse = false;
+
+      // Priority 1: Emergency Stop (EMS NC = 0)
+      if (X.X17 === 0) {
+        if (sim.step !== 22) {
+          clearActuatorOutputs();
+          Y.Y15 = 0; Y.Y16 = 0; Y.Y17 = 0;
+          sim.blackBlinkActive = false;
+          sim.timerTarget = 0;
+          setStep(22, '緊急停止 (EMS)', '所有電磁閥與馬達斷電（夾爪/吸盤維持夾持不掉落）；解除 EMS 後請切至復歸模式按 ST/RST');
+        }
+        return;
+      }
+
+      // If exiting EMS (X17 === 1 while in Step 22)
+      if (sim.step === 22) {
+        clearActuatorOutputs();
+        Y.Y15 = 0; Y.Y16 = 0; Y.Y17 = 0;
+        if (X.X13 === 0 && stRising) {
+          // Enter Auto Homing (復歸模式: COS1 左切 + ST/RST)
+          sim.homingTimer = 0;
+          sim.homingStartedWithGripClosed = (X.X4 === 0);
+          if (sim.homingStartedWithGripClosed) {
+            setStep(23, '自動復歸 (夾爪未開)', '垂直缸上升 A+、黃燈閃爍計時 T2 (≥3s)');
+          } else {
+            setStep(230, '自動復歸 (夾爪已開)', '迴轉缸回出料點 b0、垂直缸回下位 a0、黃燈閃爍計時 T3 (≥3s)');
+          }
+        } else if (stRising && X.X13 === 1) {
+          showToast('急停解除後須先將 COS1 切至「復歸模式」再按 ST/RST！');
+        }
+        return;
+      }
+
+      // Auto-Homing Sequence (Steps 23~27 and 23'~24'->27)
+      if (sim.step === 23 || sim.step === 24 || sim.step === 25 || sim.step === 26 || sim.step === 230 || sim.step === 240 || sim.step === 27) {
+        clearActuatorOutputs();
+        Y.Y15 = 0;
+        Y.Y17 = 0;
+        Y.Y16 = sim.blinkState ? 1 : 0; // YL 0.5s blink
+        sim.homingTimer += dt;
+        sim.timer = Math.min(sim.homingTimer, 3.0);
+        sim.timerTarget = 3.0;
+        sim.timerLabel = '復歸閃爍計時 (≥3s)';
+
+        if (sim.step === 23) {
+          Y.Y0 = 1; // A+ up
+          if (X.X0 === 1) {
+            sim.motorTargetDir = (X.X7 === 1) ? 1 : -1;
+            setStep(24, '自動復歸 · 馬達歸位', '迴轉馬達轉至端點 e0/e1');
+          }
+        } else if (sim.step === 24) {
+          if (X.X6 === 1 || X.X7 === 1) {
+            setStep(25, '自動復歸 · 垂直缸下降', '垂直缸下降至下端點 a0');
+          } else {
+            if (sim.motorTargetDir >= 0) Y.Y6 = 1;
+            else Y.Y7 = 1;
+          }
+        } else if (sim.step === 25) {
+          Y.Y1 = 1; // A- down
+          if (X.X1 === 1) {
+            setStep(26, '自動復歸 · 夾爪放鬆', '氣壓夾爪放鬆 C- 至 c0 並確認計時 ≥ 3s');
+          }
+        } else if (sim.step === 26) {
+          Y.Y4 = 1; // C- open
+          Y.Y2 = 0; // ensure B at discharge
+          if (X.X5 === 1) Y.Y10 = 1; // release vacuum if any
+          if (X.X4 === 1 && X.X3 === 1 && X.X5 === 0 && sim.homingTimer >= 3.0) {
+            setStep(27, '復歸完成', '機械停止，待機燈 GL 亮，黃燈 YL 滅');
+          }
+        } else if (sim.step === 230) {
+          // 23': gripper already open -> B to b0, A to a0, wait T3 >= 3s
+          Y.Y2 = 0;
+          if (X.X1 === 0) Y.Y1 = 1; // safe descent
+          if (X.X3 === 1 && X.X1 === 1 && sim.homingTimer >= 3.0) {
+            setStep(240, '自動復歸 · 吸盤釋放', '真空吸盤放 D- 至 !ps1');
+          }
+        } else if (sim.step === 240) {
+          Y.Y10 = 1;
+          if (X.X5 === 0) {
+            setStep(27, '復歸完成', '機械停止，待機燈 GL 亮，黃燈 YL 滅');
+          }
+        } else if (sim.step === 27) {
+          clearActuatorOutputs();
+          Y.Y16 = 0;
+          Y.Y17 = 1;
+          sim.timerTarget = 0;
+          setStep(1, '待機狀態', '已回到機械原點，可切換工作模式啟動');
+        }
+        return;
+      }
+
+      // Normal Operation SFC (Steps 1 ~ 12 & 3" ~ 7")
+      clearActuatorOutputs();
+
+      if (sim.step === 1) {
+        const originOK = isAtOrigin();
+        Y.Y15 = 0;
+        Y.Y16 = 0;
+        Y.Y17 = originOK ? 1 : 0;
+        sim.blackBlinkActive = false;
+        sim.timerTarget = 0;
+
+        // If user switches to Reset mode (COS1=0) and presses ST/RST from Step 1
+        if (X.X13 === 0 && stRising) {
+          sim.homingTimer = 0;
+          sim.homingStartedWithGripClosed = (X.X4 === 0);
+          setStep(sim.homingStartedWithGripClosed ? 23 : 230, '手動觸發復歸', '依序回原點並閃爍黃燈 YL ≥ 3 秒');
+          return;
+        }
+
+        // Start condition: COS1=1 (Work), Origin OK, ST/RST pressed
+        if (X.X13 === 1 && stRising) {
+          if (!originOK) {
+            showToast('機構未在機械原點！請先切至「復歸模式」按 ST/RST 復歸');
+            return;
+          }
+          if (X.X10 === 0) {
+            showToast('進料座無料件 (s0=0)，請先放置圓料！');
+            return;
+          }
+          // Enter Step 2: Inspect color & posture, start T0 delay (3~5s)
+          sim.memColorRed = (X.X12 === 1);
+          sim.memFaceUp = (X.X11 === 1);
+          sim.timer = 0;
+          sim.timerTarget = sim.t0Duration;
+          sim.timerLabel = '進料判別延遲 T0';
+          const colorTxt = sim.memColorRed ? '紅色圓料' : '黑色圓料';
+          const poseTxt = sim.memFaceUp ? '開口朝上' : '開口朝下';
+          setStep(2, '顏色與姿勢判別', `偵測為 ${colorTxt} / ${poseTxt}，延遲 T0 (${sim.t0Duration.toFixed(1)}s)`);
+        }
+      }
+      else if (sim.step === 2) {
+        Y.Y17 = 0;
+        // If black part in Single/Continuous mode, RL starts blinking (Step 3')
+        const isFlipOnly = (X.X14 === 1 && X.X15 === 0);
+        if (!isFlipOnly && !sim.memColorRed) {
+          sim.blackBlinkActive = true;
+          Y.Y15 = sim.blinkState ? 1 : 0;
+        } else if (isFlipOnly) {
+          Y.Y15 = sim.blinkState ? 1 : 0;
+        } else {
+          Y.Y15 = 1;
+        }
+
+        // Re-check sensors during T0
+        if (X.X10 === 1) {
+          sim.memColorRed = (X.X12 === 1);
+          sim.memFaceUp = (X.X11 === 1);
+        }
+
+        sim.timer += dt;
+        if (sim.timer >= sim.timerTarget) {
+          sim.timerTarget = 0;
+          if (isFlipOnly) {
+            // 指定功能 (翻料): Step 3"
+            sim.timer = 0;
+            sim.timerTarget = 0.5;
+            sim.timerLabel = '夾爪夾緊計時 T1';
+            setStep(30, '翻料功能 · 夾爪夾料 C+', '運轉燈 RL 閃爍，氣壓夾爪夾持圓料並計時 T1');
+          } else {
+            // 單一循環 / 連續循環
+            sim.blackBlinkActive = !sim.memColorRed;
+            if (!sim.memFaceUp) {
+              // 開口朝下 -> Step 3 (翻轉)
+              sim.timer = 0;
+              sim.timerTarget = 0.5;
+              sim.timerLabel = '夾爪夾緊計時 T1';
+              setStep(3, '氣壓夾爪夾料 C+', '開口朝下須翻轉，夾持料件並計時 T1');
+            } else {
+              // 開口朝上 -> Step 8 (直接吸取)
+              setStep(8, '迴轉缸轉至進料端 B', '開口朝上免翻轉，旋臂直接移至進料端 b1');
+            }
+          }
+        }
+      }
+      // --- Flipping Sequence for Normal Cycle (Steps 3 -> 4 -> 5 -> 6 -> 7 -> 8) ---
+      else if (sim.step === 3) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y3 = 1; // C+
+        sim.timer += dt;
+        if (sim.timer >= sim.timerTarget && mech.jawClose > 0.9) {
+          sim.timerTarget = 0;
+          setStep(4, '垂直缸上升 A+', '舉升圓料至上端點 a1 以利翻轉');
+        }
+      }
+      else if (sim.step === 4) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y0 = 1; // A+
+        if (X.X0 === 1) {
+          sim.motorTargetDir = (X.X7 === 1) ? 1 : -1;
+          setStep(5, sim.motorTargetDir > 0 ? '迴轉馬達正轉 R1' : '迴轉馬達反轉 R2', '將圓料翻轉 180° 使開口朝上');
+        }
+      }
+      else if (sim.step === 5) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        if (sim.motorTargetDir > 0) {
+          Y.Y6 = 1; // R1
+          if (X.X6 === 1) setStep(6, '垂直缸下降 A-', '將已翻轉之圓料放回進料座 (a0)');
+        } else {
+          Y.Y7 = 1; // R2
+          if (X.X7 === 1) setStep(6, '垂直缸下降 A-', '將已翻轉之圓料放回進料座 (a0)');
+        }
+      }
+      else if (sim.step === 6) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y1 = 1; // A-
+        if (X.X1 === 1) setStep(7, '氣壓夾爪放鬆 C-', '夾爪張開至原點 c0');
+      }
+      else if (sim.step === 7) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y4 = 1; // C-
+        if (X.X4 === 1) setStep(8, '迴轉缸轉至進料端 B', '旋臂轉至進料端 b1 準備真空吸取');
+      }
+      // --- Vacuum Pick & Place Sequence (Steps 8 -> 9 -> 10 -> 11 -> 12) ---
+      else if (sim.step === 8) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y2 = 1; // B to feed
+        if (X.X2 === 1) setStep(9, '真空吸盤吸 D+', '吸取圓料直到真空壓力開關 ps1 動作');
+      }
+      else if (sim.step === 9) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y2 = 1; // keep at feed
+        Y.Y5 = 1; // D+ vacuum on
+        if (X.X5 === 1) setStep(10, '迴轉缸轉至出料端', '攜帶圓料擺動至出料座端點 b0');
+      }
+      else if (sim.step === 10) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y2 = 0; // B return to discharge
+        if (X.X3 === 1) setStep(11, '真空吸盤放 D-', '破壞真空排料至出料座與斜坡道');
+      }
+      else if (sim.step === 11) {
+        Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+        Y.Y10 = 1; // D- vacuum off
+        if (X.X5 === 0) {
+          sim.blackBlinkActive = false;
+          sim.timer = 0;
+          if (X.X15 === 1 && X.X14 === 0) {
+            // Continuous mode -> Step 12 wait up to 10s
+            sim.timerTarget = 10.0;
+            sim.timerLabel = '連續循環等待進料 (10s 逾時)';
+            setStep(12, '連續循環 · 等待下一件料', '10 秒內放料自動執行下一循環，逾時則回待機');
+            // If Auto-Feed helper is checked, drop a random part automatically after brief pause
+            if (sim.autoFeed && !activePart) {
+              const colors = ['red', 'black'];
+              const c = colors[Math.floor(Math.random() * 2)];
+              const up = Math.random() >= 0.5;
+              spawnPartOnFeed(c, up);
+            }
+          } else {
+            // Single cycle -> Step 1
+            setStep(1, '待機狀態', '單一循環排料完成，已回到機械原點');
+          }
+        }
+      }
+      else if (sim.step === 12) {
+        // Continuous mode waiting for next part (RL steady ON, GL OFF)
+        Y.Y17 = 0;
+        Y.Y15 = 1;
+        // If user switched COS2 out of continuous mode, return to standby
+        if (!(X.X15 === 1 && X.X14 === 0)) {
+          sim.timerTarget = 0;
+          setStep(1, '待機狀態', '已切換離開連續循環，回到待機狀態');
+          return;
+        }
+        if (X.X10 === 1) {
+          // New part detected within 10s -> start Step 2 with T0 (3~5s)
+          sim.memColorRed = (X.X12 === 1);
+          sim.memFaceUp = (X.X11 === 1);
+          sim.timer = 0;
+          sim.timerTarget = sim.t0Duration;
+          sim.timerLabel = '連續循環進料延遲 T0';
+          const colorTxt = sim.memColorRed ? '紅色圓料' : '黑色圓料';
+          const poseTxt = sim.memFaceUp ? '開口朝上' : '開口朝下';
+          setStep(2, '連續循環 · 判別新料件', `偵測為 ${colorTxt} / ${poseTxt}，延遲 T0 (${sim.t0Duration.toFixed(1)}s)`);
+          return;
+        }
+        sim.timer += dt;
+        if (sim.timer >= 10.0) {
+          sim.timerTarget = 0;
+          setStep(1, '待機狀態', '10 秒內無料件 (s0=0)，自動終止連續循環');
+        }
+      }
+      // --- Designated Flip Function (COS2 Left: Steps 3" -> 4" -> 5" -> 6" -> 7" -> 1) ---
+      else if (sim.step === 30) {
+        Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0;
+        Y.Y3 = 1; // C+
+        sim.timer += dt;
+        if (sim.timer >= sim.timerTarget && mech.jawClose > 0.9) {
+          sim.timerTarget = 0;
+          setStep(40, '翻料功能 · 垂直缸上升 A+', '舉升圓料至上端點 a1');
+        }
+      }
+      else if (sim.step === 40) {
+        Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0;
+        Y.Y0 = 1; // A+
+        if (X.X0 === 1) {
+          sim.motorTargetDir = (X.X7 === 1) ? 1 : -1;
+          setStep(50, sim.motorTargetDir > 0 ? '翻料功能 · 馬達正轉 R1' : '翻料功能 · 馬達反轉 R2', '執行一次 180° 翻料動作');
+        }
+      }
+      else if (sim.step === 50) {
+        Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0;
+        if (sim.motorTargetDir > 0) {
+          Y.Y6 = 1;
+          if (X.X6 === 1) setStep(60, '翻料功能 · 垂直缸下降 A-', '下降放回進料座 (a0)');
+        } else {
+          Y.Y7 = 1;
+          if (X.X7 === 1) setStep(60, '翻料功能 · 垂直缸下降 A-', '下降放回進料座 (a0)');
+        }
+      }
+      else if (sim.step === 60) {
+        Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0;
+        Y.Y1 = 1; // A-
+        if (X.X1 === 1) setStep(70, '翻料功能 · 夾爪放鬆 C-', '夾爪張開至 c0，完成一次翻料');
+      }
+      else if (sim.step === 70) {
+        Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0;
+        Y.Y4 = 1; // C-
+        if (X.X4 === 1) {
+          Y.Y15 = 0;
+          setStep(1, '待機狀態', '指定翻料完成，已回復待機燈 GL 亮');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. C# WEBVIEW2 DIGITAL TWIN BRIDGE API
+    // =========================================================================
+    function computeInputMask() {
+      let mask = 0;
+      INPUT_DEFS.forEach(d => { if (X[d.addr]) mask |= (1 << d.bit); });
+      return mask;
+    }
+
+    function computeOutputMask() {
+      let mask = 0;
+      OUTPUT_DEFS.forEach(d => { if (Y[d.addr]) mask |= (1 << d.bit); });
+      return mask;
+    }
+
+    function pushInputsToHostIfChanged() {
+      const mask = computeInputMask();
+      if (mask === mech.lastInputMask) return;
+      mech.lastInputMask = mask;
+      const payload = {
+        type: 'plcInputs',
+        X: Object.assign({}, X),
+        mask: mask,
+        hex: '0x' + mask.toString(16).toUpperCase().padStart(4, '0'),
+        step: sim.step
+      };
+      // Native C# WebView2 host messaging (zero network calls)
+      if (window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === 'function') {
+        try {
+          window.chrome.webview.postMessage(payload);
+        } catch (_) {}
+      }
+    }
+
+    function applyHostMessage(rawMsg) {
+      let msg = rawMsg;
+      if (typeof rawMsg === 'string') {
+        try { msg = JSON.parse(rawMsg); } catch (err) {
+          showToast('JSON 格式錯誤：' + err.message);
+          return;
+        }
+      }
+      if (!msg || typeof msg !== 'object') return;
+
+      if (msg.type === 'setMode') {
+        setControlMode(msg.mode === 'twin' ? 'twin' : 'sim');
+      } else if (msg.type === 'plcOutputs' && msg.Y) {
+        if (sim.controlMode !== 'twin') setControlMode('twin');
+        Object.keys(msg.Y).forEach(k => {
+          if (k in Y) Y[k] = msg.Y[k] ? 1 : 0;
+        });
+        addLog('收到外部 Y 輸出指令: ' + JSON.stringify(msg.Y));
+      } else if (msg.type === 'plcOutputsMask' && typeof msg.mask === 'number') {
+        if (sim.controlMode !== 'twin') setControlMode('twin');
+        OUTPUT_DEFS.forEach(d => {
+          Y[d.addr] = ((msg.mask >> d.bit) & 1) ? 1 : 0;
+        });
+      } else if (msg.type === 'spawnPart') {
+        spawnPartOnFeed(msg.color === 'black' ? 'black' : 'red', !!msg.faceUp);
+      } else if (msg.type === 'getState') {
+        mech.lastInputMask = -1;
+        pushInputsToHostIfChanged();
+      }
+    }
+
+    // Listen to C# WebView2 messages if hosted in C#
+    if (window.chrome && window.chrome.webview && typeof window.chrome.webview.addEventListener === 'function') {
+      window.chrome.webview.addEventListener('message', event => {
+        applyHostMessage(event.data);
+      });
+    }
+
+    // Expose global API for C# ExecuteScriptAsync("window.DigitalTwinAPI.receiveFromHost(...)")
+    window.DigitalTwinAPI = {
+      receiveFromHost: applyHostMessage,
+      getInputs: () => ({ X: Object.assign({}, X), mask: computeInputMask() }),
+      getOutputs: () => ({ Y: Object.assign({}, Y), mask: computeOutputMask() }),
+      spawnPart: spawnPartOnFeed,
+      setMode: setControlMode
+    };
+
+    // =========================================================================
+    // 8. UI RENDERING & EVENT BINDINGS
+    // =========================================================================
+    const ioInputsGrid = document.getElementById('ioInputsGrid');
+    const ioOutputsGrid = document.getElementById('ioOutputsGrid');
+
+    // Build I/O LED cards (clear first in case HTML was saved from live DOM)
+    ioInputsGrid.innerHTML = '';
+    ioOutputsGrid.innerHTML = '';
+    document.getElementById('eventLog').innerHTML = '';
+    INPUT_DEFS.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'flex items-center gap-1.5 px-1.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/70';
+      el.innerHTML = `<span id="led-${d.addr}" class="led-dot led-off shrink-0"></span>
+        <div class="min-w-0 leading-tight">
+          <div class="font-mono font-bold text-slate-200">${d.addr} <span class="text-emerald-400">${d.sym}</span></div>
+          <div class="text-[10px] text-slate-400 truncate">${d.desc}</div>
+        </div>`;
+      ioInputsGrid.appendChild(el);
+    });
+
+    OUTPUT_DEFS.forEach(d => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.yaddr = d.addr;
+      btn.className = 'y-toggle-btn flex items-center gap-1.5 px-1.5 py-1 rounded-md bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 text-left transition';
+      btn.innerHTML = `<span id="led-${d.addr}" class="led-dot led-off shrink-0"></span>
+        <div class="min-w-0 leading-tight">
+          <div class="font-mono font-bold text-slate-200">${d.addr} <span class="text-amber-400">${d.sym}</span></div>
+          <div class="text-[10px] text-slate-400 truncate">${d.desc}</div>
+        </div>`;
+      btn.addEventListener('click', () => {
+        if (sim.controlMode !== 'twin') {
+          showToast('請先切換上方「C# 外部驅動 (Slave)」才能手動點擊測試 Y 輸出');
+          return;
+        }
+        Y[d.addr] = Y[d.addr] ? 0 : 1;
+        // Mutual exclusion safety for dual-solenoid pairs
+        if (d.addr === 'Y0' && Y.Y0) Y.Y1 = 0;
+        if (d.addr === 'Y1' && Y.Y1) Y.Y0 = 0;
+        if (d.addr === 'Y3' && Y.Y3) Y.Y4 = 0;
+        if (d.addr === 'Y4' && Y.Y4) Y.Y3 = 0;
+        if (d.addr === 'Y5' && Y.Y5) Y.Y10 = 0;
+        if (d.addr === 'Y10' && Y.Y10) Y.Y5 = 0;
+        if (d.addr === 'Y6' && Y.Y6) Y.Y7 = 0;
+        if (d.addr === 'Y7' && Y.Y7) Y.Y6 = 0;
+        addLog(`手動切換 ${d.addr} (${d.sym}) = ${Y[d.addr]}`);
+      });
+      ioOutputsGrid.appendChild(btn);
+    });
+
+    function setControlMode(mode) {
+      sim.controlMode = mode;
+      const bSim = document.getElementById('btnModeSim');
+      const bTwin = document.getElementById('btnModeTwin');
+      const badge = document.getElementById('bridgeStatusBadge');
+      if (mode === 'sim') {
+        bSim.className = 'px-2.5 py-1 rounded-md font-medium bg-sky-600 text-white transition';
+        bTwin.className = 'px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition';
+        badge.textContent = 'LOCAL SIM';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono';
+        addLog('切換為「內建 PLC 模擬模式」');
+      } else {
+        bTwin.className = 'px-2.5 py-1 rounded-md font-medium bg-indigo-600 text-white transition';
+        bSim.className = 'px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition';
+        badge.textContent = 'C# SLAVE';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 font-mono';
+        clearActuatorOutputs();
+        addLog('切換為「C# 外部驅動 (Slave) 模式」，可由 C# 或 I/O 頁籤控制 Y0–Y17');
+      }
+    }
+
+    function updateCos1UI() {
+      const btnReset = document.getElementById('btnCos1Reset');
+      const btnWork = document.getElementById('btnCos1Work');
+      const lbl = document.getElementById('cos1Label');
+      if (X.X13 === 0) {
+        btnReset.className = 'py-1.5 rounded-md text-xs font-semibold border border-amber-500 bg-amber-500/25 text-amber-200 transition';
+        btnWork.className = 'py-1.5 rounded-md text-xs font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        lbl.textContent = '復歸模式 (左切)';
+        lbl.className = 'text-[11px] font-bold text-amber-400';
+      } else {
+        btnWork.className = 'py-1.5 rounded-md text-xs font-semibold border border-sky-500 bg-sky-600/30 text-sky-200 transition';
+        btnReset.className = 'py-1.5 rounded-md text-xs font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        lbl.textContent = '工作模式 (右切)';
+        lbl.className = 'text-[11px] font-bold text-sky-400';
+      }
+    }
+
+    function updateCos2UI() {
+      const bFlip = document.getElementById('btnCos2Flip');
+      const bSingle = document.getElementById('btnCos2Single');
+      const bCont = document.getElementById('btnCos2Cont');
+      const lbl = document.getElementById('cos2Label');
+      const offCls = 'py-1.5 rounded-md text-[11px] font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      const onCls = 'py-1.5 rounded-md text-[11px] font-semibold border border-sky-500 bg-sky-600/30 text-sky-200 transition';
+      bFlip.className = offCls; bSingle.className = offCls; bCont.className = offCls;
+      if (X.X14 === 1) {
+        bFlip.className = onCls; lbl.textContent = '指定功能：翻料 (左切)';
+      } else if (X.X15 === 1) {
+        bCont.className = onCls; lbl.textContent = '連續循環 (右切)';
+      } else {
+        bSingle.className = onCls; lbl.textContent = '單一循環 (中立)';
+      }
+    }
+
+    function updateFeedStatusUI() {
+      const el = document.getElementById('feedStatusTxt');
+      if (activePart && activePart.holder === 'feed') {
+        el.textContent = `進料座：${activePart.color === 'red' ? '紅料' : '黑料'} / 開口${activePart.faceUp ? '朝上' : '朝下'} (s0=1)`;
+        el.className = 'text-[11px] font-mono text-emerald-400 font-semibold';
+      } else if (activePart) {
+        el.textContent = `機構搬運中 (${activePart.holder === 'gripper' ? '夾爪翻轉' : '吸盤搬運'})`;
+        el.className = 'text-[11px] font-mono text-amber-400';
+      } else {
+        el.textContent = '進料座：空 (s0=0)';
+        el.className = 'text-[11px] font-mono text-slate-400';
+      }
+    }
+
+    function updateCountersUI() {
+      document.getElementById('cntRed').textContent = sim.counters.red;
+      document.getElementById('cntBlack').textContent = sim.counters.black;
+      document.getElementById('cntFlip').textContent = sim.counters.flip;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function addLog(msg) {
+      const logBox = document.getElementById('eventLog');
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const line = document.createElement('div');
+      line.className = 'text-slate-300 border-b border-slate-800/60 pb-0.5';
+      line.innerHTML = `<span class="text-slate-500">[${ts}]</span> ${msg}`;
+      logBox.prepend(line);
+      while (logBox.children.length > 80) logBox.removeChild(logBox.lastChild);
+    }
+
+    function refreshAllUI() {
+      // Pilot lamps
+      document.getElementById('lampRL').className = 'pilot-lamp ' + (Y.Y15 ? 'pilot-rl-on' : 'pilot-rl-off');
+      document.getElementById('lampYL').className = 'pilot-lamp ' + (Y.Y16 ? 'pilot-yl-on' : 'pilot-yl-off');
+      document.getElementById('lampGL').className = 'pilot-lamp ' + (Y.Y17 ? 'pilot-gl-on' : 'pilot-gl-off');
+
+      // SFC HUD
+      document.getElementById('sfcStepText').textContent = sim.stepName;
+      document.getElementById('sfcDetailText').textContent = sim.stepDetail;
+
+      const originBadge = document.getElementById('originBadge');
+      if (X.X17 === 0) {
+        originBadge.textContent = '緊急停止中';
+        originBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-red-500/25 text-red-300 border border-red-500/50 font-semibold';
+      } else if (isAtOrigin()) {
+        originBadge.textContent = '原點就緒';
+        originBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold';
+      } else {
+        originBadge.textContent = '非原點 / 動作中';
+        originBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold';
+      }
+
+      // Timer Bar
+      const timerWrap = document.getElementById('timerBarWrap');
+      if (sim.timerTarget > 0 && sim.controlMode === 'sim') {
+        timerWrap.classList.remove('hidden');
+        const remain = Math.max(0, sim.timerTarget - sim.timer);
+        const pct = Math.min(100, (sim.timer / sim.timerTarget) * 100);
+        document.getElementById('timerLabel').textContent = sim.timerLabel;
+        document.getElementById('timerRemain').textContent = remain.toFixed(1) + 's';
+        document.getElementById('timerBar').style.width = pct.toFixed(1) + '%';
+      } else {
+        timerWrap.classList.add('hidden');
+      }
+
+      // I/O LEDs & Hex words
+      INPUT_DEFS.forEach(d => {
+        const dot = document.getElementById('led-' + d.addr);
+        if (dot) dot.className = 'led-dot shrink-0 ' + (X[d.addr] ? 'led-on-green' : 'led-off');
+      });
+      OUTPUT_DEFS.forEach(d => {
+        const dot = document.getElementById('led-' + d.addr);
+        if (dot) dot.className = 'led-dot shrink-0 ' + (Y[d.addr] ? (d.addr === 'Y15' ? 'led-on-red' : 'led-on-amber') : 'led-off');
+      });
+      document.getElementById('hexX').textContent = '0x' + computeInputMask().toString(16).toUpperCase().padStart(4, '0');
+      document.getElementById('hexY').textContent = '0x' + computeOutputMask().toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    // Event Listeners
+    document.getElementById('btnModeSim').addEventListener('click', () => setControlMode('sim'));
+    document.getElementById('btnModeTwin').addEventListener('click', () => setControlMode('twin'));
+
+    document.getElementById('speedSlider').addEventListener('input', e => {
+      sim.speed = parseFloat(e.target.value);
+      document.getElementById('speedVal').textContent = sim.speed.toFixed(1) + 'x';
+    });
+
+    document.getElementById('t0Slider').addEventListener('input', e => {
+      sim.t0Duration = parseFloat(e.target.value);
+      document.getElementById('t0Val').textContent = sim.t0Duration.toFixed(1) + 's';
+    });
+
+    document.getElementById('btnCos1Reset').addEventListener('click', () => { X.X13 = 0; updateCos1UI(); addLog('COS1 切換至「復歸模式」'); });
+    document.getElementById('btnCos1Work').addEventListener('click', () => { X.X13 = 1; updateCos1UI(); addLog('COS1 切換至「工作模式」'); });
+
+    document.getElementById('btnCos2Flip').addEventListener('click', () => { X.X14 = 1; X.X15 = 0; updateCos2UI(); addLog('COS2 切換至「指定功能：翻料」'); });
+    document.getElementById('btnCos2Single').addEventListener('click', () => { X.X14 = 0; X.X15 = 0; updateCos2UI(); addLog('COS2 切換至「單一循環」'); });
+    document.getElementById('btnCos2Cont').addEventListener('click', () => { X.X14 = 0; X.X15 = 1; updateCos2UI(); addLog('COS2 切換至「連續循環」'); });
+
+    const btnStRst = document.getElementById('btnStRst');
+    btnStRst.addEventListener('pointerdown', () => { X.X16 = 1; sim.stPulse = true; });
+    btnStRst.addEventListener('pointerup', () => { X.X16 = 0; });
+    btnStRst.addEventListener('pointerleave', () => { X.X16 = 0; });
+
+    const btnEms = document.getElementById('btnEms');
+    btnEms.addEventListener('click', () => {
+      X.X17 = X.X17 === 1 ? 0 : 1; // NC toggle
+      const txt = document.getElementById('emsStateTxt');
+      if (X.X17 === 0) {
+        btnEms.classList.add('pressed');
+        txt.textContent = '已按下 (急停)';
+        addLog('⚠️ 按下緊急停止開關 EMS (X17=0)');
+      } else {
+        btnEms.classList.remove('pressed');
+        txt.textContent = '正常 (NC)';
+        addLog('✅ 解除緊急停止開關 EMS (X17=1)，請切至復歸模式按 ST/RST');
+      }
+    });
+
+    // Workpiece Feeder buttons
+    document.querySelectorAll('.feed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [color, dir] = btn.dataset.part.split('-');
+        spawnPartOnFeed(color, dir === 'up');
+      });
+    });
+    document.getElementById('btnRandomFeed').addEventListener('click', () => {
+      spawnPartOnFeed(Math.random() < 0.5 ? 'red' : 'black', Math.random() < 0.5);
+    });
+    document.getElementById('btnRemoveFeed').addEventListener('click', removeFeedPart);
+    document.getElementById('chkAutoFeed').addEventListener('change', e => {
+      sim.autoFeed = e.target.checked;
+      addLog(sim.autoFeed ? '啟用連續循環自動補料' : '關閉連續循環自動補料');
+    });
+
+    document.getElementById('btnClearTray').addEventListener('click', () => {
+      while (dischargedParts.length > 0) scene.remove(dischargedParts.pop().mesh);
+      sim.counters.red = 0; sim.counters.black = 0; sim.counters.flip = 0;
+      updateCountersUI();
+      showToast('已清空出料斜坡與計數器');
+    });
+
+    // Camera preset buttons
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+    });
+
+    // Simultaneous layout: Panel, I/O Monitor, and SFC Log are all visible together.
+
+    document.getElementById('btnClearLog').addEventListener('click', () => {
+      document.getElementById('eventLog').innerHTML = '';
+    });
+
+    // C# Modal
+    const csharpModal = document.getElementById('csharpModal');
+    document.getElementById('btnOpenCSharp').addEventListener('click', () => csharpModal.classList.remove('hidden'));
+    document.getElementById('btnCloseCSharp').addEventListener('click', () => csharpModal.classList.add('hidden'));
+    csharpModal.addEventListener('click', e => { if (e.target === csharpModal) csharpModal.classList.add('hidden'); });
+
+    document.getElementById('btnCopyCSharp').addEventListener('click', () => {
+      const code = document.getElementById('csharpSnippet').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast('已複製 C# WebView2 程式碼！')).catch(() => fallbackCopy(code));
+      } else {
+        fallbackCopy(code);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('已複製 C# 程式碼！'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('btnTestJson').addEventListener('click', () => {
+      const txt = document.getElementById('testJsonInput').value;
+      applyHostMessage(txt);
+      csharpModal.classList.add('hidden');
+      showToast('已套用模擬 C# JSON 指令（自動切至 Slave 模式）');
+    });
+
+    // Download Standalone HTML Button (clean runtime-injected DOM nodes first)
+    document.getElementById('btnDownloadHtml').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      const vp = clone.querySelector('#viewport3d');
+      if (vp) vp.innerHTML = '';
+      const xi = clone.querySelector('#ioInputsGrid');
+      if (xi) xi.innerHTML = '';
+      const yo = clone.querySelector('#ioOutputsGrid');
+      if (yo) yo.innerHTML = '';
+      const log = clone.querySelector('#eventLog');
+      if (log) log.innerHTML = '';
+      const toast = clone.querySelector('#toast');
+      if (toast) toast.classList.add('hidden');
+      const modal = clone.querySelector('#csharpModal');
+      if (modal) modal.classList.add('hidden');
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mechatronics_class_c_3d_twin.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('已下載 mechatronics_class_c_3d_twin.html，可直接放入 C# 專案！');
+    });
+
+    // Resize handling
+    function onResize() {
+      const w = container.clientWidth;
+      const h = Math.max(container.clientHeight, 1);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(onResize).observe(container);
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION & ANIMATION LOOP
+    // =========================================================================
+    updateCos1UI();
+    updateCos2UI();
+    // Place an initial red workpiece (opening down) so the user can test flip + pick immediately!
+    spawnPartOnFeed('red', false);
+    addLog('系統初始化完成，已預放「紅料・開口朝下」，直接按 ST/RST 即可觀看完整翻轉與吸取搬運！');
+
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const rawDt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const dt = rawDt * sim.speed;
+
+      stepPLC(dt);
+      stepPhysics(dt);
+      pushInputsToHostIfChanged();
+      refreshAllUI();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  })();
+  </script>
+</body>
+</html>

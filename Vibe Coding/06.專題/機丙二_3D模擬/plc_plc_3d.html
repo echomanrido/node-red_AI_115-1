@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三菱 PLC 輸出/輸入監控控制器 (實體 PLC + 3D 數位孿生)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+            },
+            plc: {
+              active: '#22c55e',
+              inactive: '#334155',
+              border: '#1e293b'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Courier New', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes ledGlow {
+      0%, 100% { box-shadow: 0 0 12px #22c55e, inset 0 0 4px #86efac; }
+      50% { box-shadow: 0 0 20px #4ade80, inset 0 0 8px #bbf7d0; }
+    }
+    @keyframes ledGlowAmber {
+      0%, 100% { box-shadow: 0 0 12px #f59e0b, inset 0 0 4px #fcd34d; }
+      50% { box-shadow: 0 0 20px #fbbf24, inset 0 0 8px #fef08a; }
+    }
+    .led-on {
+      animation: ledGlow 2s infinite ease-in-out;
+      background-color: #22c55e;
+    }
+    .led-on-amber {
+      animation: ledGlowAmber 2s infinite ease-in-out;
+      background-color: #f59e0b;
+    }
+    .led-off {
+      background-color: #1e293b;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+    }
+    .pilot-lamp {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      border: 2px solid #475569;
+      transition: all 0.1s ease;
+    }
+    .pilot-rl-on {
+      background: radial-gradient(circle at 35% 35%, #fca5a5, #ef4444 55%, #991b1b);
+      box-shadow: 0 0 14px #ef4444, 0 0 22px rgba(239, 68, 68, 0.7);
+      border-color: #f87171;
+    }
+    .pilot-rl-off { background: radial-gradient(circle at 35% 35%, #451a1a, #2a0d0d); }
+    .pilot-yl-on {
+      background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 55%, #92400e);
+      box-shadow: 0 0 14px #f59e0b, 0 0 22px rgba(245, 158, 11, 0.7);
+      border-color: #fbbf24;
+    }
+    .pilot-yl-off { background: radial-gradient(circle at 35% 35%, #423315, #241b09); }
+    .pilot-gl-on {
+      background: radial-gradient(circle at 35% 35%, #86efac, #22c55e 55%, #166534);
+      box-shadow: 0 0 14px #22c55e, 0 0 22px rgba(34, 197, 94, 0.7);
+      border-color: #4ade80;
+    }
+    .pilot-gl-off { background: radial-gradient(circle at 35% 35%, #143622, #091c11); }
+    .ems-btn {
+      background: radial-gradient(circle at 35% 30%, #f87171, #dc2626 60%, #7f1d1d);
+      border: 3px solid #facc15;
+      box-shadow: 0 3px 0 #7f1d1d, 0 4px 10px rgba(0, 0, 0, 0.6);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .ems-btn.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #7f1d1d, 0 0 14px rgba(239, 68, 68, 0.9);
+      border-color: #ef4444;
+    }
+    .st-btn {
+      background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a 65%, #14532d);
+      border: 2px solid #94a3b8;
+      box-shadow: 0 2px 0 #14532d;
+      transition: transform 0.08s ease;
+    }
+    .st-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 #14532d;
+    }
+    #twin_viewport canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: grab;
+    }
+    #twin_viewport canvas:active { cursor: grabbing; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="h-full flex flex-col antialiased selection:bg-emerald-500 selection:text-black">
+
+  <!-- Top Header -->
+  <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30 px-4 py-3 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <a href="../../../vibecoding.html?id=vibe-plc-3d-controller"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition shrink-0">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>返回 Vibe Coding</span>
+        </a>
+        <div class="p-2 bg-red-600/20 text-red-500 rounded-lg border border-red-500/30 flex items-center justify-center">
+          <i class="fa-solid fa-microchip text-xl"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-white tracking-wide">三菱 PLC 輸出/輸入監控控制器</h1>
+            <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700 font-mono">FX3U · 實體 PLC + 3D 數位孿生</span>
+          </div>
+          <p class="text-xs text-slate-400">支援 Web Serial 實體通訊、內建/外部 3D 數位孿生連動與 FX3U 封包解碼</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Target Mode Switcher -->
+        <div class="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs" role="group" aria-label="目標模式切換">
+          <button type="button" id="targetBtnSerial" onclick="setTargetMode('serial')" class="px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-usb"></i> 實體 PLC
+          </button>
+          <button type="button" id="targetBtnTwin" onclick="setTargetMode('twin')" class="px-2.5 py-1 rounded-md font-semibold bg-sky-600 text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-cube"></i> 數位孿生
+          </button>
+          <button type="button" id="targetBtnMock" onclick="setTargetMode('mock')" class="px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-flask"></i> 純模擬
+          </button>
+        </div>
+
+        <div id="connectionStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-950 text-sky-300 border border-sky-700">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block animate-pulse" id="statusDot"></span>
+          <span id="statusText">數位孿生已連線</span>
+        </div>
+
+        <button type="button" id="connectBtn" onclick="toggleSerialConnection()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-emerald-950/40">
+          <i class="fa-solid fa-plug"></i>
+          <span id="connectBtnText">開啟串列埠</span>
+        </button>
+
+        <button type="button" onclick="toggleAudio()" id="soundToggleBtn" class="p-2 text-slate-400 hover:text-slate-200 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 text-xs transition" title="開關繼電器動作音效">
+          <i class="fa-solid fa-volume-high text-emerald-400" id="soundIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+
+    <!-- 3D DIGITAL TWIN DOCK (Collapsible, active in Twin Mode or when Serial+Twin Sync is on) -->
+    <section id="twin_section" class="bg-slate-900 rounded-xl border border-sky-800/60 shadow-2xl overflow-hidden">
+      <!-- Twin Bar Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/95 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center font-bold text-white text-xs shadow">3D</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-bold text-white">機電整合丙級 3D 數位孿生 (mechatronics_class_c_3d_twin)</h2>
+              <span id="twin_sourceBadge" class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono">內建 3D 引擎</span>
+            </div>
+            <p class="text-[11px] text-slate-400">與下方 X0~X17 / Y0~Y17 及 FX3U 輪詢封包即時雙向同步</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <!-- Twin Drive Mode: Controller Slave vs Built-in SFC Auto -->
+          <div class="flex items-center bg-slate-950 rounded-lg p-0.5 border border-slate-800">
+            <button type="button" id="twin_btnSlave" onclick="setTwinDriveMode('twin')" class="px-2.5 py-1 rounded-md font-semibold bg-indigo-600 text-white transition">控制器驅動 (Slave)</button>
+            <button type="button" id="twin_btnAuto" onclick="setTwinDriveMode('sim')" class="px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition">內建 SFC 自動運轉</button>
+          </div>
+
+          <!-- Load External mechatronics_class_c_3d_twin.html -->
+          <label class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium cursor-pointer transition flex items-center gap-1.5" title="直接載入本機 mechatronics_class_c_3d_twin.html 並透過 DigitalTwinAPI 連動">
+            <i class="fa-solid fa-file-import text-sky-400"></i>
+            <span>載入外部 HTML</span>
+            <input type="file" id="twin_externalFileInput" accept=".html,.htm" class="hidden" onchange="loadExternalTwinFile(event)">
+          </label>
+          <button type="button" id="twin_btnUseBuiltin" onclick="switchToBuiltinTwin()" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/50 text-amber-200 font-medium transition">
+            切回內建 3D
+          </button>
+
+          <!-- Collapse / Expand Toggle -->
+          <button type="button" id="twin_btnCollapse" onclick="toggleTwinCollapse()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition flex items-center gap-1">
+            <i id="twin_collapseIcon" class="fa-solid fa-chevron-up"></i>
+            <span id="twin_collapseText">收合</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Twin Workspace Body -->
+      <div id="twin_body" class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- External Iframe Container (Hidden unless user loads external mechatronics_class_c_3d_twin.html) -->
+        <div id="twin_externalWrap" class="hidden lg:col-span-12 relative h-[520px] bg-slate-950">
+          <iframe id="twin_externalIframe" title="外部 3D 數位孿生" class="w-full h-full border-0"></iframe>
+        </div>
+
+        <!-- Built-in 3D Viewport (Left 7 cols) -->
+        <div id="twin_builtinLeft" class="lg:col-span-7 relative h-[360px] sm:h-[400px] bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800 overflow-hidden">
+          <div id="twin_viewport" class="relative w-full h-full"></div>
+
+          <!-- Top-Left Status HUD -->
+          <div class="absolute top-3 left-3 pointer-events-none flex flex-col gap-1.5 max-w-[270px]">
+            <div class="bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-xl px-3 py-2 pointer-events-auto">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">3D 機構狀態</span>
+                <span id="twin_originBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">原點就緒</span>
+              </div>
+              <div id="twin_sfcStep" class="text-xs font-bold text-sky-300 mt-0.5">控制器驅動 (Slave)</div>
+              <div id="twin_sfcDetail" class="text-[11px] text-slate-300 mt-0.5 leading-snug">由下方 Y0~Y17 按鈕或實體 PLC 輸出直接驅動機構</div>
+              <div id="twin_timerWrap" class="hidden mt-1.5">
+                <div class="flex justify-between text-[10px] text-amber-300 mb-0.5">
+                  <span id="twin_timerLabel">計時中</span>
+                  <span id="twin_timerRemain" class="font-mono">0.0s</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="twin_timerBar" class="h-full bg-amber-400 transition-all duration-75" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Counters -->
+            <div class="bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-xl px-2.5 py-1 flex items-center gap-2.5 text-[11px] pointer-events-auto">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>紅 <b id="twin_cntRed" class="font-mono text-white">0</b></span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span>黑 <b id="twin_cntBlack" class="font-mono text-white">0</b></span>
+              <span class="text-slate-400">翻轉 <b id="twin_cntFlip" class="font-mono text-amber-300">0</b></span>
+              <button type="button" onclick="twinClearTray()" class="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">清空</button>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Camera Presets -->
+          <div class="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setTwinCamera('overview')" class="px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-[11px] text-slate-200 hover:border-sky-400 transition">總覽</button>
+            <button type="button" onclick="setTwinCamera('feed')" class="px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-[11px] text-slate-200 hover:border-sky-400 transition">進料/夾爪</button>
+            <button type="button" onclick="setTwinCamera('suction')" class="px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-[11px] text-slate-200 hover:border-sky-400 transition">吸盤/出料</button>
+            <button type="button" onclick="setTwinCamera('top')" class="px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-[11px] text-slate-200 hover:border-sky-400 transition">俯視</button>
+          </div>
+
+          <!-- Bottom-Right Speed -->
+          <div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-700 text-[11px]">
+            <span class="text-slate-400">速度</span>
+            <input id="twin_speedSlider" type="range" min="0.5" max="3" step="0.25" value="1" oninput="setTwinSpeed(this.value)" class="w-16 accent-sky-500">
+            <span id="twin_speedVal" class="font-mono text-sky-400 w-7 text-right">1.0x</span>
+          </div>
+        </div>
+
+        <!-- Built-in Twin Feeder & Operator Panel (Right 5 cols) -->
+        <div id="twin_builtinRight" class="lg:col-span-5 p-3.5 bg-slate-900/80 flex flex-col justify-between gap-3 max-h-[400px] overflow-y-auto">
+          <!-- Workpiece Feeder -->
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-200"><i class="fa-solid fa-box-open text-amber-400 mr-1.5"></i>進料座投料 (s0 / s1 / s2)</span>
+              <span id="twin_feedStatus" class="text-[10px] font-mono text-emerald-400 truncate">進料座：紅料 / 開口朝下</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button type="button" onclick="twinSpawnPart('red', true)" class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition">
+                <span class="w-3 h-3 rounded-full bg-red-500 border border-red-200 shrink-0"></span>
+                <span class="font-semibold text-slate-200">紅料·朝上</span>
+              </button>
+              <button type="button" onclick="twinSpawnPart('red', false)" class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition">
+                <span class="w-3 h-3 rounded-full bg-red-600 border border-slate-900 shrink-0"></span>
+                <span class="font-semibold text-slate-200">紅料·朝下</span>
+              </button>
+              <button type="button" onclick="twinSpawnPart('black', true)" class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition">
+                <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-300 shrink-0"></span>
+                <span class="font-semibold text-slate-200">黑料·朝上</span>
+              </button>
+              <button type="button" onclick="twinSpawnPart('black', false)" class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition">
+                <span class="w-3 h-3 rounded-full bg-zinc-900 border border-zinc-600 shrink-0"></span>
+                <span class="font-semibold text-slate-200">黑料·朝下</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 pt-0.5 text-[11px]">
+              <button type="button" onclick="twinRandomPart()" class="flex-1 py-1 rounded bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/40 text-amber-200 font-semibold transition">隨機放料</button>
+              <button type="button" onclick="twinRemovePart()" class="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition">取走</button>
+              <label class="flex items-center gap-1 text-slate-300 cursor-pointer select-none">
+                <input id="twin_chkAutoFeed" type="checkbox" onchange="twinSetAutoFeed(this.checked)" class="accent-sky-500 rounded">
+                自動補料
+              </label>
+            </div>
+          </div>
+
+          <!-- Operator Panel (Pilot Lamps + Switches + ST/RST & EMS) -->
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200"><i class="fa-solid fa-toggle-on text-sky-400 mr-1.5"></i>機台操作面板 (X13–X17 / Y15–Y17)</span>
+              <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-1" title="RL 運轉燈 (Y15)">
+                  <div id="twin_lampRL" class="pilot-lamp pilot-rl-off"></div>
+                  <span class="text-[10px] font-mono text-red-400">RL</span>
+                </div>
+                <div class="flex items-center gap-1" title="YL 復歸燈 (Y16)">
+                  <div id="twin_lampYL" class="pilot-lamp pilot-yl-off"></div>
+                  <span class="text-[10px] font-mono text-amber-400">YL</span>
+                </div>
+                <div class="flex items-center gap-1" title="GL 待機燈 (Y17)">
+                  <div id="twin_lampGL" class="pilot-lamp pilot-gl-off"></div>
+                  <span class="text-[10px] font-mono text-emerald-400">GL</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button type="button" id="twin_cos1Reset" onclick="twinSetCos1(0)" class="py-1 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition">COS1 ◀ 復歸(0)</button>
+              <button type="button" id="twin_cos1Work" onclick="twinSetCos1(1)" class="py-1 rounded border border-sky-500 bg-sky-600/30 text-sky-200 font-semibold transition">COS1 工作(1) ▶</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+              <button type="button" id="twin_cos2Flip" onclick="twinSetCos2('flip')" class="py-1 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition">◀ 翻料</button>
+              <button type="button" id="twin_cos2Single" onclick="twinSetCos2('single')" class="py-1 rounded border border-sky-500 bg-sky-600/30 text-sky-200 font-semibold transition">單一循環</button>
+              <button type="button" id="twin_cos2Cont" onclick="twinSetCos2('cont')" class="py-1 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition">連續 ▶</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <button type="button" id="twin_btnStRst" onpointerdown="twinStDown()" onpointerup="twinStUp()" onpointerleave="twinStUp()" class="st-btn py-2 rounded-lg text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                <span>ST/RST</span>
+                <span class="text-[10px] opacity-85 font-mono">(X16)</span>
+              </button>
+              <button type="button" id="twin_btnEms" onclick="twinToggleEms()" class="ems-btn py-2 rounded-lg text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+                <span>EMS</span>
+                <span id="twin_emsTxt" class="text-[10px] font-normal">正常</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN PLC CONTROLLER GRID (Preserves full original Mitsubishi PLC Controller layout) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT COLUMN: Serial Port Settings, Polling & Batch Tools (4 cols on lg) -->
+      <section class="lg:col-span-4 flex flex-col gap-5">
+
+        <!-- Communication Configuration Card -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+            <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-emerald-400"></i> 通訊埠參數設置
+            </h2>
+            <span class="text-[11px] text-amber-400 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-800/50">三菱 FX 預設</span>
+          </div>
+
+          <div class="space-y-3.5 text-xs">
+            <!-- Port Name & Web Serial note -->
+            <div>
+              <label class="block text-slate-400 mb-1 font-medium">埠名稱 (Port) :</label>
+              <div class="flex items-center gap-2">
+                <input type="text" id="portDisplayName" value="3D 數位孿生虛擬埠 (切換實體 PLC 可授權 COM)" readonly class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-300 font-mono text-xs focus:outline-none focus:border-emerald-500">
+              </div>
+              <p id="serialSupportWarning" class="text-[11px] text-amber-500 mt-1 hidden">
+                <i class="fa-solid fa-triangle-exclamation mr-1"></i>此瀏覽器不支援 Web Serial API，可使用「數位孿生」或「純模擬」模式。
+              </p>
+            </div>
+
+            <!-- Baud Rate & Data Bits -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-400 mb-1 font-medium">波特率 (Baud) :</label>
+                <select id="baudRateSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-slate-200 font-mono focus:border-emerald-500 focus:outline-none">
+                  <option value="9600" selected>9600</option>
+                  <option value="4800">4800</option>
+                  <option value="19200">19200</option>
+                  <option value="38400">38400</option>
+                  <option value="115200">115200</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1 font-medium">資料位 (Data Bits) :</label>
+                <select id="dataBitsSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-slate-200 font-mono focus:border-emerald-500 focus:outline-none">
+                  <option value="7" selected>7</option>
+                  <option value="8">8</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Parity and Stop Bits -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-400 mb-1 font-medium">校驗位 (Parity) :</label>
+                <select id="paritySelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-slate-200 font-mono focus:border-emerald-500 focus:outline-none">
+                  <option value="even" selected>Even (偶校驗)</option>
+                  <option value="none">None (無校驗)</option>
+                  <option value="odd">Odd (奇校驗)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1 font-medium">停止位 (Stop Bits) :</label>
+                <select id="stopBitsSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-slate-200 font-mono focus:border-emerald-500 focus:outline-none">
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/80">
+              <span class="block text-slate-400 mb-2 font-medium">控制信號 (Pins) :</span>
+              <div class="flex items-center gap-2">
+                <button type="button" id="dtrBtn" onclick="toggleSignal('dtr')" class="flex-1 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-300 font-mono text-xs font-semibold hover:border-slate-600 transition">
+                  DTR <span id="dtrState" class="text-emerald-400 font-bold ml-1">ON</span>
+                </button>
+                <button type="button" id="rtsBtn" onclick="toggleSignal('rts')" class="flex-1 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-300 font-mono text-xs font-semibold hover:border-slate-600 transition">
+                  RTS <span id="rtsState" class="text-emerald-400 font-bold ml-1">ON</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Serial -> 3D Twin Mirroring Toggle -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-medium text-sky-300">實體 PLC 同步至 3D 孿生</span>
+                <p class="text-[11px] text-slate-500">連接實體 PLC 時，將讀回的 Y0~Y17 即時映射到 3D 機構</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="serialSyncTwinToggle" class="sr-only peer" checked onchange="toggleSerialSyncTwin(this.checked)">
+                <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600"></div>
+              </label>
+            </div>
+
+            <!-- Simulation mode toggle -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-medium text-slate-300">純模擬回應 (Mock Fallback)</span>
+                <p class="text-[11px] text-slate-500">純模擬模式下自動回傳 ACK(06H) 及手動 X/Y 狀態</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="simModeToggle" class="sr-only peer" checked onchange="toggleSimMode(this.checked)">
+                <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Polling Control Panel Card -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-3">
+            <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+              <i class="fa-solid fa-arrows-rotate text-sky-400 fa-spin" id="pollingStatusIcon"></i> 接點輪詢設置 (Polling)
+            </h3>
+            <span id="pollingBadge" class="text-[11px] text-sky-400 bg-sky-950/50 px-2 py-0.5 rounded border border-sky-800/50 font-mono">運行中</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300 font-medium">自動循環輪詢 (XY狀態)</span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="autoPollToggle" class="sr-only peer" checked onchange="toggleAutoPoll(this.checked)">
+                <div class="w-10 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-600"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-slate-400">輪詢週期 (Interval) :</label>
+              <select id="pollIntervalSelect" onchange="changePollInterval(this.value)" class="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200 font-mono">
+                <option value="250">250 ms (超快速)</option>
+                <option value="500" selected>500 ms (標準)</option>
+                <option value="1000">1000 ms (省頻寬)</option>
+                <option value="2000">2000 ms (除錯)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="triggerManualPoll('Y')" class="py-2 px-2 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/60 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition active:scale-95">
+                <i class="fa-solid fa-magnifying-glass"></i> 單次讀取 Y
+              </button>
+              <button type="button" onclick="triggerManualPoll('X')" class="py-2 px-2 bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/60 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition active:scale-95">
+                <i class="fa-solid fa-magnifying-glass"></i> 單次讀取 X
+              </button>
+            </div>
+
+            <div class="p-2.5 bg-slate-950/80 rounded-lg border border-slate-800 text-[11px] text-slate-400 space-y-1">
+              <div class="text-sky-400 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-lightbulb"></i> 數位孿生連動提示：
+              </div>
+              <p>在「數位孿生」模式下，輪詢會從 3D 機構即時讀取極限開關與感測器 (X0~X17)，並自動封裝成標準 FX3U 回應封包解碼顯示。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Batch Control & Test -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 sm:p-5 shadow-xl">
+          <h3 class="text-sm font-bold text-slate-200 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> 批次控制與測試
+          </h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="batchSetAll(true)" class="p-2.5 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/60 rounded-lg font-semibold flex items-center justify-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-power-off"></i> 全數 ON (Y0~Y17)
+            </button>
+            <button type="button" onclick="batchSetAll(false)" class="p-2.5 bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800/60 rounded-lg font-semibold flex items-center justify-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-circle-xmark"></i> 全數 OFF
+            </button>
+            <button type="button" id="chaserBtn" onclick="toggleSequentialTest()" class="col-span-2 p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold flex items-center justify-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-arrows-spin" id="chaserIcon"></i> 循序流水跑馬燈測試 (100ms)
+            </button>
+          </div>
+        </div>
+
+        <!-- Protocol description quick reference -->
+        <div class="bg-slate-900/60 rounded-xl border border-slate-800 p-4 text-xs text-slate-400 space-y-2">
+          <div class="font-bold text-slate-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-info text-cyan-400"></i> 三菱 FX 電腦連線協議指令格式
+          </div>
+          <p class="leading-relaxed">
+            <span class="text-emerald-400 font-mono">02</span>(STX) +
+            <span class="text-amber-400 font-mono">37/38</span>('7' ON / '8' OFF) +
+            <span class="text-sky-400 font-mono">Addr</span>(低位在前) +
+            <span class="text-emerald-400 font-mono">03</span>(ETX) +
+            <span class="text-purple-400 font-mono">Sum</span>(2位16進制累加和)
+          </p>
+          <p class="leading-relaxed">
+            <span class="text-sky-400 font-mono">讀取 Y0~Y17:</span> <span class="font-mono text-slate-200">02 30 30 30 41 30 30 32 03 36 36</span>
+          </p>
+          <p class="leading-relaxed">
+            <span class="text-amber-400 font-mono">讀取 X0~X17:</span> <span class="font-mono text-slate-200">02 30 30 30 38 30 30 32 03 35 44</span>
+          </p>
+          <p class="text-[11px] text-slate-500">
+            PLC 回應: <span class="font-mono text-emerald-300">06H (ACK)</span> 或 <span class="font-mono text-sky-300">02 [D1 D2 D3 D4] 03 [SUM]</span> (ASCII 4位元組高低位拆解)。
+          </p>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: X/Y Status Matrix & Terminal Monitor (8 cols on lg) -->
+      <section class="lg:col-span-8 flex flex-col gap-6">
+
+        <!-- X0~X17 Input Contacts Panel -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 sm:p-5 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-slate-800 pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-arrow-right-to-bracket text-amber-400"></i> PLC 輸入接點狀態 (X00 ~ X17)
+                </h2>
+                <span id="xSourceTag" class="text-xs font-mono px-2 py-0.5 rounded bg-sky-950/60 text-sky-300 border border-sky-800/50">3D 感測器回授</span>
+              </div>
+              <p id="xPanelHint" class="text-xs text-slate-400 mt-0.5">FX3U 八進制編號 (X0~X7, X10~X17) · 顯示機電整合丙級感測器對應代號</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="xActiveCountBadge" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-950 text-slate-300 border border-slate-800">
+                導通: <span class="text-amber-400 font-bold" id="xActiveCount">0</span> / 16
+              </span>
+            </div>
+          </div>
+
+          <div id="xGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-2.5"></div>
+        </div>
+
+        <!-- Y0~Y17 Output Channels Matrix Grid -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-800 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-network-wired text-emerald-400"></i> PLC 輸出通道 (Y00 ~ Y17)
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">三菱 FX 系列八進制編號 (Y0~Y7, Y10~Y17)，支援實體 PLC 與 3D 數位孿生強制控制</p>
+            </div>
+            <!-- Mode Toggle: Momentary vs Toggle -->
+            <div class="flex items-center gap-2 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
+              <span class="text-slate-400 text-[11px] px-2">操作模式:</span>
+              <button type="button" id="modeToggle" onclick="toggleControlMode('toggle')" class="px-2.5 py-1 rounded font-medium bg-emerald-600 text-white transition">保持 (Latch)</button>
+              <button type="button" id="modeJog" onclick="toggleControlMode('jog')" class="px-2.5 py-1 rounded font-medium text-slate-400 hover:text-white transition">寸動 (Jog)</button>
+            </div>
+          </div>
+
+          <div id="channelsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5"></div>
+        </div>
+
+        <!-- Terminal window -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 sm:p-5 shadow-xl flex flex-col flex-1 min-h-[280px]">
+          <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-terminal text-cyan-400 text-sm"></i>
+              <h3 class="text-sm font-bold text-slate-200">即時通訊日誌 (Serial / Twin Monitor)</h3>
+              <span id="logCountBadge" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono">0 筆</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyLogHistory()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs transition flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i> 複製
+              </button>
+              <button type="button" onclick="clearLogs()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs transition flex items-center gap-1">
+                <i class="fa-solid fa-trash-can"></i> 清除
+              </button>
+            </div>
+          </div>
+
+          <div id="terminalWindow" class="flex-1 bg-black/70 rounded-lg p-3 font-mono text-xs overflow-y-auto max-h-72 border border-slate-950 space-y-1.5 shadow-inner">
+            <div class="text-slate-500 italic">系統就緒。已連接內建 3D 數位孿生，可直接點擊 Y0~Y17 驅動機構，或切換「實體 PLC」連接串列埠。</div>
+          </div>
+
+          <!-- Manual Hex Command Injection Bar -->
+          <div class="mt-3 pt-3 border-t border-slate-800 flex items-center gap-2">
+            <span class="text-xs font-mono text-slate-400 shrink-0">自訂發送:</span>
+            <input type="text" id="manualHexInput" placeholder="例如: 02 37 30 30 30 35 03 46 46 (Y0 ON)" class="flex-1 bg-slate-950 border border-slate-800 rounded px-3 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500 uppercase">
+            <button type="button" onclick="sendManualCommand()" class="px-3 py-1.5 bg-slate-800 hover:bg-emerald-600 hover:text-white text-slate-300 rounded text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-paper-plane"></i> 發送
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. MITSUBISHI FX3U I/O MAPPING TABLES (with Mechatronics Class C Labels)
+    // =========================================================================
+    const PLC_CHANNELS = [
+      { id: 'Y0',  name: 'Y0',  sym: 'A+',  desc: '垂直缸上升',     bit: 0,  onHex: '02 37 30 30 30 35 03 46 46', offHex: '02 38 30 30 30 35 03 30 30' },
+      { id: 'Y1',  name: 'Y1',  sym: 'A-',  desc: '垂直缸下降',     bit: 1,  onHex: '02 37 30 31 30 35 03 30 30', offHex: '02 38 30 31 30 35 03 30 31' },
+      { id: 'Y2',  name: 'Y2',  sym: 'B',   desc: '迴轉缸進料端',   bit: 2,  onHex: '02 37 30 32 30 35 03 30 31', offHex: '02 38 30 32 30 35 03 30 32' },
+      { id: 'Y3',  name: 'Y3',  sym: 'C+',  desc: '氣壓夾爪夾料',   bit: 3,  onHex: '02 37 30 33 30 35 03 30 32', offHex: '02 38 30 33 30 35 03 30 33' },
+      { id: 'Y4',  name: 'Y4',  sym: 'C-',  desc: '氣壓夾爪放鬆',   bit: 4,  onHex: '02 37 30 34 30 35 03 30 33', offHex: '02 38 30 34 30 35 03 30 34' },
+      { id: 'Y5',  name: 'Y5',  sym: 'D+',  desc: '真空吸盤吸',     bit: 5,  onHex: '02 37 30 35 30 35 03 30 34', offHex: '02 38 30 35 30 35 03 30 35' },
+      { id: 'Y6',  name: 'Y6',  sym: 'R1',  desc: '迴轉馬達正轉',   bit: 6,  onHex: '02 37 30 36 30 35 03 30 35', offHex: '02 38 30 36 30 35 03 30 36' },
+      { id: 'Y7',  name: 'Y7',  sym: 'R2',  desc: '迴轉馬達反轉',   bit: 7,  onHex: '02 37 30 37 30 35 03 30 36', offHex: '02 38 30 37 30 35 03 30 37' },
+      { id: 'Y10', name: 'Y10', sym: 'D-',  desc: '真空吸盤放',     bit: 8,  onHex: '02 37 30 38 30 35 03 30 37', offHex: '02 38 30 38 30 35 03 30 38' },
+      { id: 'Y11', name: 'Y11', sym: '--',  desc: '預留輸出',       bit: 9,  onHex: '02 37 30 39 30 35 03 30 38', offHex: '02 38 30 39 30 35 03 30 39' },
+      { id: 'Y12', name: 'Y12', sym: '--',  desc: '預留輸出',       bit: 10, onHex: '02 37 30 41 30 35 03 31 30', offHex: '02 38 30 41 30 35 03 31 31' },
+      { id: 'Y13', name: 'Y13', sym: '--',  desc: '預留輸出',       bit: 11, onHex: '02 37 30 42 30 35 03 31 31', offHex: '02 38 30 42 30 35 03 31 32' },
+      { id: 'Y14', name: 'Y14', sym: '--',  desc: '預留輸出',       bit: 12, onHex: '02 37 30 43 30 35 03 31 32', offHex: '02 38 30 43 30 35 03 31 33' },
+      { id: 'Y15', name: 'Y15', sym: 'RL',  desc: '紅燈 (運轉燈)',  bit: 13, onHex: '02 37 30 44 30 35 03 31 33', offHex: '02 38 30 44 30 35 03 31 34' },
+      { id: 'Y16', name: 'Y16', sym: 'YL',  desc: '黃燈 (復歸燈)',  bit: 14, onHex: '02 37 30 45 30 35 03 31 34', offHex: '02 38 30 45 30 35 03 31 35' },
+      { id: 'Y17', name: 'Y17', sym: 'GL',  desc: '綠燈 (待機燈)',  bit: 15, onHex: '02 37 30 46 30 35 03 31 35', offHex: '02 38 30 46 30 35 03 31 36' }
+    ];
+
+    const PLC_INPUT_META = [
+      { id: 'X0',  sym: 'a1',     desc: '垂直缸上端點' },
+      { id: 'X1',  sym: 'a0',     desc: '垂直缸下端點' },
+      { id: 'X2',  sym: 'b1',     desc: '迴轉缸進料端' },
+      { id: 'X3',  sym: 'b0',     desc: '迴轉缸出料端' },
+      { id: 'X4',  sym: 'c0',     desc: '夾爪開極限' },
+      { id: 'X5',  sym: 'ps1',    desc: '真空壓力開關' },
+      { id: 'X6',  sym: 'e1',     desc: '馬達正轉端點' },
+      { id: 'X7',  sym: 'e0',     desc: '馬達反轉端點' },
+      { id: 'X10', sym: 's0',     desc: '進料感測器' },
+      { id: 'X11', sym: 's1',     desc: '姿勢(朝上=1)' },
+      { id: 'X12', sym: 's2',     desc: '顏色(紅=1)' },
+      { id: 'X13', sym: 'COS1',   desc: '復歸0/工作1' },
+      { id: 'X14', sym: 'COS2L',  desc: '指定翻料' },
+      { id: 'X15', sym: 'COS2R',  desc: '連續循環' },
+      { id: 'X16', sym: 'ST',     desc: '啟動/復歸鈕' },
+      { id: 'X17', sym: 'EMS',    desc: '急停(NC=1)' }
+    ];
+    const PLC_INPUTS = PLC_INPUT_META.map(m => m.id);
+
+    const READ_CMD_Y = '02 30 30 30 41 30 30 32 03 36 36';
+    const READ_CMD_X = '02 30 30 30 38 30 30 32 03 35 44';
+
+    // Controller state
+    const state = {
+      targetMode: 'twin',       // 'serial' | 'twin' | 'mock'
+      twinSource: 'builtin',    // 'builtin' | 'external'
+      twinDriveMode: 'twin',    // 'twin' (Slave) | 'sim' (Internal SFC Auto)
+      serialSyncTwin: true,     // When connected to physical PLC, mirror Y0~Y17 to 3D Twin
+      twinCollapsed: false,
+
+      channelStatus: {},
+      inputStatus: {},
+      controlMode: 'toggle',    // 'toggle' | 'jog'
+      serialPort: null,
+      reader: null,
+      writer: null,
+      isConnected: false,
+      isSimMode: true,
+      audioEnabled: true,
+      dtr: true,
+      rts: true,
+      isSequentialRunning: false,
+      sequentialTimer: null,
+      logCount: 0,
+
+      autoPoll: true,
+      pollInterval: 500,
+      pollingTimer: null,
+      lastPollingTarget: 'Y',
+      isPollingBusy: false
+    };
+
+    PLC_CHANNELS.forEach(c => { state.channelStatus[c.id] = false; });
+    PLC_INPUTS.forEach(x => { state.inputStatus[x] = false; });
+
+    // =========================================================================
+    // 2. AUDIO ENGINE (Relay click sound)
+    // =========================================================================
+    let audioCtx = null;
+    function playRelaySound(turnOn) {
+      if (!state.audioEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (turnOn) {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(800, now);
+          osc.frequency.exponentialRampToValueAtTime(300, now + 0.04);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } else {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(450, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.03);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          osc.start(now);
+          osc.stop(now + 0.03);
+        }
+      } catch (_) {}
+    }
+
+    function toggleAudio() {
+      state.audioEnabled = !state.audioEnabled;
+      const icon = document.getElementById('soundIcon');
+      if (state.audioEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-emerald-400';
+        showToast('音效已啟用', 'info');
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+        showToast('音效已靜音', 'info');
+      }
+    }
+
+    // =========================================================================
+    // 3. BUILT-IN 3D DIGITAL TWIN ENGINE (Mechatronics Class C)
+    // =========================================================================
+    const TwinEngine = (function () {
+      const X = {};
+      const Y = {};
+      PLC_INPUTS.forEach(k => { X[k] = 0; });
+      PLC_CHANNELS.forEach(c => { Y[c.id] = 0; });
+      X.X13 = 1; // COS1 = Work
+      X.X17 = 1; // EMS NC = normal
+
+      const mech = {
+        liftPos: 0.0,
+        armAngle: 0.0,
+        jawClose: 0.0,
+        motorAngle: 0.0,
+        vacuumActive: false,
+        gripperLatched: false
+      };
+
+      const sim = {
+        controlMode: 'twin', // default Slave when controlled by PLC controller
+        speed: 1.0,
+        t0Duration: 3.0,
+        autoFeed: false,
+        step: 1,
+        stepName: '控制器驅動 (Slave)',
+        stepDetail: '由下方 Y0~Y17 按鈕或實體 PLC 輸出直接驅動機構',
+        timer: 0,
+        timerTarget: 0,
+        timerLabel: '',
+        blinkClock: 0,
+        blinkState: false,
+        memColorRed: true,
+        memFaceUp: true,
+        blackBlinkActive: false,
+        homingTimer: 0,
+        homingStartedWithGripClosed: false,
+        motorTargetDir: 1,
+        stPulse: false,
+        counters: { red: 0, black: 0, flip: 0 }
+      };
+
+      let activePart = null;
+      const dischargedParts = [];
+      let partIdCounter = 1;
+
+      let scene, camera, renderer, container;
+      let verticalCarriage, gripperPivot, jawFront, jawBack, gripperHoldAnchor;
+      let rotaryArmPivot, suctionHeadGroup, suctionHoldAnchor;
+      const sensorLeds = {};
+      let initialized = false;
+
+      const FEED_X = 0.0, FEED_Z = -1.1, FEED_TOP_Y = 1.48;
+      const DISCH_X = 0.0, DISCH_Z = 1.80;
+      const LIFT_Y_MIN = 1.72, LIFT_Y_MAX = 2.85;
+      const JAW_OPEN_Z = 0.52, JAW_CLOSED_Z = 0.34;
+      const PART_RADIUS = 0.33, PART_HEIGHT = 0.44;
+
+      const camState = {
+        target: null,
+        radius: 8.6,
+        theta: 0.62,
+        phi: 1.08,
+        isDragging: false,
+        isPanning: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      function createSensorLed(name, radius = 0.045) {
+        const mat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x000000, emissiveIntensity: 1.4, roughness: 0.3 });
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 12), mat);
+        sensorLeds[name] = { mesh, mat };
+        return mesh;
+      }
+
+      function setSensorLed(name, isOn, hexColor) {
+        const item = sensorLeds[name];
+        if (!item) return;
+        item.mat.color.setHex(isOn ? hexColor : 0x1e293b);
+        item.mat.emissive.setHex(isOn ? hexColor : 0x000000);
+      }
+
+      function createWorkpieceMesh(colorName, faceUp) {
+        const group = new THREE.Group();
+        const isRed = colorName === 'red';
+        const bodyMat = new THREE.MeshStandardMaterial({ color: isRed ? 0xdc2626 : 0x18181b, metalness: 0.15, roughness: 0.38 });
+        const cavityMat = new THREE.MeshStandardMaterial({ color: isRed ? 0x450a0a : 0x050507, metalness: 0.1, roughness: 0.85 });
+        const rimAccentMat = new THREE.MeshStandardMaterial({ color: isRed ? 0xfca5a5 : 0x71717a, metalness: 0.2, roughness: 0.35 });
+
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(PART_RADIUS, PART_RADIUS, PART_HEIGHT, 32), bodyMat);
+        cyl.castShadow = true;
+        cyl.receiveShadow = true;
+        group.add(cyl);
+
+        const recess = new THREE.Mesh(new THREE.CylinderGeometry(PART_RADIUS * 0.72, PART_RADIUS * 0.72, 0.03, 28), cavityMat);
+        recess.position.y = PART_HEIGHT / 2 + 0.002;
+        group.add(recess);
+
+        const openRing = new THREE.Mesh(new THREE.TorusGeometry(PART_RADIUS * 0.84, 0.035, 10, 32), rimAccentMat);
+        openRing.rotation.x = Math.PI / 2;
+        openRing.position.y = PART_HEIGHT / 2;
+        group.add(openRing);
+
+        const bottomCap = new THREE.Mesh(new THREE.CylinderGeometry(PART_RADIUS * 0.92, PART_RADIUS * 0.92, 0.015, 24), bodyMat);
+        bottomCap.position.y = -PART_HEIGHT / 2 - 0.002;
+        group.add(bottomCap);
+
+        group.rotation.x = faceUp ? 0 : Math.PI;
+        return group;
+      }
+
+      function spawnPart(colorName, faceUp) {
+        if (!initialized) return false;
+        if (activePart && activePart.holder === 'feed') {
+          scene.remove(activePart.mesh);
+          activePart = null;
+        } else if (activePart) {
+          showToast('3D 機構正在搬運料件中，請稍候再投料', 'warning');
+          return false;
+        }
+        const mesh = createWorkpieceMesh(colorName, faceUp);
+        mesh.position.set(FEED_X, FEED_TOP_Y + PART_HEIGHT / 2, FEED_Z);
+        scene.add(mesh);
+        activePart = { id: partIdCounter++, color: colorName, faceUp, holder: 'feed', mesh, chuteT: 0 };
+        updateFeedStatusUI();
+        return true;
+      }
+
+      function removePart() {
+        if (activePart && activePart.holder === 'feed') {
+          scene.remove(activePart.mesh);
+          activePart = null;
+          updateFeedStatusUI();
+        } else {
+          showToast('進料座目前無可取走的料件', 'info');
+        }
+      }
+
+      function clearTray() {
+        while (dischargedParts.length > 0) scene.remove(dischargedParts.pop().mesh);
+        sim.counters.red = 0;
+        sim.counters.black = 0;
+        sim.counters.flip = 0;
+        updateCountersUI();
+      }
+
+      function updateCameraTransform() {
+        if (!camera || !camState.target) return;
+        camState.phi = Math.max(0.18, Math.min(Math.PI / 2 - 0.04, camState.phi));
+        camState.radius = Math.max(3.2, Math.min(18, camState.radius));
+        const sinPhi = Math.sin(camState.phi);
+        camera.position.set(
+          camState.target.x + camState.radius * sinPhi * Math.sin(camState.theta),
+          camState.target.y + camState.radius * Math.cos(camState.phi),
+          camState.target.z + camState.radius * sinPhi * Math.cos(camState.theta)
+        );
+        camera.lookAt(camState.target);
+      }
+
+      function setCameraPreset(preset) {
+        if (!camState.target) return;
+        if (preset === 'overview') {
+          camState.target.set(0.0, 1.45, 0.25); camState.radius = 8.6; camState.theta = 0.62; camState.phi = 1.08;
+        } else if (preset === 'feed') {
+          camState.target.set(-0.65, 1.75, -1.05); camState.radius = 4.9; camState.theta = 0.25; camState.phi = 1.18;
+        } else if (preset === 'suction') {
+          camState.target.set(0.35, 1.55, 1.25); camState.radius = 5.4; camState.theta = 0.95; camState.phi = 1.05;
+        } else if (preset === 'top') {
+          camState.target.set(0.0, 1.2, 0.25); camState.radius = 9.0; camState.theta = 0.01; camState.phi = 0.22;
+        }
+        updateCameraTransform();
+      }
+
+      function isAtOrigin() {
+        return X.X1 === 1 && X.X3 === 1 && X.X4 === 1 && (X.X6 === 1 || X.X7 === 1) && X.X5 === 0;
+      }
+
+      function clearActuators() {
+        Y.Y0 = 0; Y.Y1 = 0; Y.Y2 = 0; Y.Y3 = 0; Y.Y4 = 0;
+        Y.Y5 = 0; Y.Y6 = 0; Y.Y7 = 0; Y.Y10 = 0;
+      }
+
+      function stepPhysics(dt) {
+        const emsPressed = (X.X17 === 0);
+        if (!emsPressed) {
+          if (Y.Y3 && !Y.Y4) mech.gripperLatched = true;
+          else if (Y.Y4 && !Y.Y3) mech.gripperLatched = false;
+
+          if (Y.Y5 && !Y.Y10) mech.vacuumActive = true;
+          else if (Y.Y10 && !Y.Y5) mech.vacuumActive = false;
+
+          const liftSpeed = 1.45;
+          if (Y.Y0 && !Y.Y1) mech.liftPos = Math.min(1, mech.liftPos + liftSpeed * dt);
+          else if (Y.Y1 && !Y.Y0) mech.liftPos = Math.max(0, mech.liftPos - liftSpeed * dt);
+
+          const armSpeed = 1.25;
+          if (Y.Y2) mech.armAngle = Math.min(1, mech.armAngle + armSpeed * dt);
+          else mech.armAngle = Math.max(0, mech.armAngle - armSpeed * dt);
+
+          const motorSpeed = 1.4;
+          if (Y.Y6 && !Y.Y7) mech.motorAngle = Math.min(1, mech.motorAngle + motorSpeed * dt);
+          else if (Y.Y7 && !Y.Y6) mech.motorAngle = Math.max(0, mech.motorAngle - motorSpeed * dt);
+        }
+
+        const jawSpeed = 4.0;
+        if (mech.gripperLatched) mech.jawClose = Math.min(1, mech.jawClose + jawSpeed * dt);
+        else mech.jawClose = Math.max(0, mech.jawClose - jawSpeed * dt);
+
+        verticalCarriage.position.y = LIFT_Y_MIN + mech.liftPos * (LIFT_Y_MAX - LIFT_Y_MIN);
+        gripperPivot.rotation.x = mech.motorAngle * Math.PI;
+        const jawZ = JAW_OPEN_Z - mech.jawClose * (JAW_OPEN_Z - JAW_CLOSED_Z);
+        jawFront.position.z = jawZ;
+        jawBack.position.z = -jawZ;
+
+        const radArm = mech.armAngle * Math.PI;
+        rotaryArmPivot.rotation.x = -radArm;
+        suctionHeadGroup.rotation.x = radArm;
+
+        if (activePart) {
+          if (activePart.holder === 'feed' && mech.liftPos < 0.05 && mech.jawClose > 0.85) {
+            activePart.holder = 'gripper';
+            gripperHoldAnchor.add(activePart.mesh);
+            activePart.mesh.position.set(0, 0, 0);
+            const worldRotX = activePart.faceUp ? 0 : Math.PI;
+            activePart.mesh.rotation.set(worldRotX - gripperPivot.rotation.x, 0, 0);
+          } else if (activePart.holder === 'gripper' && mech.liftPos < 0.05 && mech.jawClose < 0.25) {
+            const totalRot = (activePart.mesh.rotation.x + gripperPivot.rotation.x) % (2 * Math.PI);
+            const newFaceUp = Math.cos(totalRot) >= 0;
+            if (newFaceUp !== activePart.faceUp) sim.counters.flip++;
+            activePart.faceUp = newFaceUp;
+            activePart.holder = 'feed';
+            scene.add(activePart.mesh);
+            activePart.mesh.position.set(FEED_X, FEED_TOP_Y + PART_HEIGHT / 2, FEED_Z);
+            activePart.mesh.rotation.set(activePart.faceUp ? 0 : Math.PI, 0, 0);
+            updateFeedStatusUI();
+            updateCountersUI();
+          } else if (activePart.holder === 'feed' && mech.armAngle > 0.96 && mech.vacuumActive) {
+            activePart.holder = 'suction';
+            suctionHoldAnchor.add(activePart.mesh);
+            activePart.mesh.position.set(0, 0, 0);
+            activePart.mesh.rotation.set(activePart.faceUp ? 0 : Math.PI, 0, 0);
+            updateFeedStatusUI();
+          } else if (activePart.holder === 'suction' && !mech.vacuumActive) {
+            const wpWorld = new THREE.Vector3();
+            activePart.mesh.getWorldPosition(wpWorld);
+            scene.add(activePart.mesh);
+            activePart.mesh.position.copy(wpWorld);
+            activePart.mesh.rotation.set(activePart.faceUp ? 0 : Math.PI, 0, 0);
+
+            if (mech.armAngle < 0.12) {
+              activePart.holder = 'chute';
+              activePart.chuteT = 0;
+              activePart.startY = wpWorld.y;
+              if (activePart.color === 'red') sim.counters.red++;
+              else sim.counters.black++;
+              dischargedParts.push(activePart);
+              activePart = null;
+              updateCountersUI();
+              updateFeedStatusUI();
+            } else if (mech.armAngle > 0.88) {
+              activePart.holder = 'feed';
+              activePart.mesh.position.set(FEED_X, FEED_TOP_Y + PART_HEIGHT / 2, FEED_Z);
+              updateFeedStatusUI();
+            } else {
+              activePart.holder = 'chute';
+              activePart.chuteT = 0;
+              activePart.startY = wpWorld.y;
+              dischargedParts.push(activePart);
+              activePart = null;
+              updateFeedStatusUI();
+            }
+          }
+        }
+
+        dischargedParts.forEach((p, idx) => {
+          if (p.holder === 'chute') {
+            p.chuteT = Math.min(1, p.chuteT + dt * 1.15);
+            if (p.chuteT < 0.35) {
+              const u = p.chuteT / 0.35;
+              p.mesh.position.set(DISCH_X, p.startY - u * (p.startY - 0.92), DISCH_Z);
+            } else {
+              const u = (p.chuteT - 0.35) / 0.65;
+              const slotOffset = Math.min(idx, 5) * 0.24;
+              const endX = DISCH_X - 1.55 + slotOffset;
+              const curX = DISCH_X + u * (endX - DISCH_X);
+              const curY = 0.92 - u * (0.92 - (0.58 + slotOffset * 0.05));
+              p.mesh.position.set(curX, curY, DISCH_Z + ((idx % 2 === 0 ? -1 : 1) * 0.14));
+            }
+            if (p.chuteT >= 1) p.holder = 'done';
+          }
+        });
+        while (dischargedParts.length > 8) scene.remove(dischargedParts.shift().mesh);
+
+        X.X0  = mech.liftPos >= 0.98 ? 1 : 0;
+        X.X1  = mech.liftPos <= 0.02 ? 1 : 0;
+        X.X2  = mech.armAngle >= 0.98 ? 1 : 0;
+        X.X3  = mech.armAngle <= 0.02 ? 1 : 0;
+        X.X4  = mech.jawClose <= 0.05 ? 1 : 0;
+        X.X5  = (activePart && activePart.holder === 'suction' && mech.vacuumActive) ? 1 : 0;
+        X.X6  = mech.motorAngle >= 0.98 ? 1 : 0;
+        X.X7  = mech.motorAngle <= 0.02 ? 1 : 0;
+
+        const partOnFeed = (activePart && activePart.holder === 'feed');
+        X.X10 = partOnFeed ? 1 : 0;
+        X.X11 = (partOnFeed && activePart.faceUp) ? 1 : 0;
+        X.X12 = (partOnFeed && activePart.color === 'red') ? 1 : 0;
+
+        setSensorLed('a1', X.X0 === 1, 0x22c55e);
+        setSensorLed('a0', X.X1 === 1, 0x22c55e);
+        setSensorLed('b1', X.X2 === 1, 0x38bdf8);
+        setSensorLed('b0', X.X3 === 1, 0x38bdf8);
+        setSensorLed('c0', X.X4 === 1, 0xf59e0b);
+        setSensorLed('ps1', X.X5 === 1, 0x22c55e);
+        setSensorLed('e1', X.X6 === 1, 0xa855f7);
+        setSensorLed('e0', X.X7 === 1, 0xa855f7);
+        setSensorLed('s0', X.X10 === 1, 0x22c55e);
+        setSensorLed('s1', X.X11 === 1, 0x38bdf8);
+        setSensorLed('s2', X.X12 === 1, 0xef4444);
+      }
+
+      function setStep(num, name, detail) {
+        sim.step = num;
+        sim.stepName = `Step ${num} · ${name}`;
+        sim.stepDetail = detail;
+      }
+
+      function stepSFC(dt) {
+        sim.blinkClock += dt;
+        if (sim.blinkClock >= 0.5) {
+          sim.blinkClock -= 0.5;
+          sim.blinkState = !sim.blinkState;
+        }
+
+        if (sim.controlMode !== 'sim') {
+          sim.stepName = state.targetMode === 'serial' ? '實體 PLC 鏡像同步' : '控制器驅動 (Slave)';
+          sim.stepDetail = state.targetMode === 'serial'
+            ? '由實體 PLC 讀回的 Y0~Y17 即時驅動 3D 機構'
+            : '由下方 Y0~Y17 按鈕或 FX3U 指令直接驅動機構';
+          sim.timerTarget = 0;
+          return;
+        }
+
+        const stRising = sim.stPulse;
+        sim.stPulse = false;
+
+        if (X.X17 === 0) {
+          if (sim.step !== 22) {
+            clearActuators();
+            Y.Y15 = 0; Y.Y16 = 0; Y.Y17 = 0;
+            sim.blackBlinkActive = false;
+            sim.timerTarget = 0;
+            setStep(22, '緊急停止 (EMS)', '解除 EMS 後請切至復歸模式按 ST/RST');
+          }
+          return;
+        }
+
+        if (sim.step === 22) {
+          clearActuators();
+          Y.Y15 = 0; Y.Y16 = 0; Y.Y17 = 0;
+          if (X.X13 === 0 && stRising) {
+            sim.homingTimer = 0;
+            sim.homingStartedWithGripClosed = (X.X4 === 0);
+            setStep(sim.homingStartedWithGripClosed ? 23 : 230, '自動復歸中', '依序回機械原點並閃爍黃燈 YL ≥ 3s');
+          }
+          return;
+        }
+
+        if ([23, 24, 25, 26, 230, 240, 27].includes(sim.step)) {
+          clearActuators();
+          Y.Y15 = 0; Y.Y17 = 0; Y.Y16 = sim.blinkState ? 1 : 0;
+          sim.homingTimer += dt;
+          sim.timer = Math.min(sim.homingTimer, 3.0);
+          sim.timerTarget = 3.0;
+          sim.timerLabel = '復歸閃爍計時 (≥3s)';
+
+          if (sim.step === 23) {
+            Y.Y0 = 1;
+            if (X.X0 === 1) { sim.motorTargetDir = (X.X7 === 1) ? 1 : -1; setStep(24, '復歸·馬達歸位', '馬達轉至端點 e0/e1'); }
+          } else if (sim.step === 24) {
+            if (X.X6 === 1 || X.X7 === 1) setStep(25, '復歸·垂直缸下降', '下降至 a0');
+            else if (sim.motorTargetDir >= 0) Y.Y6 = 1; else Y.Y7 = 1;
+          } else if (sim.step === 25) {
+            Y.Y1 = 1;
+            if (X.X1 === 1) setStep(26, '復歸·夾爪放鬆', '張開夾爪至 c0');
+          } else if (sim.step === 26) {
+            Y.Y4 = 1; Y.Y2 = 0; if (X.X5 === 1) Y.Y10 = 1;
+            if (X.X4 === 1 && X.X3 === 1 && X.X5 === 0 && sim.homingTimer >= 3.0) setStep(27, '復歸完成', '回到待機狀態');
+          } else if (sim.step === 230) {
+            Y.Y2 = 0; if (X.X1 === 0) Y.Y1 = 1;
+            if (X.X3 === 1 && X.X1 === 1 && sim.homingTimer >= 3.0) setStep(240, '復歸·吸盤放', '破壞真空');
+          } else if (sim.step === 240) {
+            Y.Y10 = 1;
+            if (X.X5 === 0) setStep(27, '復歸完成', '回到待機狀態');
+          } else if (sim.step === 27) {
+            clearActuators(); Y.Y16 = 0; Y.Y17 = 1; sim.timerTarget = 0;
+            setStep(1, '待機狀態', '機構位於原點，按 ST/RST 啟動');
+          }
+          return;
+        }
+
+        clearActuators();
+        if (sim.step === 1) {
+          const originOK = isAtOrigin();
+          Y.Y15 = 0; Y.Y16 = 0; Y.Y17 = originOK ? 1 : 0;
+          sim.blackBlinkActive = false; sim.timerTarget = 0;
+          if (X.X13 === 0 && stRising) {
+            sim.homingTimer = 0;
+            sim.homingStartedWithGripClosed = (X.X4 === 0);
+            setStep(sim.homingStartedWithGripClosed ? 23 : 230, '手動復歸', '回原點並閃爍黃燈');
+            return;
+          }
+          if (X.X13 === 1 && stRising) {
+            if (!originOK) { showToast('機構未在原點，請先切至復歸模式按 ST/RST', 'warning'); return; }
+            if (X.X10 === 0) { showToast('進料座無料件 (s0=0)，請先投料', 'warning'); return; }
+            sim.memColorRed = (X.X12 === 1);
+            sim.memFaceUp = (X.X11 === 1);
+            sim.timer = 0; sim.timerTarget = sim.t0Duration; sim.timerLabel = '進料判別延遲 T0';
+            setStep(2, '顏色與姿勢判別', `${sim.memColorRed ? '紅料' : '黑料'} / 開口${sim.memFaceUp ? '朝上' : '朝下'}`);
+          }
+        } else if (sim.step === 2) {
+          Y.Y17 = 0;
+          const isFlipOnly = (X.X14 === 1 && X.X15 === 0);
+          Y.Y15 = (isFlipOnly || !sim.memColorRed) ? (sim.blinkState ? 1 : 0) : 1;
+          if (X.X10 === 1) { sim.memColorRed = (X.X12 === 1); sim.memFaceUp = (X.X11 === 1); }
+          sim.timer += dt;
+          if (sim.timer >= sim.timerTarget) {
+            sim.timerTarget = 0;
+            if (isFlipOnly) {
+              sim.timer = 0; sim.timerTarget = 0.5; sim.timerLabel = '夾爪夾緊 T1';
+              setStep(30, '翻料·夾爪夾料 C+', '執行指定翻料');
+            } else {
+              sim.blackBlinkActive = !sim.memColorRed;
+              if (!sim.memFaceUp) {
+                sim.timer = 0; sim.timerTarget = 0.5; sim.timerLabel = '夾爪夾緊 T1';
+                setStep(3, '夾爪夾料 C+', '開口朝下，準備翻轉');
+              } else {
+                setStep(8, '迴轉缸轉至進料端 B', '開口朝上，直接吸取');
+              }
+            }
+          }
+        } else if (sim.step === 3) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y3 = 1;
+          sim.timer += dt;
+          if (sim.timer >= sim.timerTarget && mech.jawClose > 0.9) { sim.timerTarget = 0; setStep(4, '垂直缸上升 A+', '舉升圓料至 a1'); }
+        } else if (sim.step === 4) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y0 = 1;
+          if (X.X0 === 1) { sim.motorTargetDir = (X.X7 === 1) ? 1 : -1; setStep(5, '馬達翻轉 180°', '使開口朝上'); }
+        } else if (sim.step === 5) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1;
+          if (sim.motorTargetDir > 0) { Y.Y6 = 1; if (X.X6 === 1) setStep(6, '垂直缸下降 A-', '放回進料座'); }
+          else { Y.Y7 = 1; if (X.X7 === 1) setStep(6, '垂直缸下降 A-', '放回進料座'); }
+        } else if (sim.step === 6) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y1 = 1;
+          if (X.X1 === 1) setStep(7, '夾爪放鬆 C-', '張開至 c0');
+        } else if (sim.step === 7) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y4 = 1;
+          if (X.X4 === 1) setStep(8, '迴轉缸至進料端 B', '移動吸盤至 b1');
+        } else if (sim.step === 8) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y2 = 1;
+          if (X.X2 === 1) setStep(9, '真空吸盤吸 D+', '建立真空至 ps1');
+        } else if (sim.step === 9) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y2 = 1; Y.Y5 = 1;
+          if (X.X5 === 1) setStep(10, '迴轉缸至出料端', '移至 b0');
+        } else if (sim.step === 10) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y2 = 0;
+          if (X.X3 === 1) setStep(11, '真空吸盤放 D-', '排料至出料斜坡');
+        } else if (sim.step === 11) {
+          Y.Y17 = 0; Y.Y15 = sim.blackBlinkActive ? (sim.blinkState ? 1 : 0) : 1; Y.Y10 = 1;
+          if (X.X5 === 0) {
+            sim.blackBlinkActive = false; sim.timer = 0;
+            if (X.X15 === 1 && X.X14 === 0) {
+              sim.timerTarget = 10.0; sim.timerLabel = '連續循環等待 (10s)';
+              setStep(12, '連續循環·等待補料', '10 秒內放料自動執行');
+              if (sim.autoFeed && !activePart) spawnPart(Math.random() < 0.5 ? 'red' : 'black', Math.random() >= 0.5);
+            } else {
+              setStep(1, '待機狀態', '單一循環完成');
+            }
+          }
+        } else if (sim.step === 12) {
+          Y.Y17 = 0; Y.Y15 = 1;
+          if (!(X.X15 === 1 && X.X14 === 0)) { sim.timerTarget = 0; setStep(1, '待機狀態', '已退出連續循環'); return; }
+          if (X.X10 === 1) {
+            sim.memColorRed = (X.X12 === 1); sim.memFaceUp = (X.X11 === 1);
+            sim.timer = 0; sim.timerTarget = sim.t0Duration; sim.timerLabel = '進料判別延遲 T0';
+            setStep(2, '連續循環·判別新料', `${sim.memColorRed ? '紅料' : '黑料'} / 開口${sim.memFaceUp ? '朝上' : '朝下'}`);
+            return;
+          }
+          sim.timer += dt;
+          if (sim.timer >= 10.0) { sim.timerTarget = 0; setStep(1, '待機狀態', '10 秒逾時自動停止'); }
+        } else if (sim.step === 30) {
+          Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0; Y.Y3 = 1; sim.timer += dt;
+          if (sim.timer >= sim.timerTarget && mech.jawClose > 0.9) { sim.timerTarget = 0; setStep(40, '翻料·垂直缸上升', '舉升至 a1'); }
+        } else if (sim.step === 40) {
+          Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0; Y.Y0 = 1;
+          if (X.X0 === 1) { sim.motorTargetDir = (X.X7 === 1) ? 1 : -1; setStep(50, '翻料·馬達翻轉', '翻轉 180°'); }
+        } else if (sim.step === 50) {
+          Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0;
+          if (sim.motorTargetDir > 0) { Y.Y6 = 1; if (X.X6 === 1) setStep(60, '翻料·垂直缸下降', '放回進料座'); }
+          else { Y.Y7 = 1; if (X.X7 === 1) setStep(60, '翻料·垂直缸下降', '放回進料座'); }
+        } else if (sim.step === 60) {
+          Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0; Y.Y1 = 1;
+          if (X.X1 === 1) setStep(70, '翻料·夾爪放鬆', '完成翻料');
+        } else if (sim.step === 70) {
+          Y.Y17 = 0; Y.Y15 = sim.blinkState ? 1 : 0; Y.Y4 = 1;
+          if (X.X4 === 1) { Y.Y15 = 0; setStep(1, '待機狀態', '指定翻料完成'); }
+        }
+      }
+
+      function updateFeedStatusUI() {
+        const el = document.getElementById('twin_feedStatus');
+        if (!el) return;
+        if (activePart && activePart.holder === 'feed') {
+          el.textContent = `進料座：${activePart.color === 'red' ? '紅料' : '黑料'} / 開口${activePart.faceUp ? '朝上' : '朝下'}`;
+          el.className = 'text-[10px] font-mono text-emerald-400 truncate';
+        } else if (activePart) {
+          el.textContent = `機構搬運中 (${activePart.holder === 'gripper' ? '夾爪' : '吸盤'})`;
+          el.className = 'text-[10px] font-mono text-amber-400 truncate';
+        } else {
+          el.textContent = '進料座：空 (s0=0)';
+          el.className = 'text-[10px] font-mono text-slate-400 truncate';
+        }
+      }
+
+      function updateCountersUI() {
+        const r = document.getElementById('twin_cntRed');
+        const b = document.getElementById('twin_cntBlack');
+        const f = document.getElementById('twin_cntFlip');
+        if (r) r.textContent = sim.counters.red;
+        if (b) b.textContent = sim.counters.black;
+        if (f) f.textContent = sim.counters.flip;
+      }
+
+      function refreshTwinHUD() {
+        const lRL = document.getElementById('twin_lampRL');
+        const lYL = document.getElementById('twin_lampYL');
+        const lGL = document.getElementById('twin_lampGL');
+        if (lRL) lRL.className = 'pilot-lamp ' + (Y.Y15 ? 'pilot-rl-on' : 'pilot-rl-off');
+        if (lYL) lYL.className = 'pilot-lamp ' + (Y.Y16 ? 'pilot-yl-on' : 'pilot-yl-off');
+        if (lGL) lGL.className = 'pilot-lamp ' + (Y.Y17 ? 'pilot-gl-on' : 'pilot-gl-off');
+
+        const sStep = document.getElementById('twin_sfcStep');
+        const sDet = document.getElementById('twin_sfcDetail');
+        if (sStep) sStep.textContent = sim.stepName;
+        if (sDet) sDet.textContent = sim.stepDetail;
+
+        const badge = document.getElementById('twin_originBadge');
+        if (badge) {
+          if (X.X17 === 0) {
+            badge.textContent = '緊急停止中';
+            badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-red-500/25 text-red-300 border border-red-500/50 font-semibold';
+          } else if (isAtOrigin()) {
+            badge.textContent = '原點就緒';
+            badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold';
+          } else {
+            badge.textContent = '動作中 / 非原點';
+            badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold';
+          }
+        }
+
+        const tWrap = document.getElementById('twin_timerWrap');
+        if (tWrap) {
+          if (sim.timerTarget > 0 && sim.controlMode === 'sim') {
+            tWrap.classList.remove('hidden');
+            const remain = Math.max(0, sim.timerTarget - sim.timer);
+            const pct = Math.min(100, (sim.timer / sim.timerTarget) * 100);
+            document.getElementById('twin_timerLabel').textContent = sim.timerLabel;
+            document.getElementById('twin_timerRemain').textContent = remain.toFixed(1) + 's';
+            document.getElementById('twin_timerBar').style.width = pct.toFixed(1) + '%';
+          } else {
+            tWrap.classList.add('hidden');
+          }
+        }
+      }
+
+      function init() {
+        if (initialized || typeof THREE === 'undefined') return;
+        container = document.getElementById('twin_viewport');
+        if (!container) return;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0d1526);
+        scene.fog = new THREE.FogExp2(0x0d1526, 0.032);
+
+        const w = Math.max(container.clientWidth, 300);
+        const h = Math.max(container.clientHeight, 300);
+        camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        camState.target = new THREE.Vector3(0.0, 1.45, 0.25);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
+        dirLight.position.set(5.5, 9.5, 6.0);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        scene.add(dirLight);
+
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+        rimLight.position.set(-6, 5, -5);
+        scene.add(rimLight);
+
+        const gridHelper = new THREE.GridHelper(20, 20, 0x334155, 0x1e293b);
+        gridHelper.position.y = -0.02;
+        scene.add(gridHelper);
+
+        const matAlum = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.72, roughness: 0.28 });
+        const matAlumDark = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.65, roughness: 0.35 });
+        const matSteel = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.15 });
+        const matRedAnod = new THREE.MeshStandardMaterial({ color: 0xc81e1e, metalness: 0.58, roughness: 0.32 });
+        const matYellowLabel = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.15, roughness: 0.5 });
+        const matBlackBody = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.35, roughness: 0.55 });
+        const matBlueTube = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.1, roughness: 0.35 });
+        const matSuctionWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.05, roughness: 0.45 });
+        const matChuteSteel = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.22 });
+
+        const stationGroup = new THREE.Group();
+        scene.add(stationGroup);
+
+        // Base plate
+        const basePlate = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.22, 4.8), matAlum);
+        basePlate.position.set(0.15, 0.11, 0.2);
+        basePlate.receiveShadow = true;
+        stationGroup.add(basePlate);
+
+        const grooveMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.6 });
+        for (let z = -1.9; z <= 2.3; z += 0.35) {
+          const groove = new THREE.Mesh(new THREE.BoxGeometry(6.78, 0.015, 0.06), grooveMat);
+          groove.position.set(0.15, 0.222, z);
+          stationGroup.add(groove);
+        }
+
+        // Manifold & terminal block
+        const manifoldBase = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.38, 0.52), matAlumDark);
+        manifoldBase.position.set(-1.6, 0.41, -1.95);
+        stationGroup.add(manifoldBase);
+        for (let i = 0; i < 5; i++) {
+          const valve = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.42, 0.38), matBlackBody);
+          valve.position.set(-2.35 + i * 0.38, 0.72, -1.95);
+          stationGroup.add(valve);
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.34), matBlueTube);
+          cap.position.set(-2.35 + i * 0.38, 0.96, -1.95);
+          stationGroup.add(cap);
+        }
+        const terminalBlock = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.28, 0.45), matBlackBody);
+        terminalBlock.position.set(1.5, 0.36, -1.95);
+        stationGroup.add(terminalBlock);
+
+        // Feeding station
+        const feedPost = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.05, 0.56), matAlum);
+        feedPost.position.set(FEED_X, 0.745, FEED_Z);
+        stationGroup.add(feedPost);
+        const feedCupBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.22, 32), matAlum);
+        feedCupBase.position.set(FEED_X, 1.37, FEED_Z);
+        stationGroup.add(feedCupBase);
+        const feedRim = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.035, 12, 32), matAlumDark);
+        feedRim.rotation.x = Math.PI / 2;
+        feedRim.position.set(FEED_X, 1.49, FEED_Z);
+        stationGroup.add(feedRim);
+
+        const s0Led = createSensorLed('s0', 0.05); s0Led.position.set(FEED_X - 0.26, 1.34, FEED_Z + 0.35); stationGroup.add(s0Led);
+        const s1Led = createSensorLed('s1', 0.05); s1Led.position.set(FEED_X + 0.26, 1.34, FEED_Z + 0.35); stationGroup.add(s1Led);
+        const s2Bracket = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 0.14), matAlumDark);
+        s2Bracket.position.set(FEED_X, 1.35, FEED_Z - 0.72); stationGroup.add(s2Bracket);
+        const s2Body = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.36, 16), matBlackBody);
+        s2Body.rotation.x = Math.PI / 2; s2Body.position.set(FEED_X, 1.68, FEED_Z - 0.56); stationGroup.add(s2Body);
+        const s2Led = createSensorLed('s2', 0.048); s2Led.position.set(FEED_X, 1.76, FEED_Z - 0.62); stationGroup.add(s2Led);
+
+        // Vertical slide + motor + gripper
+        const SLIDE_X = -2.15, SLIDE_Z = FEED_Z;
+        const slideFrame = new THREE.Mesh(new THREE.BoxGeometry(0.45, 3.4, 0.65), matAlum);
+        slideFrame.position.set(SLIDE_X - 0.35, 1.92, SLIDE_Z); stationGroup.add(slideFrame);
+        const slideTopCap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.14, 0.72), matBlackBody);
+        slideTopCap.position.set(SLIDE_X - 0.08, 3.55, SLIDE_Z); stationGroup.add(slideTopCap);
+        const slideBotCap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.16, 0.72), matAlumDark);
+        slideBotCap.position.set(SLIDE_X - 0.08, 0.30, SLIDE_Z); stationGroup.add(slideBotCap);
+        [-0.22, 0.22].forEach(dz => {
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 3.15, 16), matSteel);
+          rod.position.set(SLIDE_X + 0.12, 1.92, SLIDE_Z + dz);
+          stationGroup.add(rod);
+        });
+        const a1Led = createSensorLed('a1', 0.05); a1Led.position.set(SLIDE_X - 0.10, 2.95, SLIDE_Z + 0.36); stationGroup.add(a1Led);
+        const a0Led = createSensorLed('a0', 0.05); a0Led.position.set(SLIDE_X - 0.10, 1.50, SLIDE_Z + 0.36); stationGroup.add(a0Led);
+
+        verticalCarriage = new THREE.Group();
+        verticalCarriage.position.set(SLIDE_X + 0.15, LIFT_Y_MIN, SLIDE_Z);
+        stationGroup.add(verticalCarriage);
+        verticalCarriage.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.68), matAlum));
+
+        const motorHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.56, 24), matBlackBody);
+        motorHousing.rotation.z = Math.PI / 2; motorHousing.position.set(0.45, 0, 0);
+        verticalCarriage.add(motorHousing);
+        const e0Led = createSensorLed('e0', 0.045); e0Led.position.set(0.45, -0.22, 0.24); verticalCarriage.add(e0Led);
+        const e1Led = createSensorLed('e1', 0.045); e1Led.position.set(0.45, 0.22, 0.24); verticalCarriage.add(e1Led);
+
+        gripperPivot = new THREE.Group();
+        gripperPivot.position.set(0.75, 0, 0);
+        verticalCarriage.add(gripperPivot);
+        const flange = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.44, 0.44), matRedAnod);
+        flange.position.set(0.08, 0, 0); gripperPivot.add(flange);
+        const gripperBody = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.28, 0.42), matAlum);
+        gripperBody.position.set(0.38, 0, 0); gripperPivot.add(gripperBody);
+        const c0Led = createSensorLed('c0', 0.042); c0Led.position.set(0.38, 0.16, 0.18); gripperPivot.add(c0Led);
+
+        function buildJaw(sign) {
+          const jg = new THREE.Group();
+          const arm = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.14, 0.10), matRedAnod);
+          arm.position.set(0.95, 0, 0); jg.add(arm);
+          const pad = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.08), matRedAnod);
+          pad.position.set(1.25, 0, -sign * 0.04); jg.add(pad);
+          jg.position.set(0, 0, sign * JAW_OPEN_Z);
+          return jg;
+        }
+        jawFront = buildJaw(1); jawBack = buildJaw(-1);
+        gripperPivot.add(jawFront); gripperPivot.add(jawBack);
+        gripperHoldAnchor = new THREE.Group();
+        gripperHoldAnchor.position.set(1.25, 0, 0);
+        gripperPivot.add(gripperHoldAnchor);
+
+        // Discharge station & sloped chute
+        const dischBase = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.45, 0.92), matAlum);
+        dischBase.position.set(DISCH_X, 0.445, DISCH_Z); stationGroup.add(dischBase);
+        const dischRing = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.48, 32, 1, true), matAlum);
+        dischRing.position.set(DISCH_X, 0.91, DISCH_Z); stationGroup.add(dischRing);
+        const dischRim = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.04, 12, 32), matSteel);
+        dischRim.rotation.x = Math.PI / 2; dischRim.position.set(DISCH_X, 1.15, DISCH_Z); stationGroup.add(dischRim);
+
+        const chuteGroup = new THREE.Group();
+        chuteGroup.position.set(DISCH_X - 0.95, 0.56, DISCH_Z);
+        chuteGroup.rotation.z = 0.22;
+        stationGroup.add(chuteGroup);
+        chuteGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.05, 0.88), matChuteSteel));
+        [-0.44, 0.44].forEach(dz => {
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.20, 0.04), matChuteSteel);
+          wall.position.set(0, 0.10, dz); chuteGroup.add(wall);
+        });
+        const chuteStop = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.92), matChuteSteel);
+        chuteStop.position.set(-0.88, 0.10, 0); chuteGroup.add(chuteStop);
+
+        // Rotary cylinder B + belt swing arm + vacuum cup D
+        const ARM_PIVOT_X = 1.48, ARM_PIVOT_Y = 2.58, ARM_PIVOT_Z = 0.35, ARM_RADIUS = 1.45;
+        const rotCol = new THREE.Mesh(new THREE.BoxGeometry(0.52, 3.65, 0.52), matAlum);
+        rotCol.position.set(ARM_PIVOT_X + 0.65, 2.045, ARM_PIVOT_Z); stationGroup.add(rotCol);
+        const rotActuator = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.65, 24), matAlumDark);
+        rotActuator.rotation.z = Math.PI / 2; rotActuator.position.set(ARM_PIVOT_X + 0.15, ARM_PIVOT_Y, ARM_PIVOT_Z); stationGroup.add(rotActuator);
+        const b0Led = createSensorLed('b0', 0.05); b0Led.position.set(ARM_PIVOT_X + 0.15, ARM_PIVOT_Y + 0.34, ARM_PIVOT_Z + 0.18); stationGroup.add(b0Led);
+        const b1Led = createSensorLed('b1', 0.05); b1Led.position.set(ARM_PIVOT_X + 0.15, ARM_PIVOT_Y + 0.34, ARM_PIVOT_Z - 0.18); stationGroup.add(b1Led);
+
+        rotaryArmPivot = new THREE.Group();
+        rotaryArmPivot.position.set(ARM_PIVOT_X - 0.18, ARM_PIVOT_Y, ARM_PIVOT_Z);
+        stationGroup.add(rotaryArmPivot);
+        const armBeam = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.32, ARM_RADIUS + 0.32), matRedAnod);
+        armBeam.position.set(0, 0, ARM_RADIUS / 2); rotaryArmPivot.add(armBeam);
+        [0, ARM_RADIUS].forEach(zPos => {
+          const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.26, 20), matAlumDark);
+          hub.rotation.z = Math.PI / 2; hub.position.set(0, 0, zPos); rotaryArmPivot.add(hub);
+        });
+
+        suctionHeadGroup = new THREE.Group();
+        suctionHeadGroup.position.set(0, 0, ARM_RADIUS);
+        rotaryArmPivot.add(suctionHeadGroup);
+        const CANTILEVER_LEN = ARM_PIVOT_X - 0.18;
+        const cantBar = new THREE.Mesh(new THREE.BoxGeometry(CANTILEVER_LEN + 0.22, 0.24, 0.26), matRedAnod);
+        cantBar.position.set(-CANTILEVER_LEN / 2, 0, 0); suctionHeadGroup.add(cantBar);
+        const suctionBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.36), matYellowLabel);
+        suctionBox.position.set(-CANTILEVER_LEN, -0.26, 0); suctionHeadGroup.add(suctionBox);
+        const ps1Led = createSensorLed('ps1', 0.048); ps1Led.position.set(-CANTILEVER_LEN, -0.22, 0.20); suctionHeadGroup.add(ps1Led);
+        const cupStem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.20, 16), matSteel);
+        cupStem.position.set(-CANTILEVER_LEN, -0.52, 0); suctionHeadGroup.add(cupStem);
+        const cupBellows = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.19, 0.16, 20), matSuctionWhite);
+        cupBellows.position.set(-CANTILEVER_LEN, -0.66, 0); suctionHeadGroup.add(cupBellows);
+
+        const tubeCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-CANTILEVER_LEN, 0.12, 0),
+          new THREE.Vector3(-CANTILEVER_LEN + 0.35, 0.58, 0.1),
+          new THREE.Vector3(-0.2, 0.45, 0.05),
+          new THREE.Vector3(0, 0.16, 0)
+        ]);
+        suctionHeadGroup.add(new THREE.Mesh(new THREE.TubeGeometry(tubeCurve, 20, 0.025, 8, false), matBlueTube));
+        suctionHoldAnchor = new THREE.Group();
+        suctionHoldAnchor.position.set(-CANTILEVER_LEN, -0.90, 0);
+        suctionHeadGroup.add(suctionHoldAnchor);
+
+        // Orbit/Pan/Zoom pointer controls
+        const domEl = renderer.domElement;
+        domEl.addEventListener('contextmenu', e => e.preventDefault());
+        domEl.addEventListener('pointerdown', e => {
+          camState.isDragging = true;
+          camState.isPanning = (e.button === 2 || e.shiftKey);
+          camState.lastX = e.clientX;
+          camState.lastY = e.clientY;
+          try { domEl.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        domEl.addEventListener('pointermove', e => {
+          if (!camState.isDragging) return;
+          const dx = e.clientX - camState.lastX;
+          const dy = e.clientY - camState.lastY;
+          camState.lastX = e.clientX;
+          camState.lastY = e.clientY;
+          if (camState.isPanning) {
+            const panSpeed = camState.radius * 0.0014;
+            const right = new THREE.Vector3();
+            camera.getWorldDirection(right);
+            right.cross(camera.up).normalize();
+            camState.target.addScaledVector(right, -dx * panSpeed);
+            camState.target.y += dy * panSpeed;
+          } else {
+            camState.theta -= dx * 0.007;
+            camState.phi -= dy * 0.007;
+          }
+          updateCameraTransform();
+        });
+        domEl.addEventListener('pointerup', e => {
+          camState.isDragging = false;
+          try { domEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        });
+        domEl.addEventListener('wheel', e => {
+          e.preventDefault();
+          camState.radius += e.deltaY * 0.006;
+          updateCameraTransform();
+        }, { passive: false });
+
+        function handleResize() {
+          if (!container || !renderer || !camera) return;
+          const cw = container.clientWidth;
+          const ch = container.clientHeight;
+          if (cw > 10 && ch > 10) {
+            camera.aspect = cw / ch;
+            camera.updateProjectionMatrix();
+            renderer.setSize(cw, ch);
+          }
+        }
+        window.addEventListener('resize', handleResize);
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(handleResize).observe(container);
+
+        updateCameraTransform();
+        initialized = true;
+        spawnPart('red', false);
+
+        let lastTime = performance.now();
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const rawDt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          const dt = rawDt * sim.speed;
+          if (state.twinSource === 'builtin') {
+            stepSFC(dt);
+            stepPhysics(dt);
+            refreshTwinHUD();
+            if (!state.twinCollapsed) renderer.render(scene, camera);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      return {
+        init,
+        setMode(m) {
+          sim.controlMode = (m === 'sim') ? 'sim' : 'twin';
+          if (sim.controlMode === 'twin') clearActuators();
+        },
+        setSpeed(v) { sim.speed = parseFloat(v) || 1.0; },
+        setAutoFeed(v) { sim.autoFeed = !!v; },
+        setCos1(v) { X.X13 = v ? 1 : 0; },
+        setCos2(mode) {
+          X.X14 = (mode === 'flip') ? 1 : 0;
+          X.X15 = (mode === 'cont') ? 1 : 0;
+        },
+        stDown() { X.X16 = 1; sim.stPulse = true; },
+        stUp() { X.X16 = 0; },
+        toggleEms() {
+          X.X17 = X.X17 === 1 ? 0 : 1;
+          return X.X17;
+        },
+        spawnPart,
+        removePart,
+        clearTray,
+        setCameraPreset,
+        setOutputsObj(obj) {
+          Object.keys(obj).forEach(k => {
+            if (k in Y) Y[k] = obj[k] ? 1 : 0;
+          });
+        },
+        setOutputBit(id, val) {
+          if (id in Y) Y[id] = val ? 1 : 0;
+        },
+        getInputs() {
+          const out = {};
+          PLC_INPUTS.forEach(k => { out[k] = !!X[k]; });
+          return out;
+        },
+        getOutputs() {
+          const out = {};
+          PLC_CHANNELS.forEach(c => { out[c.id] = !!Y[c.id]; });
+          return out;
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 4. DIGITAL TWIN BRIDGE ADAPTER (Supports Built-in 3D & External HTML)
+    // =========================================================================
+    function getExternalTwinAPI() {
+      const iframe = document.getElementById('twin_externalIframe');
+      try {
+        if (iframe && iframe.contentWindow && iframe.contentWindow.DigitalTwinAPI) {
+          return iframe.contentWindow.DigitalTwinAPI;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function pushYToActiveTwin(yMapObj) {
+      if (state.twinSource === 'external') {
+        const api = getExternalTwinAPI();
+        if (api) {
+          const numericY = {};
+          Object.keys(yMapObj).forEach(k => { numericY[k] = yMapObj[k] ? 1 : 0; });
+          api.receiveFromHost({ type: 'plcOutputs', Y: numericY });
+        }
+      } else {
+        TwinEngine.setOutputsObj(yMapObj);
+      }
+    }
+
+    function readInputsFromActiveTwin() {
+      if (state.twinSource === 'external') {
+        const api = getExternalTwinAPI();
+        if (api && typeof api.getInputs === 'function') {
+          const res = api.getInputs();
+          const out = {};
+          PLC_INPUTS.forEach(k => { out[k] = !!(res && res.X && res.X[k]); });
+          return out;
+        }
+      }
+      return TwinEngine.getInputs();
+    }
+
+    function readOutputsFromActiveTwin() {
+      if (state.twinSource === 'external') {
+        const api = getExternalTwinAPI();
+        if (api && typeof api.getOutputs === 'function') {
+          const res = api.getOutputs();
+          const out = {};
+          PLC_CHANNELS.forEach(c => { out[c.id] = !!(res && res.Y && res.Y[c.id]); });
+          return out;
+        }
+      }
+      return TwinEngine.getOutputs();
+    }
+
+    function setTwinDriveMode(mode) {
+      state.twinDriveMode = mode;
+      const bSlave = document.getElementById('twin_btnSlave');
+      const bAuto = document.getElementById('twin_btnAuto');
+      if (mode === 'twin') {
+        bSlave.className = 'px-2.5 py-1 rounded-md font-semibold bg-indigo-600 text-white transition';
+        bAuto.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      } else {
+        bAuto.className = 'px-2.5 py-1 rounded-md font-semibold bg-sky-600 text-white transition';
+        bSlave.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      }
+
+      if (state.twinSource === 'external') {
+        const api = getExternalTwinAPI();
+        if (api) api.receiveFromHost({ type: 'setMode', mode: mode });
+      } else {
+        TwinEngine.setMode(mode);
+      }
+      showToast(mode === 'twin' ? '3D 數位孿生切為「控制器驅動 (Slave)」' : '3D 數位孿生切為「內建 SFC 自動運轉」', 'info');
+    }
+
+    function loadExternalTwinFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const iframe = document.getElementById('twin_externalIframe');
+        document.getElementById('twin_builtinLeft').classList.add('hidden');
+        document.getElementById('twin_builtinRight').classList.add('hidden');
+        document.getElementById('twin_externalWrap').classList.remove('hidden');
+        document.getElementById('twin_btnUseBuiltin').classList.remove('hidden');
+        document.getElementById('twin_sourceBadge').textContent = `外部檔案: ${file.name}`;
+        document.getElementById('twin_sourceBadge').className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono';
+
+        state.twinSource = 'external';
+        iframe.onload = () => {
+          setTimeout(() => {
+            const api = getExternalTwinAPI();
+            if (api) {
+              api.receiveFromHost({ type: 'setMode', mode: state.twinDriveMode });
+              showToast(`已成功連結外部數位孿生 (${file.name}) 的 DigitalTwinAPI！`, 'success');
+              logToTerminal('INFO', `已載入外部數位孿生: ${file.name}`, 'DigitalTwinAPI 橋接就緒', getNowTime());
+            } else {
+              showToast('已載入檔案，但未偵測到 window.DigitalTwinAPI', 'warning');
+            }
+          }, 300);
+        };
+        iframe.srcdoc = reader.result;
+      };
+      reader.readAsText(file, 'utf-8');
+      event.target.value = '';
+    }
+
+    function switchToBuiltinTwin() {
+      state.twinSource = 'builtin';
+      document.getElementById('twin_externalWrap').classList.add('hidden');
+      document.getElementById('twin_externalIframe').srcdoc = '';
+      document.getElementById('twin_builtinLeft').classList.remove('hidden');
+      document.getElementById('twin_builtinRight').classList.remove('hidden');
+      document.getElementById('twin_btnUseBuiltin').classList.add('hidden');
+      document.getElementById('twin_sourceBadge').textContent = '內建 3D 引擎';
+      document.getElementById('twin_sourceBadge').className = 'text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono';
+      TwinEngine.setMode(state.twinDriveMode);
+      showToast('已切回內建 3D 數位孿生引擎', 'info');
+    }
+
+    function toggleTwinCollapse() {
+      state.twinCollapsed = !state.twinCollapsed;
+      const body = document.getElementById('twin_body');
+      const icon = document.getElementById('twin_collapseIcon');
+      const txt = document.getElementById('twin_collapseText');
+      if (state.twinCollapsed) {
+        body.classList.add('hidden');
+        icon.className = 'fa-solid fa-chevron-down';
+        txt.textContent = '展開';
+      } else {
+        body.classList.remove('hidden');
+        icon.className = 'fa-solid fa-chevron-up';
+        txt.textContent = '收合';
+      }
+    }
+
+    // Twin UI helper bindings
+    function setTwinCamera(preset) { TwinEngine.setCameraPreset(preset); }
+    function setTwinSpeed(val) {
+      TwinEngine.setSpeed(val);
+      document.getElementById('twin_speedVal').textContent = parseFloat(val).toFixed(1) + 'x';
+    }
+    function twinSpawnPart(color, up) { TwinEngine.spawnPart(color, up); }
+    function twinRandomPart() { TwinEngine.spawnPart(Math.random() < 0.5 ? 'red' : 'black', Math.random() < 0.5); }
+    function twinRemovePart() { TwinEngine.removePart(); }
+    function twinClearTray() { TwinEngine.clearTray(); showToast('已清空 3D 出料斜坡與計數', 'info'); }
+    function twinSetAutoFeed(v) { TwinEngine.setAutoFeed(v); }
+    function twinSetCos1(val) {
+      TwinEngine.setCos1(val);
+      const bR = document.getElementById('twin_cos1Reset');
+      const bW = document.getElementById('twin_cos1Work');
+      if (val === 0) {
+        bR.className = 'py-1 rounded border border-amber-500 bg-amber-500/25 text-amber-200 font-semibold transition';
+        bW.className = 'py-1 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition';
+      } else {
+        bW.className = 'py-1 rounded border border-sky-500 bg-sky-600/30 text-sky-200 font-semibold transition';
+        bR.className = 'py-1 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition';
+      }
+    }
+    function twinSetCos2(mode) {
+      TwinEngine.setCos2(mode);
+      const off = 'py-1 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition';
+      const on = 'py-1 rounded border border-sky-500 bg-sky-600/30 text-sky-200 font-semibold transition';
+      document.getElementById('twin_cos2Flip').className = mode === 'flip' ? on : off;
+      document.getElementById('twin_cos2Single').className = mode === 'single' ? on : off;
+      document.getElementById('twin_cos2Cont').className = mode === 'cont' ? on : off;
+    }
+    function twinStDown() { TwinEngine.stDown(); }
+    function twinStUp() { TwinEngine.stUp(); }
+    function twinToggleEms() {
+      const emsVal = TwinEngine.toggleEms();
+      const btn = document.getElementById('twin_btnEms');
+      const txt = document.getElementById('twin_emsTxt');
+      if (emsVal === 0) {
+        btn.classList.add('pressed');
+        txt.textContent = '急停';
+        showToast('3D 急停開關 EMS 已按下 (X17=0)', 'warning');
+      } else {
+        btn.classList.remove('pressed');
+        txt.textContent = '正常';
+        showToast('3D 急停開關 EMS 已解除 (X17=1)', 'success');
+      }
+    }
+
+    // =========================================================================
+    // 5. TARGET MODE MANAGEMENT (Physical Serial / 3D Digital Twin / Mock)
+    // =========================================================================
+    function setTargetMode(mode) {
+      state.targetMode = mode;
+      const bSer = document.getElementById('targetBtnSerial');
+      const bTwin = document.getElementById('targetBtnTwin');
+      const bMock = document.getElementById('targetBtnMock');
+      const offCls = 'px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5';
+
+      bSer.className = mode === 'serial' ? 'px-2.5 py-1 rounded-md font-semibold bg-emerald-600 text-white transition flex items-center gap-1.5' : offCls;
+      bTwin.className = mode === 'twin' ? 'px-2.5 py-1 rounded-md font-semibold bg-sky-600 text-white transition flex items-center gap-1.5' : offCls;
+      bMock.className = mode === 'mock' ? 'px-2.5 py-1 rounded-md font-semibold bg-amber-600 text-white transition flex items-center gap-1.5' : offCls;
+
+      const twinSection = document.getElementById('twin_section');
+      const xTag = document.getElementById('xSourceTag');
+      const xHint = document.getElementById('xPanelHint');
+
+      if (mode === 'twin') {
+        twinSection.classList.remove('hidden');
+        document.getElementById('portDisplayName').value = state.twinSource === 'external'
+          ? '外部 3D 數位孿生 (DigitalTwinAPI)'
+          : '內建 3D 數位孿生虛擬埠 (FX3U Virtual)';
+        xTag.textContent = '3D 感測器回授';
+        xTag.className = 'text-xs font-mono px-2 py-0.5 rounded bg-sky-950/60 text-sky-300 border border-sky-800/50';
+        xHint.textContent = '即時讀取 3D 數位孿生極限開關與感測器 (X0~X17)';
+        updateConnectionUI();
+        showToast('已切換至「3D 數位孿生」模式', 'info');
+      } else if (mode === 'serial') {
+        if (state.serialSyncTwin) twinSection.classList.remove('hidden');
+        else twinSection.classList.add('hidden');
+        if (!state.isConnected) {
+          document.getElementById('portDisplayName').value = 'COM 序列埠 (請點選開啟串列埠授權)';
+        }
+        xTag.textContent = '實體 PLC (DI)';
+        xTag.className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/50';
+        xHint.textContent = '透過 Web Serial 即時輪詢實體 FX3U PLC 輸入接點';
+        updateConnectionUI();
+        showToast('已切換至「實體 PLC (Web Serial)」模式', 'info');
+      } else {
+        twinSection.classList.add('hidden');
+        document.getElementById('portDisplayName').value = '純軟體模擬 (Mock Mode)';
+        xTag.textContent = '手動模擬 (可點擊)';
+        xTag.className = 'text-xs font-mono px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800/50';
+        xHint.textContent = '純模擬模式：可直接點擊下方 X 接點切換狀態以測試封包解碼';
+        updateConnectionUI();
+        showToast('已切換至「純模擬」模式', 'info');
+      }
+    }
+
+    function toggleSerialSyncTwin(checked) {
+      state.serialSyncTwin = checked;
+      if (state.targetMode === 'serial') {
+        const twinSection = document.getElementById('twin_section');
+        if (checked) {
+          twinSection.classList.remove('hidden');
+          setTwinDriveMode('twin');
+        } else {
+          twinSection.classList.add('hidden');
+        }
+      }
+      showToast(checked ? '實體 PLC 輪詢 Y 輸出將同步映射至 3D 數位孿生' : '已關閉實體 PLC 同步 3D 孿生', 'info');
+    }
+
+    // =========================================================================
+    // 6. X/Y MATRIX RENDERING
+    // =========================================================================
+    function renderInputs() {
+      const xGrid = document.getElementById('xGrid');
+      xGrid.innerHTML = '';
+      let activeCount = 0;
+
+      PLC_INPUT_META.forEach(meta => {
+        const xId = meta.id;
+        const isOn = !!state.inputStatus[xId];
+        if (isOn) activeCount++;
+
+        const item = document.createElement('div');
+        item.className = `flex flex-col items-center justify-center p-2 rounded-lg border transition-all select-none ${
+          state.targetMode === 'mock' ? 'cursor-pointer' : 'cursor-default'
+        } ${
+          isOn
+            ? 'bg-amber-950/40 border-amber-500/80 shadow-md shadow-amber-950/40'
+            : 'bg-slate-950/80 border-slate-800 hover:border-slate-700'
+        }`;
+        item.title = `${xId} (${meta.sym}) · ${meta.desc}`;
+        item.onclick = () => {
+          if (state.targetMode !== 'mock') {
+            showToast(`${xId} (${meta.sym}) 由${state.targetMode === 'twin' ? ' 3D 數位孿生感測器' : '實體 PLC'}決定，切至「純模擬」可手動切換`, 'info');
+            return;
+          }
+          state.inputStatus[xId] = !state.inputStatus[xId];
+          renderInputs();
+          showToast(`${xId} 狀態切換為 ${state.inputStatus[xId] ? 'ON' : 'OFF'} (模擬)`, 'info');
+        };
+
+        item.innerHTML = `
+          <div class="flex items-center justify-between w-full mb-0.5 px-0.5">
+            <span class="font-mono text-xs font-bold ${isOn ? 'text-amber-300' : 'text-slate-300'}">${xId}</span>
+            <div class="w-2.5 h-2.5 rounded-full border border-slate-700 ${isOn ? 'led-on-amber' : 'led-off'}"></div>
+          </div>
+          <div class="w-full flex items-center justify-between px-0.5 text-[10px] font-mono">
+            <span class="text-slate-400 truncate">${meta.sym}</span>
+            <span class="font-semibold ${isOn ? 'text-amber-400' : 'text-slate-600'}">${isOn ? 'ON' : 'OFF'}</span>
+          </div>
+        `;
+        xGrid.appendChild(item);
+      });
+
+      document.getElementById('xActiveCount').textContent = activeCount;
+    }
+
+    function renderChannels() {
+      const grid = document.getElementById('channelsGrid');
+      grid.innerHTML = '';
+
+      PLC_CHANNELS.forEach(ch => {
+        const isOn = !!state.channelStatus[ch.id];
+        const card = document.createElement('div');
+        card.id = `card-${ch.id}`;
+        card.className = `relative rounded-xl p-3 border transition-all duration-200 select-none flex flex-col justify-between ${
+          isOn
+            ? 'bg-emerald-950/25 border-emerald-500/60 shadow-lg shadow-emerald-950/50'
+            : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono font-bold text-sm ${isOn ? 'text-emerald-400' : 'text-slate-200'}">${ch.name}</span>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${isOn ? 'bg-emerald-900/60 text-emerald-200' : 'bg-slate-800 text-sky-400'}">${ch.sym}</span>
+            </div>
+            <div class="w-3.5 h-3.5 rounded-full border border-slate-700 transition-all ${isOn ? 'led-on' : 'led-off'}"></div>
+          </div>
+
+          <div class="text-[10px] text-slate-400 bg-slate-900/90 rounded px-2 py-1 mb-2.5 truncate border border-slate-800/80" title="${ch.desc} | ON: ${ch.onHex}">
+            ${ch.desc} · <span class="font-mono ${isOn ? 'text-emerald-400' : 'text-slate-500'}">${isOn ? 'ON' : 'OFF'}</span>
+          </div>
+
+          <div class="mt-auto">
+            ${state.controlMode === 'toggle' ? `
+              <button type="button" onclick="handleChannelClick('${ch.id}')"
+                      class="w-full py-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 ${
+                        isOn
+                          ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-900/50'
+                          : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
+                      }">
+                <i class="fa-solid fa-power-off"></i>
+                <span>${isOn ? '關閉 (OFF)' : '開啟 (ON)'}</span>
+              </button>
+            ` : `
+              <button type="button" onmousedown="handleJogPress('${ch.id}')" onmouseup="handleJogRelease('${ch.id}')" onmouseleave="handleJogRelease('${ch.id}')" ontouchstart="handleJogPress('${ch.id}')" ontouchend="handleJogRelease('${ch.id}')"
+                      class="w-full py-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 ${
+                        isOn
+                          ? 'bg-emerald-600 text-white shadow-md'
+                          : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
+                      }">
+                <i class="fa-solid fa-hand-pointer"></i>
+                <span>${isOn ? '釋放 OFF' : '按住點動'}</span>
+              </button>
+            `}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 7. FX3U PROTOCOL ENCODING / DECODING & POLLING
+    // =========================================================================
+    function parseHexAsciiNibble(asciiByte) {
+      const val = parseInt(String.fromCharCode(asciiByte), 16);
+      return isNaN(val) ? 0 : val;
+    }
+
+    function decodeFxReadPacket(byteArray, targetType = 'Y') {
+      const stxIdx = byteArray.indexOf(0x02);
+      if (stxIdx === -1 || stxIdx + 5 >= byteArray.length) return false;
+      if (byteArray[stxIdx + 5] !== 0x03) return false;
+
+      const d1 = parseHexAsciiNibble(byteArray[stxIdx + 1]);
+      const d2 = parseHexAsciiNibble(byteArray[stxIdx + 2]);
+      const d3 = parseHexAsciiNibble(byteArray[stxIdx + 3]);
+      const d4 = parseHexAsciiNibble(byteArray[stxIdx + 4]);
+
+      const prefix = targetType === 'X' ? 'X' : 'Y';
+      const targetState = targetType === 'X' ? state.inputStatus : state.channelStatus;
+
+      targetState[`${prefix}0`] = !!(d2 & 0x01);
+      targetState[`${prefix}1`] = !!(d2 & 0x02);
+      targetState[`${prefix}2`] = !!(d2 & 0x04);
+      targetState[`${prefix}3`] = !!(d2 & 0x08);
+
+      targetState[`${prefix}4`] = !!(d1 & 0x01);
+      targetState[`${prefix}5`] = !!(d1 & 0x02);
+      targetState[`${prefix}6`] = !!(d1 & 0x04);
+      targetState[`${prefix}7`] = !!(d1 & 0x08);
+
+      targetState[`${prefix}10`] = !!(d4 & 0x01);
+      targetState[`${prefix}11`] = !!(d4 & 0x02);
+      targetState[`${prefix}12`] = !!(d4 & 0x04);
+      targetState[`${prefix}13`] = !!(d4 & 0x08);
+
+      targetState[`${prefix}14`] = !!(d3 & 0x01);
+      targetState[`${prefix}15`] = !!(d3 & 0x02);
+      targetState[`${prefix}16`] = !!(d3 & 0x04);
+      targetState[`${prefix}17`] = !!(d3 & 0x08);
+
+      if (targetType === 'X') {
+        renderInputs();
+      } else {
+        renderChannels();
+        // If connected to Physical PLC and 3D Twin Sync is enabled, mirror Y outputs to 3D Twin!
+        if (state.targetMode === 'serial' && state.serialSyncTwin) {
+          pushYToActiveTwin(state.channelStatus);
+        }
+      }
+
+      return {
+        d1Char: String.fromCharCode(byteArray[stxIdx + 1]),
+        d2Char: String.fromCharCode(byteArray[stxIdx + 2]),
+        d3Char: String.fromCharCode(byteArray[stxIdx + 3]),
+        d4Char: String.fromCharCode(byteArray[stxIdx + 4])
+      };
+    }
+
+    function buildFxReadResponseFromMap(sourceMap, prefix) {
+      const d2 = ((sourceMap[`${prefix}0`] ? 1 : 0) |
+                  ((sourceMap[`${prefix}1`] ? 1 : 0) << 1) |
+                  ((sourceMap[`${prefix}2`] ? 1 : 0) << 2) |
+                  ((sourceMap[`${prefix}3`] ? 1 : 0) << 3));
+      const d1 = ((sourceMap[`${prefix}4`] ? 1 : 0) |
+                  ((sourceMap[`${prefix}5`] ? 1 : 0) << 1) |
+                  ((sourceMap[`${prefix}6`] ? 1 : 0) << 2) |
+                  ((sourceMap[`${prefix}7`] ? 1 : 0) << 3));
+      const d4 = ((sourceMap[`${prefix}10`] ? 1 : 0) |
+                  ((sourceMap[`${prefix}11`] ? 1 : 0) << 1) |
+                  ((sourceMap[`${prefix}12`] ? 1 : 0) << 2) |
+                  ((sourceMap[`${prefix}13`] ? 1 : 0) << 3));
+      const d3 = ((sourceMap[`${prefix}14`] ? 1 : 0) |
+                  ((sourceMap[`${prefix}15`] ? 1 : 0) << 1) |
+                  ((sourceMap[`${prefix}16`] ? 1 : 0) << 2) |
+                  ((sourceMap[`${prefix}17`] ? 1 : 0) << 3));
+
+      const c1 = d1.toString(16).toUpperCase().charCodeAt(0);
+      const c2 = d2.toString(16).toUpperCase().charCodeAt(0);
+      const c3 = d3.toString(16).toUpperCase().charCodeAt(0);
+      const c4 = d4.toString(16).toUpperCase().charCodeAt(0);
+
+      const sum = (c1 + c2 + c3 + c4 + 0x03) & 0xFF;
+      const sumHex = sum.toString(16).padStart(2, '0').toUpperCase();
+      return new Uint8Array([0x02, c1, c2, c3, c4, 0x03, sumHex.charCodeAt(0), sumHex.charCodeAt(1)]);
+    }
+
+    function applyFxForceCommandToTwin(hexString) {
+      const clean = hexString.replace(/\s+/g, '').toUpperCase();
+      for (const ch of PLC_CHANNELS) {
+        if (clean === ch.onHex.replace(/\s+/g, '')) {
+          if (state.twinDriveMode !== 'twin') setTwinDriveMode('twin');
+          state.channelStatus[ch.id] = true;
+          pushYToActiveTwin(state.channelStatus);
+          renderChannels();
+          return { matched: true, id: ch.id, on: true };
+        }
+        if (clean === ch.offHex.replace(/\s+/g, '')) {
+          if (state.twinDriveMode !== 'twin') setTwinDriveMode('twin');
+          state.channelStatus[ch.id] = false;
+          pushYToActiveTwin(state.channelStatus);
+          renderChannels();
+          return { matched: true, id: ch.id, on: false };
+        }
+      }
+      return { matched: false };
+    }
+
+    function startPollingLoop() {
+      if (state.pollingTimer) clearInterval(state.pollingTimer);
+      state.pollingTimer = setInterval(async () => {
+        if (!state.autoPoll || state.isSequentialRunning || state.isPollingBusy) return;
+        if (state.targetMode === 'serial' && !state.isConnected) return;
+
+        const nextTarget = state.lastPollingTarget === 'Y' ? 'X' : 'Y';
+        state.lastPollingTarget = nextTarget;
+        await sendPollCommand(nextTarget, false);
+      }, state.pollInterval);
+    }
+
+    async function sendPollCommand(type = 'Y', isManual = false) {
+      const cmdHex = type === 'Y' ? READ_CMD_Y : READ_CMD_X;
+      state.lastPollingTarget = type;
+      state.isPollingBusy = true;
+
+      await transmitHex(cmdHex, `輪詢讀取 ${type}0~${type}17`, !isManual);
+
+      if (state.targetMode === 'twin') {
+        setTimeout(() => {
+          const liveMap = type === 'X' ? readInputsFromActiveTwin() : readOutputsFromActiveTwin();
+          const twinBytes = buildFxReadResponseFromMap(liveMap, type);
+          const hexStr = uint8ArrayToHex(twinBytes);
+          const decoded = decodeFxReadPacket(twinBytes, type);
+          const note = decoded
+            ? `[3D 數位孿生] ${type}狀態: [${decoded.d1Char}${decoded.d2Char}${decoded.d3Char}${decoded.d4Char}]`
+            : `[3D 數位孿生] ${type}回應`;
+          logToTerminal('RX', hexStr, note, getNowTime());
+          state.isPollingBusy = false;
+        }, 25);
+      } else if (state.targetMode === 'mock' && state.isSimMode) {
+        setTimeout(() => {
+          const source = type === 'X' ? state.inputStatus : state.channelStatus;
+          const simBytes = buildFxReadResponseFromMap(source, type);
+          const hexStr = uint8ArrayToHex(simBytes);
+          const decoded = decodeFxReadPacket(simBytes, type);
+          const note = decoded
+            ? `[模擬 PLC] ${type}狀態: [${decoded.d1Char}${decoded.d2Char}${decoded.d3Char}${decoded.d4Char}]`
+            : `[模擬 PLC] ${type}回應`;
+          logToTerminal('RX', hexStr, note, getNowTime());
+          state.isPollingBusy = false;
+        }, 35);
+      } else {
+        setTimeout(() => { state.isPollingBusy = false; }, 120);
+      }
+    }
+
+    function toggleAutoPoll(enabled) {
+      state.autoPoll = enabled;
+      const badge = document.getElementById('pollingBadge');
+      const icon = document.getElementById('pollingStatusIcon');
+      if (enabled) {
+        badge.textContent = '運行中';
+        badge.className = 'text-[11px] text-sky-400 bg-sky-950/50 px-2 py-0.5 rounded border border-sky-800/50 font-mono';
+        icon.className = 'fa-solid fa-arrows-rotate text-sky-400 fa-spin';
+        showToast('已啟動自動輪詢 (XY 接點狀態)', 'info');
+      } else {
+        badge.textContent = '已暫停';
+        badge.className = 'text-[11px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700 font-mono';
+        icon.className = 'fa-solid fa-arrows-rotate text-slate-500';
+        showToast('已暫停自動輪詢', 'info');
+      }
+    }
+
+    function changePollInterval(val) {
+      state.pollInterval = parseInt(val, 10);
+      startPollingLoop();
+      showToast(`輪詢週期已設置為 ${state.pollInterval}ms`, 'info');
+    }
+
+    function triggerManualPoll(type) {
+      sendPollCommand(type, true);
+    }
+
+    function toggleControlMode(mode) {
+      state.controlMode = mode;
+      const toggleBtn = document.getElementById('modeToggle');
+      const jogBtn = document.getElementById('modeJog');
+      if (mode === 'toggle') {
+        toggleBtn.className = 'px-2.5 py-1 rounded font-medium bg-emerald-600 text-white transition';
+        jogBtn.className = 'px-2.5 py-1 rounded font-medium text-slate-400 hover:text-white transition';
+      } else {
+        jogBtn.className = 'px-2.5 py-1 rounded font-medium bg-emerald-600 text-white transition';
+        toggleBtn.className = 'px-2.5 py-1 rounded font-medium text-slate-400 hover:text-white transition';
+      }
+      renderChannels();
+    }
+
+    function handleChannelClick(chId) {
+      setChannelState(chId, !state.channelStatus[chId]);
+    }
+    function handleJogPress(chId) {
+      if (!state.channelStatus[chId]) setChannelState(chId, true);
+    }
+    function handleJogRelease(chId) {
+      if (state.channelStatus[chId]) setChannelState(chId, false);
+    }
+
+    async function setChannelState(chId, turnOn) {
+      const channel = PLC_CHANNELS.find(c => c.id === chId);
+      if (!channel) return;
+
+      if (state.targetMode === 'twin' && state.twinDriveMode !== 'twin') {
+        setTwinDriveMode('twin');
+      }
+
+      const hexCommand = turnOn ? channel.onHex : channel.offHex;
+      state.channelStatus[chId] = turnOn;
+      playRelaySound(turnOn);
+      renderChannels();
+
+      if (state.targetMode === 'twin') {
+        pushYToActiveTwin(state.channelStatus);
+      }
+
+      await transmitHex(hexCommand, `${chId} (${channel.sym}) -> ${turnOn ? 'ON' : 'OFF'}`);
+    }
+
+    function hexStringToUint8Array(hexStr) {
+      const cleanHex = hexStr.replace(/\s+/g, '');
+      const bytes = new Uint8Array(cleanHex.length / 2);
+      for (let i = 0; i < cleanHex.length; i += 2) {
+        bytes[i / 2] = parseInt(cleanHex.substr(i, 2), 16);
+      }
+      return bytes;
+    }
+
+    function uint8ArrayToHex(byteArray) {
+      return Array.from(byteArray)
+        .map(byte => byte.toString(16).padStart(2, '0').toUpperCase())
+        .join(' ');
+    }
+
+    async function transmitHex(hexString, label = '', isQuietPoll = false) {
+      const rawBytes = hexStringToUint8Array(hexString);
+      const timestamp = getNowTime();
+      logToTerminal('TX', hexString, label, timestamp);
+
+      if (state.targetMode === 'serial') {
+        if (state.serialPort && state.writer) {
+          try {
+            await state.writer.write(rawBytes);
+          } catch (err) {
+            logToTerminal('ERR', `寫入失敗: ${err.message}`, '', timestamp);
+          }
+        } else if (!isQuietPoll) {
+          logToTerminal('WARN', '實體 PLC 尚未連線，請先點擊「開啟串列埠」。', '', timestamp);
+        }
+      } else if (state.targetMode === 'twin') {
+        if (!hexString.startsWith('02 30')) {
+          const res = applyFxForceCommandToTwin(hexString);
+          setTimeout(() => {
+            const note = res.matched
+              ? `[3D 數位孿生] ACK (${res.id} 已執行 ${res.on ? 'ON' : 'OFF'})`
+              : '[3D 數位孿生] ACK (已接收指令)';
+            logToTerminal('RX', '06', note, getNowTime());
+          }, 20);
+        }
+      } else if (state.targetMode === 'mock') {
+        if (state.isSimMode && !hexString.startsWith('02 30')) {
+          setTimeout(() => {
+            logToTerminal('RX', '06', '[模擬 PLC] ACK (確認命令已執行)', getNowTime());
+          }, 25);
+        } else if (!state.isSimMode && !isQuietPoll) {
+          logToTerminal('WARN', '純模擬回應已關閉。', '', timestamp);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. SERIAL MONITOR LOGGING
+    // =========================================================================
+    function logToTerminal(type, data, note, time) {
+      const terminal = document.getElementById('terminalWindow');
+      state.logCount++;
+      document.getElementById('logCountBadge').textContent = `${state.logCount} 筆`;
+
+      const line = document.createElement('div');
+      line.className = 'flex items-start gap-2 py-0.5 hover:bg-slate-900/60 rounded px-1 transition text-xs';
+
+      let typeBadge = '';
+      if (type === 'TX') {
+        typeBadge = '<span class="text-sky-400 font-bold bg-sky-950/60 px-1.5 py-0.2 rounded border border-sky-800/40 text-[11px] shrink-0">TX ▶</span>';
+      } else if (type === 'RX') {
+        typeBadge = '<span class="text-emerald-400 font-bold bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-800/40 text-[11px] shrink-0">RX ◀</span>';
+      } else if (type === 'ERR') {
+        typeBadge = '<span class="text-rose-400 font-bold bg-rose-950/60 px-1.5 py-0.2 rounded border border-rose-800/40 text-[11px] shrink-0">ERR ✖</span>';
+      } else {
+        typeBadge = '<span class="text-amber-400 font-bold bg-amber-950/60 px-1.5 py-0.2 rounded border border-amber-800/40 text-[11px] shrink-0">INFO ●</span>';
+      }
+
+      line.innerHTML = `
+        <span class="text-slate-500 shrink-0 text-[11px]">${time}</span>
+        ${typeBadge}
+        <span class="font-mono text-slate-200 tracking-wide break-all">${escapeHtml(data)}</span>
+        ${note ? `<span class="text-slate-400 text-[11px] italic shrink-0">(${escapeHtml(note)})</span>` : ''}
+      `;
+      terminal.appendChild(line);
+      while (terminal.children.length > 250) terminal.removeChild(terminal.firstChild);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function clearLogs() {
+      document.getElementById('terminalWindow').innerHTML = '<div class="text-slate-500 italic">日誌已清除。</div>';
+      state.logCount = 0;
+      document.getElementById('logCountBadge').textContent = '0 筆';
+    }
+
+    function copyLogHistory() {
+      const text = document.getElementById('terminalWindow').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('日誌已複製到剪貼簿', 'success');
+      } catch (_) {
+        showToast('複製失敗', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 9. WEB SERIAL CONNECTION (PHYSICAL PLC)
+    // =========================================================================
+    async function toggleSerialConnection() {
+      if (state.isConnected) await disconnectSerial();
+      else await connectSerial();
+    }
+
+    async function connectSerial() {
+      if (!('serial' in navigator)) {
+        document.getElementById('serialSupportWarning').classList.remove('hidden');
+        showToast('此瀏覽器不支援 Web Serial (請使用 Chrome 或 Edge)', 'error');
+        return;
+      }
+
+      try {
+        const baudRate = parseInt(document.getElementById('baudRateSelect').value, 10);
+        const dataBits = parseInt(document.getElementById('dataBitsSelect').value, 10);
+        const parity = document.getElementById('paritySelect').value;
+        const stopBits = parseInt(document.getElementById('stopBitsSelect').value, 10);
+
+        const port = await navigator.serial.requestPort();
+        await port.open({ baudRate, dataBits, parity, stopBits });
+
+        state.serialPort = port;
+        state.writer = port.writable.getWriter();
+        state.isConnected = true;
+
+        try {
+          await port.setSignals({ dataTerminalReady: state.dtr, requestToSend: state.rts });
+        } catch (_) {}
+
+        const info = port.getInfo ? port.getInfo() : {};
+        const vid = info.usbVendorId ? `VID:${info.usbVendorId.toString(16)}` : '';
+        const pid = info.usbProductId ? `PID:${info.usbProductId.toString(16)}` : '';
+        document.getElementById('portDisplayName').value = `已連線 [${vid} ${pid || 'COM 序列埠'}]`;
+
+        setTargetMode('serial');
+        if (state.serialSyncTwin) setTwinDriveMode('twin');
+        updateConnectionUI();
+        showToast('實體 PLC 序列埠連線成功！開始即時輪詢', 'success');
+        logToTerminal('INFO', `實體 PLC 連線成功: ${baudRate}bps, ${dataBits}-${parity[0].toUpperCase()}-${stopBits}`, '', getNowTime());
+
+        readSerialLoop(port);
+      } catch (err) {
+        if (err.name !== 'NotFoundError') showToast(`連線失敗: ${err.message}`, 'error');
+      }
+    }
+
+    async function disconnectSerial() {
+      try {
+        if (state.reader) { await state.reader.cancel(); state.reader = null; }
+        if (state.writer) { state.writer.releaseLock(); state.writer = null; }
+        if (state.serialPort) { await state.serialPort.close(); state.serialPort = null; }
+      } catch (_) {
+      } finally {
+        state.isConnected = false;
+        updateConnectionUI();
+        showToast('序列埠已關閉', 'info');
+        logToTerminal('INFO', '序列埠已離線。', '', getNowTime());
+      }
+    }
+
+    async function readSerialLoop(port) {
+      let packetBuffer = [];
+      while (port.readable && state.isConnected) {
+        try {
+          state.reader = port.readable.getReader();
+          while (true) {
+            const { value, done } = await state.reader.read();
+            if (done) break;
+            if (value && value.length > 0) {
+              if (value.length === 1 && value[0] === 0x06) {
+                logToTerminal('RX', '06', 'PLC ACK (指令成功)', getNowTime());
+                continue;
+              } else if (value.length === 1 && value[0] === 0x15) {
+                logToTerminal('RX', '15', 'PLC NAK (指令錯誤)', getNowTime());
+                continue;
+              }
+
+              for (let i = 0; i < value.length; i++) packetBuffer.push(value[i]);
+              const stxIndex = packetBuffer.indexOf(0x02);
+              if (stxIndex !== -1) {
+                const etxIndex = packetBuffer.indexOf(0x03, stxIndex);
+                if (etxIndex !== -1 && packetBuffer.length >= etxIndex + 3) {
+                  const frame = packetBuffer.slice(stxIndex, etxIndex + 3);
+                  packetBuffer = packetBuffer.slice(etxIndex + 3);
+                  const frameHex = uint8ArrayToHex(frame);
+                  const decoded = decodeFxReadPacket(frame, state.lastPollingTarget);
+                  const note = decoded
+                    ? `${state.lastPollingTarget} 接點更新: [${decoded.d1Char}${decoded.d2Char}${decoded.d3Char}${decoded.d4Char}]`
+                    : 'PLC 回應封包';
+                  logToTerminal('RX', frameHex, note, getNowTime());
+                }
+              } else if (packetBuffer.length > 32) {
+                packetBuffer = [];
+              }
+            }
+          }
+        } catch (_) {
+          break;
+        } finally {
+          if (state.reader) { state.reader.releaseLock(); state.reader = null; }
+        }
+      }
+    }
+
+    function getNowTime() {
+      const d = new Date();
+      return d.toLocaleTimeString('zh-TW', { hour12: false }) + '.' + String(d.getMilliseconds()).padStart(3, '0');
+    }
+
+    function updateConnectionUI() {
+      const badge = document.getElementById('connectionStatusBadge');
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+      const btn = document.getElementById('connectBtn');
+      const btnText = document.getElementById('connectBtnText');
+
+      if (state.isConnected) {
+        badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-pulse';
+        text.textContent = '實體 PLC 已連線';
+        btn.className = 'px-3.5 py-1.5 bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg';
+        btnText.textContent = '關閉串列埠';
+      } else if (state.targetMode === 'twin') {
+        badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-950 text-sky-300 border border-sky-700';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 inline-block animate-pulse';
+        text.textContent = '數位孿生已連線';
+        btn.className = 'px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-emerald-950/40';
+        btnText.textContent = '開啟串列埠';
+      } else if (state.targetMode === 'mock') {
+        badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-950 text-amber-300 border border-amber-700';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 inline-block';
+        text.textContent = '純模擬模式';
+        btn.className = 'px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-emerald-950/40';
+        btnText.textContent = '開啟串列埠';
+      } else {
+        badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500 inline-block';
+        text.textContent = '未連接';
+        btn.className = 'px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-emerald-950/40';
+        btnText.textContent = '開啟串列埠';
+      }
+    }
+
+    async function toggleSignal(pin) {
+      if (pin === 'dtr') {
+        state.dtr = !state.dtr;
+        document.getElementById('dtrState').textContent = state.dtr ? 'ON' : 'OFF';
+        document.getElementById('dtrState').className = state.dtr ? 'text-emerald-400 font-bold ml-1' : 'text-slate-500 font-bold ml-1';
+      } else if (pin === 'rts') {
+        state.rts = !state.rts;
+        document.getElementById('rtsState').textContent = state.rts ? 'ON' : 'OFF';
+        document.getElementById('rtsState').className = state.rts ? 'text-emerald-400 font-bold ml-1' : 'text-slate-500 font-bold ml-1';
+      }
+      if (state.serialPort && state.isConnected) {
+        try {
+          await state.serialPort.setSignals({ dataTerminalReady: state.dtr, requestToSend: state.rts });
+          showToast(`已設置 ${pin.toUpperCase()} 為 ${state[pin] ? 'ON' : 'OFF'}`, 'info');
+        } catch (_) {}
+      }
+    }
+
+    function toggleSimMode(checked) {
+      state.isSimMode = checked;
+      showToast(checked ? '已啟用純模擬回應' : '已關閉純模擬回應', 'info');
+    }
+
+    async function batchSetAll(turnOn) {
+      if (state.targetMode === 'twin' && state.twinDriveMode !== 'twin') setTwinDriveMode('twin');
+      for (const ch of PLC_CHANNELS) state.channelStatus[ch.id] = turnOn;
+      playRelaySound(turnOn);
+      renderChannels();
+      if (state.targetMode === 'twin') pushYToActiveTwin(state.channelStatus);
+
+      showToast(`正在發送全數 ${turnOn ? 'ON' : 'OFF'} 指令...`, 'info');
+      for (const ch of PLC_CHANNELS) {
+        await transmitHex(turnOn ? ch.onHex : ch.offHex, `批次 ${ch.id}`);
+        await new Promise(r => setTimeout(r, 15));
+      }
+      showToast(`已完成全數 ${turnOn ? 'ON' : 'OFF'}`, 'success');
+    }
+
+    function toggleSequentialTest() {
+      const btn = document.getElementById('chaserBtn');
+      const icon = document.getElementById('chaserIcon');
+
+      if (state.isSequentialRunning) {
+        clearInterval(state.sequentialTimer);
+        state.isSequentialRunning = false;
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-slate-200');
+        icon.classList.remove('fa-spin');
+        batchSetAll(false);
+        showToast('已停止流水燈測試', 'info');
+      } else {
+        if (state.targetMode === 'twin' && state.twinDriveMode !== 'twin') setTwinDriveMode('twin');
+        state.isSequentialRunning = true;
+        btn.classList.remove('bg-slate-800', 'text-slate-200');
+        btn.classList.add('bg-amber-600', 'text-white');
+        icon.classList.add('fa-spin');
+        showToast('流水燈測試運行中...', 'info');
+
+        let stepIndex = 0;
+        state.sequentialTimer = setInterval(async () => {
+          const currentCh = PLC_CHANNELS[stepIndex];
+          const prevCh = PLC_CHANNELS[(stepIndex - 1 + PLC_CHANNELS.length) % PLC_CHANNELS.length];
+
+          state.channelStatus[prevCh.id] = false;
+          await transmitHex(prevCh.offHex, `跑馬燈 ${prevCh.id} OFF`);
+
+          state.channelStatus[currentCh.id] = true;
+          playRelaySound(true);
+          if (state.targetMode === 'twin') pushYToActiveTwin(state.channelStatus);
+          await transmitHex(currentCh.onHex, `跑馬燈 ${currentCh.id} ON`);
+
+          renderChannels();
+          stepIndex = (stepIndex + 1) % PLC_CHANNELS.length;
+        }, 220);
+      }
+    }
+
+    function sendManualCommand() {
+      const input = document.getElementById('manualHexInput');
+      let hex = input.value.trim();
+      if (!hex) { showToast('請輸入 16 進制指令字串', 'warning'); return; }
+      hex = hex.replace(/[^0-9a-fA-F]/g, '');
+      if (hex.length % 2 !== 0) { showToast('16 進制字串長度需為偶數', 'warning'); return; }
+      const formatted = hex.match(/.{1,2}/g).join(' ').toUpperCase();
+      if (formatted === READ_CMD_Y) { triggerManualPoll('Y'); return; }
+      if (formatted === READ_CMD_X) { triggerManualPoll('X'); return; }
+      transmitHex(formatted, '自訂指令');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      let borderCol = 'border-slate-700';
+      let icon = '<i class="fa-solid fa-circle-info text-sky-400"></i>';
+      if (type === 'success') { borderCol = 'border-emerald-500/50'; icon = '<i class="fa-solid fa-circle-check text-emerald-400"></i>'; }
+      else if (type === 'error') { borderCol = 'border-rose-500/50'; icon = '<i class="fa-solid fa-circle-xmark text-rose-400"></i>'; }
+      else if (type === 'warning') { borderCol = 'border-amber-500/50'; icon = '<i class="fa-solid fa-triangle-exclamation text-amber-400"></i>'; }
+
+      toast.className = `flex items-center gap-2.5 px-4 py-3 bg-slate-900/95 backdrop-blur text-xs font-semibold text-slate-200 rounded-xl border ${borderCol} shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `${icon}<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!('serial' in navigator)) {
+        document.getElementById('serialSupportWarning').classList.remove('hidden');
+      }
+      document.getElementById('manualHexInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendManualCommand();
+      });
+
+      TwinEngine.init();
+      renderInputs();
+      renderChannels();
+      updateConnectionUI();
+      startPollingLoop();
+    });
+  </script>
+</body>
+</html>

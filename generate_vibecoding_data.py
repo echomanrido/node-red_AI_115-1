@@ -2967,6 +2967,165 @@ unit_antigravity_fx3u_twin = {
     ]
 }
 
+
+# 專案分類單元 2：機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2)
+unit_3d_twin_webview2 = {
+    "id": "vibe-3d-twin-webview2",
+    "labNumber": "32",
+    "title": "機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2)",
+    "shortTitle": "機丙二 3D 數位孿生模擬器 (WebView2)",
+    "category": "專案",
+    "subCategory": "機丙二 3D 模擬",
+    "date": "2026-12-03",
+    "summary": "專為機電整合丙級檢定第二題（翻轉與真空吸盤搬運機構）打造的 Three.js 3D 數位孿生模擬器！可獨立在瀏覽器中即時操作 3D 機構動作、觀察旋轉氣壓缸、上下升降氣壓缸、真空吸盤與電感/光電感測器 (X0~X17) 訊號連動，並原生支援嵌入 C# WinForms WebView2 與實體三菱 FX3U PLC 虛實同動。",
+    "flowTitle": "機丙第二題 3D 數位孿生機構與 C# WebView2 雙向同步架構",
+    "resultTitle": "Three.js 互動式 3D 機構模擬器與 I/O 燈號面板",
+    "flowImage": make_svg_diagram(
+        "Three.js + C# WebView2 數位孿生架構",
+        "三菱 FX3U PLC <-> C# WinForms (SerialPort) <-> WebView2 PostMessage <-> Three.js 3D 機構即時渲染",
+        [
+            {"num": "3D-1", "title": "實體 PLC", "sub": "FX3U X/Y 狀態採集", "tag": "Hardware"},
+            {"num": "3D-2", "title": "C# 中介層", "sub": "WinForms 序列埠解析", "tag": "C# Host"},
+            {"num": "3D-3", "title": "WebView2", "sub": "JSON 雙向事件橋接", "tag": "Bridge"},
+            {"num": "3D-4", "title": "Three.js", "sub": "3D 氣壓缸與吸盤動畫", "tag": "Digital Twin"}
+        ],
+        loop_label="離線/連線雙模式：無實體 PLC 時可於瀏覽器模擬機丙二完整循環，接上 WebView2 即刻虛實同步",
+        accent="#10b981"
+    ),
+    "resultImage": "Vibe Coding/06.專題/機丙二_3D模擬/3d_three_js_c_webview2.html",
+    "slideUrl": "Vibe Coding/06.專題/機丙二_3D模擬/3d_three_js_c_webview2.html",
+    "objective": "1. 掌握機電整合丙級第二題的機械結構、氣壓缸動作順序與感測器配置。\n2. 了解 Three.js 3D 場景建構與關節動畫如何綁定 PLC 輸出點位（Y0~Y17）與輸入點位（X0~X17）。\n3. 學會運用 C# WebView2 的 PostWebMessageAsJson 與網頁進行低延遲雙向通訊。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 互動操作 3D 模擬器 — 體驗啟動 (ST)、急停 (EMS) 與指示燈 (RL/YL/GL)",
+            "description": "在獨立全螢幕或內嵌視窗中操作 3D 模擬器，觀察機構旋轉、下降、真空吸附與物料搬運的即時 3D 動畫。"
+        },
+        {
+            "step": "步驟 2: 觀察 I/O 點位與感測器觸發同步",
+            "description": "對照右側 LED 燈號與模擬氣壓缸極限開關，理解每個動作步驟如何對應 FX3U 的 X/Y 位址。"
+        },
+        {
+            "step": "步驟 3: 整合至 C# WinForms WebView2 專案",
+            "description": "將本 HTML 頁面載入 Visual Studio WinForms 的 WebView2 控制項，實現實體 PLC 硬體與 3D 畫面的虛實同步。"
+        }
+    ],
+    "promptTemplate": "請協助我擴充這個 Three.js + C# WebView2 機電整合丙級 3D 數位孿生模擬器：\n1. 當 C# 端透過 WebView2 傳送 JSON `{'X': 0x0015, 'Y': 0x0003}` 時，請在網頁端撰寫解析函式即時更新 3D 模型氣壓缸位置與 LED 指示燈。\n2. 當使用者點擊網頁上的 3D 啟動按鈕或緊急停止 (EMS) 時，透過 `window.chrome.webview.postMessage(...)` 回傳控制指令給 C# 端執行 PLC 寫入。",
+    "codeSnippet": {
+        "language": "javascript",
+        "code": "// C# WebView2 與 Three.js 雙向通訊橋接範例\nif (window.chrome && window.chrome.webview) {\n  window.chrome.webview.addEventListener('message', (event) => {\n    const ioState = event.data;\n    // 根據真實 PLC 狀態驅動 3D 數位孿生機構\n    updateTwinActuators(ioState.Y);\n    updateSensorLeds(ioState.X);\n  });\n}"
+    },
+    "references": [
+        {
+            "title": "機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2) - 獨立全螢幕操作",
+            "url": "Vibe Coding/06.專題/機丙二_3D模擬/3d_three_js_c_webview2.html",
+            "bgColor": "rgba(16, 185, 129, 0.15)",
+            "borderColor": "rgba(16, 185, 129, 0.6)",
+            "color": "#34d399",
+            "icon": "fa-solid fa-cube",
+            "badge": "互動模擬器"
+        },
+        {
+            "title": "三菱 PLC 輸出/輸入監控控制器 (實體 PLC + 3D 數位孿生) (單元 33)",
+            "url": "Vibe Coding/06.專題/機丙二_3D模擬/plc_plc_3d.html"
+        },
+        {
+            "title": "從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生 (單元 31)",
+            "url": "Vibe Coding/06.專題/從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-vr-cardboard",
+            "scenario": "無硬體機台時的虛擬調試 (Virtual Commissioning)",
+            "description": "在教室或遠端開發時，無需實體氣壓機構即可驗證控制邏輯與極限開關觸發順序是否正確。"
+        },
+        {
+            "icon": "fa-solid fa-desktop",
+            "scenario": "C# WinForms + WebView2 現代化工業戰情介面",
+            "description": "結合傳統 C# 穩定的序列埠硬體通訊與現代網頁 Three.js 3D 圖形能力，打造高顏值智慧工廠 HMI。"
+        }
+    ]
+}
+
+# 專案分類單元 3：三菱 PLC 輸出/輸入監控控制器 (實體 PLC + 3D 數位孿生)
+unit_plc_3d_controller = {
+    "id": "vibe-plc-3d-controller",
+    "labNumber": "33",
+    "title": "三菱 PLC 輸出/輸入監控控制器 (實體 PLC + 3D 數位孿生)",
+    "shortTitle": "三菱 PLC I/O 監控控制器 + 3D 數位孿生",
+    "category": "專案",
+    "subCategory": "機丙二 3D 模擬",
+    "date": "2026-12-03",
+    "summary": "整合三菱 FX3U 實體 PLC X/Y 監控面板與 Three.js 3D 數位孿生場景的雙合一控制工作站！支援 X0~X17 輸入訊號即時顯示、Y0~Y17 強制輸出切換、三色指示燈 (RL/YL/GL) 與啟動/急停控制，並能同步驅動 3D 機電整合丙級第二題機構動作，展現 Vibe Coding 實作智慧機電 HMI 的完整成果。",
+    "flowTitle": "三菱 FX3U 實體 I/O 監控面板 × 3D 數位孿生整合控制流",
+    "resultTitle": "PLC X/Y 監控面板與 3D 數位孿生雙合一互動工作站",
+    "flowImage": make_svg_diagram(
+        "三菱 PLC 監控控制器 + 3D 數位孿生工作站",
+        "X0~X17 狀態監視 / Y0~Y17 強制輸出 -> 三色燈與控制台 -> Three.js 3D 機構同步呈現",
+        [
+            {"num": "PLC-1", "title": "I/O 面板", "sub": "X0~X17 / Y0~Y17 即時燈號", "tag": "Monitor"},
+            {"num": "PLC-2", "title": "強制輸出", "sub": "單點點擊切換 Y 點狀態", "tag": "Control"},
+            {"num": "PLC-3", "title": "狀態指示", "sub": "RL/YL/GL 與 EMS 急停聯鎖", "tag": "Safety"},
+            {"num": "PLC-4", "title": "3D 同步", "sub": "機構即時反應控制台操作", "tag": "3D Twin"}
+        ],
+        loop_label="人機介面與數位孿生一體化：結合工控 I/O 診斷面板與直覺式 3D 視覺回饋",
+        accent="#0ea5e9"
+    ),
+    "resultImage": "Vibe Coding/06.專題/機丙二_3D模擬/plc_plc_3d.html",
+    "slideUrl": "Vibe Coding/06.專題/機丙二_3D模擬/plc_plc_3d.html",
+    "objective": "1. 學會設計兼具「工程師 I/O 除錯面板」與「3D 數位孿生視覺化」的雙合一 HMI 介面。\n2. 掌握三菱 FX3U X0~X17、Y0~Y17 八進位編址與強制輸出測試流程。\n3. 理解緊急停止 (EMS) 與三色指示燈 (RL/YL/GL) 在機電設備人機介面中的安全設計規範。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 操作 X/Y 監控面板 — 檢視輸入與強制輸出切換",
+            "description": "點擊 Y0~Y17 輸出開關，觀察 3D 機構與對應指示燈號的即時連動反應。"
+        },
+        {
+            "step": "步驟 2: 驗證安全聯鎖 — 啟動 (ST) 與緊急停止 (EMS) 測試",
+            "description": "模擬設備異常時按下 EMS 急停按鈕，確認紅燈 (RL) 亮起並即時切斷危險輸出動作。"
+        },
+        {
+            "step": "步驟 3: 搭配實體 FX3U 連線協議進行實機測試",
+            "description": "結合 C# SerialPort 通訊類別，將模擬器切換為實機連線模式，完成從軟體到硬體的全棧驗證。"
+        }
+    ],
+    "promptTemplate": "請檢視這個「三菱 PLC 輸出/輸入監控控制器 + 3D 數位孿生」介面：\n1. 請幫我加上「自動紀錄操作日誌 (Audit Log)」區塊，記錄每次使用者強制切換 Y 點或按下 EMS 的時間戳記。\n2. 請檢查八進位點位 (X00~X07, X10~X17) 的 Bitmask 對應邏輯，確保與三菱 FX3U 序列通訊回傳的位元組順序完全一致。",
+    "codeSnippet": {
+        "language": "javascript",
+        "code": "// 三菱 FX3U 八進位 Y0~Y17 位元遮罩切換範例\nfunction toggleOutputBit(octalIndex) {\n  // octalIndex: 0~7 對應 Y0~Y7, 8~15 對應 Y10~Y17\n  const bitMask = 1 << octalIndex;\n  plcState.Y ^= bitMask;\n  renderOutputPanel(plcState.Y);\n  sync3DModelWithIO(plcState.X, plcState.Y);\n}"
+    },
+    "references": [
+        {
+            "title": "三菱 PLC 輸出/輸入監控控制器 (實體 PLC + 3D 數位孿生) - 獨立全螢幕操作",
+            "url": "Vibe Coding/06.專題/機丙二_3D模擬/plc_plc_3d.html",
+            "bgColor": "rgba(14, 165, 233, 0.15)",
+            "borderColor": "rgba(14, 165, 233, 0.6)",
+            "color": "#38bdf8",
+            "icon": "fa-solid fa-microchip",
+            "badge": "互動控制台"
+        },
+        {
+            "title": "機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2) (單元 32)",
+            "url": "Vibe Coding/06.專題/機丙二_3D模擬/3d_three_js_c_webview2.html"
+        },
+        {
+            "title": "專題：PC-Based 控制三菱 FX3U (通訊協定完整詳解)",
+            "url": "project_plc_fx3u.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-screwdriver-wrench",
+            "scenario": "機電設備試車與 I/O 點檢除錯工具",
+            "description": "工程師於現場接線後，透過點檢面板逐一強制輸出 Y 點並觀察感測器 X 點與 3D 動作，快速排除接線錯誤。"
+        },
+        {
+            "icon": "fa-solid fa-display",
+            "scenario": "智慧製造產線操作台與教學實訓系統",
+            "description": "結合直覺式操作面板與 3D 視覺模擬，適合用於職訓教學與產線人員安全操作演練。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -2998,7 +3157,9 @@ vibe_labs = [
     unit_20_git_kelly,
     unit_21_github_nontech,
     unit_22_cicd_gary,
-    unit_antigravity_fx3u_twin
+    unit_antigravity_fx3u_twin,
+    unit_3d_twin_webview2,
+    unit_plc_3d_controller
 ]
 
 # 自動依序重新編號所有單元 labNumber，確保 01, 02, 03 ... 完全連續且零填充
