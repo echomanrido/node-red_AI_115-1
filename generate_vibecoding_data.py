@@ -3211,6 +3211,91 @@ unit_andrew_ng_code_review = {
     ]
 }
 
+
+# 其他新單元 8：AI 時代還要學寫程式嗎？聽完這個工程師的故事再決定
+unit_dent_learn_coding_ai = {
+    "id": "vibe-dent-learn-coding-ai",
+    "labNumber": "29",
+    "title": "AI 時代還要學寫程式嗎？聽完這個工程師的故事再決定",
+    "shortTitle": "AI 時代還要學寫程式嗎？(工程師十年演進)",
+    "category": "其他",
+    "subCategory": "AI 與資工未來觀",
+    "date": "2026-12-03",
+    "summary": "從熬夜翻厚書找漏打的分號、Google 配 Stack Overflow，到如今使用 Claude Code、Cowork 與全自動工作流——Dent《工程懶一點》透過工程師「阿凱」的十年職涯縮影，帶你看懂寫程式的路沒有消失，只是走法變了：工程師角色正從「找答案的人」升級為「派任務與驗收的人」。因為答案 AI 會給你，看懂了才是你的！內含 5 階段互動演進圖、十年垂直時間軸、角色對照與完整時間軸逐字稿。",
+    "flowTitle": "工程師十年工作流演進：從翻書找答案到 AI 派任務與驗收",
+    "resultTitle": "5 階段演進圖、阿凱十年職涯時間軸與完整逐字稿工作台",
+    "flowImage": make_svg_diagram(
+        "工程師工作範式 5 階段演進圖",
+        "翻厚書查語法 -> Google + StackOverflow -> Copilot 自動補全 -> Claude Code 派任務 -> 驗收與系統把關",
+        [
+            {"num": "EV-1", "title": "翻書找錯", "sub": "肉眼排查少打的分號與語法", "tag": "Books"},
+            {"num": "EV-2", "title": "論壇搜尋", "sub": "Google + StackOverflow 找解法", "tag": "Search"},
+            {"num": "EV-3", "title": "AI 補全", "sub": "Copilot / ChatGPT 對話輔助", "tag": "Assist"},
+            {"num": "EV-4", "title": "Agent 派工", "sub": "Claude Code / Cowork 自動改檔", "tag": "Agent"},
+            {"num": "EV-5", "title": "驗收把關", "sub": "靠基本功看懂 AI 改了什麼", "tag": "Verify"}
+        ],
+        loop_label="核心結論：AI 時代寫程式的路沒有消失，基本功決定你能不能看懂並驗收 AI 的產出",
+        accent="#3b82f6"
+    ),
+    "resultImage": "Vibe Coding/03.其他/AI 時代還要學寫程式嗎.html",
+    "slideUrl": "Vibe Coding/03.其他/AI 時代還要學寫程式嗎.html",
+    "objective": "1. 透過工程師十年真實演進故事，消除「AI 會寫程式所以不用學」的誤解與焦慮。\n2. 分辨「找答案（記憶語法）」與「派任務與驗收（基本功判斷）」兩種完全不同的工程核心能力。\n3. 建立正確的 AI 時代學習心態：利用 AI 加速產出，但務必培養讀懂代碼差異與邏輯驗收的基礎實力。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 瀏覽「5 階段演進圖」— 看懂十年來工具與工程師位置的轉變",
+            "description": "從紙本技術書到 AI Coding Agent，體驗問題解決效率如何提升百倍。"
+        },
+        {
+            "step": "步驟 2: 閱讀阿凱的十年垂直時間軸 — 體會痛點轉移的真實歷程",
+            "description": "理解過去工程師花 80% 時間在找錯字與查文件，如今這部分時間已被 AI 全面接手。"
+        },
+        {
+            "step": "步驟 3: 比較「過去 vs 現在」工程師角色對照矩陣",
+            "description": "明確定位現代工程師的核心價值：精準下達需求指令、設定邊界並驗收變更結果。"
+        },
+        {
+            "step": "步驟 4: 研讀時間軸逐字稿 — 掌握「答案 AI 會給你，看懂了才是你的」真諦",
+            "description": "將基本功轉化為駕馭 AI 的驗收雷達，避免被 AI 看似合理卻有漏洞的代碼誤導。"
+        }
+    ],
+    "promptTemplate": "你是一位充滿同理心與實戰經驗的資深軟體導師（類似 Dent 工程懶一點的教學風格）。\n我是一名剛接觸 Vibe Coding 的學習者，請協助我用「派任務與驗收」的模式完成以下練習：\n【學習任務】：（例如：用 Node-RED 或 Python 寫一個感測器異常告警通知器）\n請不要只給我整包程式碼，請依序引導我：\n1. 【派任務拆解】：教我如何用清晰、無歧義的規格把這個任務派給 AI。\n2. 【關鍵基本功導讀】：指出完成後的程式碼中，哪 3 個核心邏輯（例如變數邊界、迴圈條件、例外處理）是我必須看懂才能驗收通過的？\n3. 【驗收問題】：出 2 個小測驗題考考我，確認我真的「看懂了才是我的」。",
+    "codeSnippet": {
+        "language": "text",
+        "code": "# AI 時代工程師核心職能轉換\n[過去的工程師]：\n  卡關 -> 翻書 / Google / StackOverflow -> 複製貼上除錯 -> 花 3 小時找答案\n\n[現在的工程師 (Vibe Coding)]：\n  釐清需求 -> 下達清晰任務給 Claude Code -> 檢視 Diff 與執行測試 -> 靠基本功驗收把關\n\n金句提醒：「答案 AI 會給你，看懂了才是你的！」"
+    },
+    "references": [
+        {
+            "title": "AI 時代還要學寫程式嗎？聽完這個工程師的故事再決定 (專屬互動頁面)",
+            "url": "Vibe Coding/03.其他/AI 時代還要學寫程式嗎.html",
+            "bgColor": "rgba(59, 130, 246, 0.15)",
+            "borderColor": "rgba(59, 130, 246, 0.6)",
+            "color": "#60a5fa",
+            "icon": "fa-solid fa-route",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "YouTube 官方原片：Dent | 工程懶一點 (O6YsRqTbYiI)",
+            "url": "https://www.youtube.com/watch?v=O6YsRqTbYiI"
+        },
+        {
+            "title": "圖靈獎得主楊立昆：基本的寫程式已經死了，但資工比以前更重要 (單元 26)",
+            "url": "Vibe Coding/03.其他/基本的寫程式已經死了，但資工比以前更重要.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-user-graduate",
+            "scenario": "新手學員學習 AI 協同開發的正確心態建立",
+            "description": "不再執著於死背語法或分號位置，而是把學習重心放在邏輯拆解、資料流理解與驗收測試能力。"
+        },
+        {
+            "icon": "fa-solid fa-magnifying-glass-chart",
+            "scenario": "AI 生成代碼的快速 Diff 檢視與邏輯驗收",
+            "description": "運用基礎程式素養快速檢核 AI 修改的檔案差異，在交付前第一時間抓出邏輯盲區。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -3240,6 +3325,7 @@ vibe_labs = [
     unit_lecun_cs_more_important,
     unit_multi_agent_blueprint,
     unit_andrew_ng_code_review,
+    unit_dent_learn_coding_ai,
     unit_20_git_kelly,
     unit_21_github_nontech,
     unit_22_cicd_gary,
