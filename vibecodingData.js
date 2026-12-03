@@ -2102,8 +2102,78 @@ window.INITIAL_VIBE_DATA = [
     ]
   },
   {
-    "id": "vibe-git-kelly",
+    "id": "vibe-andrew-ng-code-review",
     "labNumber": "28",
+    "title": "吳恩達：AI 寫的程式他早就不逐行看，卻也承認資料被刪、網站留後門——史丹佛教授 Diyi Yang 當場反對",
+    "shortTitle": "吳恩達 vs Diyi Yang：AI 寫的程式還需要人看嗎？",
+    "category": "其他",
+    "subCategory": "AI Agent 基礎架構",
+    "date": "2026-12-03",
+    "summary": "史丹佛 CS329Z 課堂焦點對談：Coursera 共同創辦人吳恩達（Andrew Ng）坦言自己早已不再逐行審查 AI 生成的程式碼，主張「先鎖死 AI 碰得到的範圍，再靠自動化測試抓錯」，但高風險情境仍需人把關；而史丹佛教授 Diyi Yang 則當場反對，認為應該要求 AI 把程式寫得又短又清楚，讓人類依然審得完。本單元包含鎖死範圍圖解、雙雄觀點對照、風險決策光譜與 13:24 完整時間軸逐字稿。",
+    "flowTitle": "AI 代碼審查雙雄路線對照：範圍鎖死+測試 vs 精簡代碼人審",
+    "resultTitle": "吳恩達 vs Diyi Yang 觀點對照、風險決策光譜與時間軸逐字稿工作台",
+    "flowImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzBiMTUyMiAwJSwgIzBkMjIyOSAxMDAlKTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgU2Vnb2UgVUksIE5vdG8gU2FucyBUQywgc2Fucy1zZXJpZjsiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkQmFyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4YjVjZjYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI2IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAgNSBMIDAgOSB6IiBmaWxsPSIjOGI1Y2Y2Ii8+CiAgICA8L21hcmtlcj4KICAgIDxmaWx0ZXIgaWQ9ImNhcmRHbG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTSAzMCAwIEwgMCAwIDAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPC9wYXR0ZXJuPgogIDxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgogIDxyZWN0IHg9IjI1IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iMjgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dyYWRCYXIpIi8+CiAgPHRleHQgeD0iMzgiIHk9IjQyIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QUkg5Luj56K85a+p5p+l6IiH5a6J5YWo6Ziy6K236ZuZ6LuM5rG6562WPC90ZXh0PgogIDx0ZXh0IHg9IjM4IiB5PSI2MCIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSIxMSI+5L2O6aKo6ZqqL+mrmOeUoumHjyAtJmd0OyDlkLPmganpgZTvvJrmspnnm5Lpjpbmrbvnr4TlnI0gKyDoh6rli5XljJbmuKzoqaYgfCDpq5jpoqjpmqov5qC45b+D57O757WxIC0mZ3Q7IERpeWkgWWFuZ++8muWvq+efreWvq+a4healmiArIOWatOagvOS6uuWvqTwvdGV4dD4KICA8cmVjdCB4PSIyNSIgeT0iODAiIHdpZHRoPSI2NzAiIGhlaWdodD0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA4KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjOGI1Y2Y2Ii8+CiAgICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjOGI1Y2Y2IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjU2IiB5PSIxNDAiIGZpbGw9IiM4YjVjZjYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ORy0xPC90ZXh0PgogICAgPHJlY3QgeD0iMTAyIiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjEyMyIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2FuZGJveDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj7pjpbmrbvpgornlYw8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+5Zq05qC86ZmQ5Yi25rKZ55uS6IiH6LOH5paZ5qyK6ZmQPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDE1MyAxNjAgTCAxNjUgMTYwIiBzdHJva2U9IiM4YjVjZjYiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iMTY4IiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iMTY4IiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiM4YjVjZjYiLz4KICAgIDxjaXJjbGUgY3g9IjE5MCIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjOGI1Y2Y2IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjE5MCIgeT0iMTQwIiBmaWxsPSIjOGI1Y2Y2IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TkctMjwvdGV4dD4KICAgIDxyZWN0IHg9IjIzNiIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSIyNTciIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkF1dG8gVGVzdDwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4MCIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+5ris6Kmm5oqT6YyvPC90ZXh0PgogICAgPHRleHQgeD0iMTgwIiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7pnaDoh6rli5XljJbllq7lhYMv5pW05ZCI5ris6Kmm5oqK6ZecPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDI4NyAxNjAgTCAyOTkgMTYwIiBzdHJva2U9IiM4YjVjZjYiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iMzAyIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iMzAyIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiM4YjVjZjYiLz4KICAgIDxjaXJjbGUgY3g9IjMyNCIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjOGI1Y2Y2IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjMyNCIgeT0iMTQwIiBmaWxsPSIjOGI1Y2Y2IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TkctMzwvdGV4dD4KICAgIDxyZWN0IHg9IjM3MCIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSIzOTEiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlByb3RvdHlwZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMxNCIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+57Ch6ZmL5b+r5risPC90ZXh0PgogICAgPHRleHQgeD0iMzE0IiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7lhYjlgZrnsKHpmYvniYjmipPlh7rnnJ/lr6bnkrDlooPlnLDpm7c8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gNDIxIDE2MCBMIDQzMyAxNjAiIHN0cm9rZT0iIzhiNWNmNiIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSI0MzYiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSI0MzYiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzhiNWNmNiIvPgogICAgPGNpcmNsZSBjeD0iNDU4IiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiM4YjVjZjYiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iNDU4IiB5PSIxNDAiIGZpbGw9IiM4YjVjZjYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EWS00PC90ZXh0PgogICAgPHJlY3QgeD0iNTA0IiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjUyNSIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVhZGFibGU8L3RleHQ+CiAgICA8dGV4dCB4PSI0NDgiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPuWPiOefreWPiOa4healmjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0OCIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+5o6n5Yi25Luj56K86KaP5qih6K6T5bel56iL5bir5a+p5b6X5a6MPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDU1NSAxNjAgTCA1NjcgMTYwIiBzdHJva2U9IiM4YjVjZjYiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iNTcwIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iNTcwIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiM4YjVjZjYiLz4KICAgIDxjaXJjbGUgY3g9IjU5MiIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjOGI1Y2Y2IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjU5MiIgeT0iMTQwIiBmaWxsPSIjOGI1Y2Y2IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0hLLTU8L3RleHQ+CiAgICA8cmVjdCB4PSI2MzgiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iNjU5IiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SaXNrIEdhdGU8L3RleHQ+CiAgICA8dGV4dCB4PSI1ODIiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPumiqOmaquWIhue0mjwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4MiIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+5Ye66Yyv5Luj5YO56auY6ICF5b+F6aCI5Lq66aGe57WC5a+pPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDYyOCAyMTggQyA2MjggMjY1LCA5MiAyNjUsIDkyIDIxOCIgc3Ryb2tlPSIjOGI1Y2Y2IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0IiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjM2MCIgeT0iMjYwIiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNTAwIj7lkLPmganpgZToraboqp7vvJrkvaDotorkuI3mh4LnmoTpoYznm67vvIxBSSDntabnmoTnrZTmoYjogb3otbfkvobotormo5LigJTigJTlhYjpmZDliLbmrIrpmZDnr4TlnI3vvIzlho3kvp3poqjpmqrliIbntJrlr6nmn6U8L3RleHQ+Cjwvc3ZnPg==",
+    "resultImage": "Vibe Coding/03.其他/吳恩達：AI 寫的程式他早就不逐行看.html",
+    "slideUrl": "Vibe Coding/03.其他/吳恩達：AI 寫的程式他早就不逐行看.html",
+    "objective": "1. 理解吳恩達主張「不逐行看代碼，而是靠鎖死權限範圍＋自動化測試抓錯」的前提與邊界條件。\n2. 掌握史丹佛教授 Diyi Yang 的反對論點：為何寫得又短又清楚（可讀性與 Token 控制）對人類審查至關重要。\n3. 學會評估不同風險等級的任務（原型探索 vs 資料刪除/資安後門），選擇最合適的人類把關介入點。\n4. 牢記「越不懂的領域，AI 的回答聽起來越像真的」的認知盲區警語。",
+    "tutorialSteps": [
+      {
+        "step": "步驟 1: 領悟自動駕駛路邊停車比喻 — 停在格子內 vs 硬轉方向盤",
+        "description": "思考在安全邊界與測試通過的前提下，人類工程師的價值應該放在「驗收框線」還是「逐行微調」。"
+      },
+      {
+        "step": "步驟 2: 瀏覽「鎖死範圍圖解」與「雙雄觀點對照」",
+        "description": "比較吳恩達（沙盒權限隔離 + 測試驅動）與 Diyi Yang（精簡模組 + 人類可審核）兩大實戰流派。"
+      },
+      {
+        "step": "步驟 3: 操作風險決策光譜 — 辨識絕對不能免審的高風險地雷",
+        "description": "針對「資料庫刪除」、「權限驗證與網站後門」等高風險操作，建立不可妥協的防禦紅線。"
+      },
+      {
+        "step": "步驟 4: 研讀 13:24 完整時間軸逐字稿與結尾四大實戰心法",
+        "description": "學習如何先用簡陋原型抓出真實 API 限制，並避開「不懂裝懂被 AI 說服」的陷阱。"
+      }
+    ],
+    "promptTemplate": "你是一位兼具吳恩達（沙盒與測試防護）與 Diyi Yang（精簡可讀代碼）思維的資深 AI 開發導師。\n請協助我檢視以下準備交給 AI Coding Agent 執行的任務：\n【任務內容】：（例如：撰寫批次清理過期資料庫紀錄的自動化腳本）\n請依序輸出：\n1. 【權限鎖死範圍（吳恩達派）】：在執行測試前，應如何在沙盒或權限上鎖死（例如唯讀帳號、Dry-Run 模式），防止發生「資料被誤刪」的災難？\n2. 【自動化驗收測試】：列出 3 個最關鍵的邊界測試案例，用來代替人工逐行看代碼。\n3. 【精簡可讀規範（Diyi Yang 派）】：應如何限制本次生成的函式長度與模組結構，好讓人類審查者能在 3 分鐘內完成關鍵安全邏輯把關？",
+    "codeSnippet": {
+      "language": "python",
+      "code": "# 吳恩達派防爆實踐：先鎖死範圍 (Dry-Run / Sandbox)，再靠測試抓錯\ndef cleanup_expired_records(db_conn, days=30, dry_run=True):\n    candidates = db_conn.query_expired(days=days)\n    if dry_run:\n        # 鎖死寫入權限，只回傳影響筆數供驗證，絕不直接 DELETE\n        return {'would_delete': len(candidates), 'sample_ids': candidates[:5]}\n    assert len(candidates) <= 1000, '異常大量刪除保護觸發！'\n    return db_conn.delete_batch(candidates)"
+    },
+    "references": [
+      {
+        "title": "吳恩達 vs Diyi Yang：AI 寫的程式他早就不逐行看 (專屬互動頁面)",
+        "url": "Vibe Coding/03.其他/吳恩達：AI 寫的程式他早就不逐行看.html",
+        "bgColor": "rgba(139, 92, 246, 0.15)",
+        "borderColor": "rgba(139, 92, 246, 0.6)",
+        "color": "#a78bfa",
+        "icon": "fa-solid fa-scale-balanced",
+        "badge": "本單元專題"
+      },
+      {
+        "title": "YouTube 官方原片：AI 101【AI 大人說】(SURqnLop19w)",
+        "url": "https://www.youtube.com/watch?v=SURqnLop19w"
+      },
+      {
+        "title": "AI 會寫程式了，工程師還要解什麼問題？(單元 27)",
+        "url": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-shield-cat",
+        "scenario": "資料庫異動與資安權限高風險代碼把關",
+        "description": "對涉及認證、金流或資料刪除的模組，強制實施人工 Review 與自動化權限邊界鎖死。"
+      },
+      {
+        "icon": "fa-solid fa-vial-circle-check",
+        "scenario": "快速原型探索與自動化回歸測試防護",
+        "description": "在 UI 或探索性腳本開發中，利用簡陋快測與自動測試取代低效率的逐行閱讀，加速疊代驗證。"
+      }
+    ]
+  },
+  {
+    "id": "vibe-git-kelly",
+    "labNumber": "29",
     "title": "Vibe Coding 必學的版本控制：從零搞懂 Git！｜Kelly Tsai",
     "shortTitle": "從零搞懂 Git 版本控制",
     "category": "版本控管",
@@ -2176,7 +2246,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-github-nontech",
-    "labNumber": "29",
+    "labNumber": "30",
     "title": "給非技術人員的 Github 教學，Vibe Coding 必學的基礎技能",
     "shortTitle": "非技術人員的 GitHub 教學",
     "category": "版本控管",
@@ -2249,7 +2319,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-cicd-gary",
-    "labNumber": "30",
+    "labNumber": "31",
     "title": "用 AI 寫程式你得懂的 CI/CD？新手一支影片看懂 (自動化軟體工廠指南)",
     "shortTitle": "新手看懂 CI/CD 自動化工廠",
     "category": "版本控管",
@@ -2322,7 +2392,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-antigravity-fx3u-twin",
-    "labNumber": "31",
+    "labNumber": "32",
     "title": "從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生",
     "shortTitle": "Antigravity 實戰：FX3U 監控 → 機丙二 → 3D 數位孿生",
     "category": "專案",
@@ -2391,7 +2461,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-3d-twin-webview2",
-    "labNumber": "32",
+    "labNumber": "33",
     "title": "機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2)",
     "shortTitle": "機丙二 3D 數位孿生模擬器 (WebView2)",
     "category": "專案",
@@ -2457,7 +2527,7 @@ window.INITIAL_VIBE_DATA = [
   },
   {
     "id": "vibe-plc-3d-controller",
-    "labNumber": "33",
+    "labNumber": "34",
     "title": "三菱 PLC 輸出/輸入監控控制器 (實體 PLC + 3D 數位孿生)",
     "shortTitle": "三菱 PLC I/O 監控控制器 + 3D 數位孿生",
     "category": "專案",

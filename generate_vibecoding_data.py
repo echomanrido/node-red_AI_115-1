@@ -3126,6 +3126,91 @@ unit_plc_3d_controller = {
     ]
 }
 
+
+# 其他新單元 7：吳恩達 vs Diyi Yang：AI 寫的程式還需要人看嗎？
+unit_andrew_ng_code_review = {
+    "id": "vibe-andrew-ng-code-review",
+    "labNumber": "28",
+    "title": "吳恩達：AI 寫的程式他早就不逐行看，卻也承認資料被刪、網站留後門——史丹佛教授 Diyi Yang 當場反對",
+    "shortTitle": "吳恩達 vs Diyi Yang：AI 寫的程式還需要人看嗎？",
+    "category": "其他",
+    "subCategory": "AI Agent 基礎架構",
+    "date": "2026-12-03",
+    "summary": "史丹佛 CS329Z 課堂焦點對談：Coursera 共同創辦人吳恩達（Andrew Ng）坦言自己早已不再逐行審查 AI 生成的程式碼，主張「先鎖死 AI 碰得到的範圍，再靠自動化測試抓錯」，但高風險情境仍需人把關；而史丹佛教授 Diyi Yang 則當場反對，認為應該要求 AI 把程式寫得又短又清楚，讓人類依然審得完。本單元包含鎖死範圍圖解、雙雄觀點對照、風險決策光譜與 13:24 完整時間軸逐字稿。",
+    "flowTitle": "AI 代碼審查雙雄路線對照：範圍鎖死+測試 vs 精簡代碼人審",
+    "resultTitle": "吳恩達 vs Diyi Yang 觀點對照、風險決策光譜與時間軸逐字稿工作台",
+    "flowImage": make_svg_diagram(
+        "AI 代碼審查與安全防護雙軌決策",
+        "低風險/高產量 -> 吳恩達：沙盒鎖死範圍 + 自動化測試 | 高風險/核心系統 -> Diyi Yang：寫短寫清楚 + 嚴格人審",
+        [
+            {"num": "NG-1", "title": "鎖死邊界", "sub": "嚴格限制沙盒與資料權限", "tag": "Sandbox"},
+            {"num": "NG-2", "title": "測試抓錯", "sub": "靠自動化單元/整合測試把關", "tag": "Auto Test"},
+            {"num": "NG-3", "title": "簡陋快測", "sub": "先做簡陋版抓出真實環境地雷", "tag": "Prototype"},
+            {"num": "DY-4", "title": "又短又清楚", "sub": "控制代碼規模讓工程師審得完", "tag": "Readable"},
+            {"num": "CHK-5", "title": "風險分級", "sub": "出錯代價高者必須人類終審", "tag": "Risk Gate"}
+        ],
+        loop_label="吳恩達警語：你越不懂的題目，AI 給的答案聽起來越棒——先限制權限範圍，再依風險分級審查",
+        accent="#8b5cf6"
+    ),
+    "resultImage": "Vibe Coding/03.其他/吳恩達：AI 寫的程式他早就不逐行看.html",
+    "slideUrl": "Vibe Coding/03.其他/吳恩達：AI 寫的程式他早就不逐行看.html",
+    "objective": "1. 理解吳恩達主張「不逐行看代碼，而是靠鎖死權限範圍＋自動化測試抓錯」的前提與邊界條件。\n2. 掌握史丹佛教授 Diyi Yang 的反對論點：為何寫得又短又清楚（可讀性與 Token 控制）對人類審查至關重要。\n3. 學會評估不同風險等級的任務（原型探索 vs 資料刪除/資安後門），選擇最合適的人類把關介入點。\n4. 牢記「越不懂的領域，AI 的回答聽起來越像真的」的認知盲區警語。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 領悟自動駕駛路邊停車比喻 — 停在格子內 vs 硬轉方向盤",
+            "description": "思考在安全邊界與測試通過的前提下，人類工程師的價值應該放在「驗收框線」還是「逐行微調」。"
+        },
+        {
+            "step": "步驟 2: 瀏覽「鎖死範圍圖解」與「雙雄觀點對照」",
+            "description": "比較吳恩達（沙盒權限隔離 + 測試驅動）與 Diyi Yang（精簡模組 + 人類可審核）兩大實戰流派。"
+        },
+        {
+            "step": "步驟 3: 操作風險決策光譜 — 辨識絕對不能免審的高風險地雷",
+            "description": "針對「資料庫刪除」、「權限驗證與網站後門」等高風險操作，建立不可妥協的防禦紅線。"
+        },
+        {
+            "step": "步驟 4: 研讀 13:24 完整時間軸逐字稿與結尾四大實戰心法",
+            "description": "學習如何先用簡陋原型抓出真實 API 限制，並避開「不懂裝懂被 AI 說服」的陷阱。"
+        }
+    ],
+    "promptTemplate": "你是一位兼具吳恩達（沙盒與測試防護）與 Diyi Yang（精簡可讀代碼）思維的資深 AI 開發導師。\n請協助我檢視以下準備交給 AI Coding Agent 執行的任務：\n【任務內容】：（例如：撰寫批次清理過期資料庫紀錄的自動化腳本）\n請依序輸出：\n1. 【權限鎖死範圍（吳恩達派）】：在執行測試前，應如何在沙盒或權限上鎖死（例如唯讀帳號、Dry-Run 模式），防止發生「資料被誤刪」的災難？\n2. 【自動化驗收測試】：列出 3 個最關鍵的邊界測試案例，用來代替人工逐行看代碼。\n3. 【精簡可讀規範（Diyi Yang 派）】：應如何限制本次生成的函式長度與模組結構，好讓人類審查者能在 3 分鐘內完成關鍵安全邏輯把關？",
+    "codeSnippet": {
+        "language": "python",
+        "code": "# 吳恩達派防爆實踐：先鎖死範圍 (Dry-Run / Sandbox)，再靠測試抓錯\ndef cleanup_expired_records(db_conn, days=30, dry_run=True):\n    candidates = db_conn.query_expired(days=days)\n    if dry_run:\n        # 鎖死寫入權限，只回傳影響筆數供驗證，絕不直接 DELETE\n        return {'would_delete': len(candidates), 'sample_ids': candidates[:5]}\n    assert len(candidates) <= 1000, '異常大量刪除保護觸發！'\n    return db_conn.delete_batch(candidates)"
+    },
+    "references": [
+        {
+            "title": "吳恩達 vs Diyi Yang：AI 寫的程式他早就不逐行看 (專屬互動頁面)",
+            "url": "Vibe Coding/03.其他/吳恩達：AI 寫的程式他早就不逐行看.html",
+            "bgColor": "rgba(139, 92, 246, 0.15)",
+            "borderColor": "rgba(139, 92, 246, 0.6)",
+            "color": "#a78bfa",
+            "icon": "fa-solid fa-scale-balanced",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "YouTube 官方原片：AI 101【AI 大人說】(SURqnLop19w)",
+            "url": "https://www.youtube.com/watch?v=SURqnLop19w"
+        },
+        {
+            "title": "AI 會寫程式了，工程師還要解什麼問題？(單元 27)",
+            "url": "Vibe Coding/03.其他/AI 會寫程式了，工程師還要解什麼問題.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-shield-cat",
+            "scenario": "資料庫異動與資安權限高風險代碼把關",
+            "description": "對涉及認證、金流或資料刪除的模組，強制實施人工 Review 與自動化權限邊界鎖死。"
+        },
+        {
+            "icon": "fa-solid fa-vial-circle-check",
+            "scenario": "快速原型探索與自動化回歸測試防護",
+            "description": "在 UI 或探索性腳本開發中，利用簡陋快測與自動測試取代低效率的逐行閱讀，加速疊代驗證。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -3154,6 +3239,7 @@ vibe_labs = [
     unit_dhh_linux_ai_agent,
     unit_lecun_cs_more_important,
     unit_multi_agent_blueprint,
+    unit_andrew_ng_code_review,
     unit_20_git_kelly,
     unit_21_github_nontech,
     unit_22_cicd_gary,
