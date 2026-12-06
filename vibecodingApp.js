@@ -400,11 +400,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mainContent) mainContent.scrollTop = 0;
   }
 
-  // 安全 URL 轉換：防止未編碼的特殊字元 (如 % 未轉義為 %25) 導致伺服器報 400 Bad Request
+  // 安全 URL 轉換：防止未編碼的特殊字元 (如 % 或檔名內的 #) 導致 400/404 錯誤
   function safeUrl(url) {
     if (!url) return '';
     if (url.startsWith('http://') || url.startsWith('https://')) return url;
-    return url.replace(/%(?![0-9a-fA-F]{2})/g, '%25');
+    let safe = url.replace(/%(?![0-9a-fA-F]{2})/g, '%25');
+    // 若 # 出現在 .html 之前，代表它是檔名的一部份（如 C#），需轉義為 %23
+    safe = safe.replace(/#(?=.*\.html)/gi, '%23');
+    return safe;
   }
 
   // 渲染單元詳細內容 (支援 Google 5-Day 子模組分頁導覽列)

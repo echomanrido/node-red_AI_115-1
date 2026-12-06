@@ -3233,8 +3233,8 @@ unit_mechatronics_freecad_twin = {
         loop_label="用程式代碼生成 3D 機構 (CAD-as-Code)：免去手動拉圖，用 Python 讓 AI 精準建造工業模型",
         accent="#06b6d4"
     ),
-    "resultImage": "Vibe Coding/06.專題/機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生.html",
-    "slideUrl": "Vibe Coding/06.專題/機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生.html",
+    "resultImage": "Vibe Coding/06.專題/mechatronics-freecad-csharp-twin.html",
+    "slideUrl": "Vibe Coding/06.專題/mechatronics-freecad-csharp-twin.html",
     "objective": "1. 徹底理解機電整合丙級第二題「姿勢判別與換向機構」的機械動作原理、氣壓缸組件與感測器佈局。\n2. 掌握「CAD-as-Code」思維：使用 FreeCAD Python API 透過程式碼參數化建立 3D 機構模型。\n3. 學會對照 SFC（順序功能圖）驗證 PLC 輸入 X0–X17 與輸出 Y0–Y17 的動作連鎖邏輯。\n4. 了解如何將 3D 模型與模擬結果整合至 C# WinForms (WebView2)，打造與實體三菱 FX3U 同步的數位孿生。",
     "tutorialSteps": [
         {
@@ -3262,7 +3262,7 @@ unit_mechatronics_freecad_twin = {
     "references": [
         {
             "title": "機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生 (專屬教學頁)",
-            "url": "Vibe Coding/06.專題/機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生.html",
+            "url": "Vibe Coding/06.專題/mechatronics-freecad-csharp-twin.html",
             "bgColor": "rgba(6, 182, 212, 0.15)",
             "borderColor": "rgba(6, 182, 212, 0.6)",
             "color": "#22d3ee",
