@@ -3208,6 +3208,90 @@ unit_dent_learn_coding_ai = {
     ]
 }
 
+
+# 專案分類單元 4：機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生
+unit_mechatronics_freecad_twin = {
+    "id": "vibe-mechatronics-freecad-twin",
+    "labNumber": "35",
+    "title": "機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生",
+    "shortTitle": "機丙二：機構原理、FreeCAD 3D 建構到 C# 數位孿生",
+    "category": "專案",
+    "subCategory": "機丙二 3D 模擬",
+    "date": "2026-12-07",
+    "summary": "完整解析勞動部機電整合丙級第二題（姿勢判別與換向機構）從 0 到 1 的數位孿生開發全流程！運用 FreeCAD Python 腳本參數化建構「垂直滑台翻料夾爪＋迴轉真空吸盤」3D 機構模型，結合網頁端即時 3D 模擬驗證 X0–X17 / Y0–Y17 與 SFC 動作流程，最後匯出 3D 模型並整合進 C# WinForms (WebView2) 串接實體三菱 FX3U PLC，實現雙向同步的工業級數位孿生。",
+    "flowTitle": "機丙二全棧建構流：機構原理 -> FreeCAD Python 3D -> Web 模擬 -> C# 數位孿生",
+    "resultTitle": "機構配置、FreeCAD Python 參數化腳本與 Antigravity 模擬成果工作台",
+    "flowImage": make_svg_diagram(
+        "FreeCAD 3D 建構到 C# 數位孿生全流程",
+        "機構原理與 I/O -> FreeCAD Python 參數化建模 -> Web SFC 即時模擬 -> 匯出整合 C# WebView2",
+        [
+            {"num": "CAD-1", "title": "機構與 I/O", "sub": "垂直翻料夾爪＋迴轉吸盤", "tag": "Mechatronics"},
+            {"num": "CAD-2", "title": "FreeCAD 腳本", "sub": "Python 參數化生成 3D 部件", "tag": "FreeCAD API"},
+            {"num": "CAD-3", "title": "SFC 模擬", "sub": "驗證 X0~X17 與 Y0~Y17 順序", "tag": "SFC / I/O"},
+            {"num": "CAD-4", "title": "C# 數位孿生", "sub": "WebView2 串接實體 FX3U", "tag": "Digital Twin"}
+        ],
+        loop_label="用程式代碼生成 3D 機構 (CAD-as-Code)：免去手動拉圖，用 Python 讓 AI 精準建造工業模型",
+        accent="#06b6d4"
+    ),
+    "resultImage": "Vibe Coding/06.專題/機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生.html",
+    "slideUrl": "Vibe Coding/06.專題/機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生.html",
+    "objective": "1. 徹底理解機電整合丙級第二題「姿勢判別與換向機構」的機械動作原理、氣壓缸組件與感測器佈局。\n2. 掌握「CAD-as-Code」思維：使用 FreeCAD Python API 透過程式碼參數化建立 3D 機構模型。\n3. 學會對照 SFC（順序功能圖）驗證 PLC 輸入 X0–X17 與輸出 Y0–Y17 的動作連鎖邏輯。\n4. 了解如何將 3D 模型與模擬結果整合至 C# WinForms (WebView2)，打造與實體三菱 FX3U 同步的數位孿生。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 導讀與系統全景 — 掌握機丙二機構與數位孿生架構",
+            "description": "了解垂直滑台翻料夾爪、迴轉真空吸盤與感測器如何構成姿勢判別與換向站。"
+        },
+        {
+            "step": "步驟 2: 盤點機構與 I/O — 對照 X0–X17 感測器與 Y0–Y17 致動器點位",
+            "description": "確認每個氣壓缸極限開關、真空壓力開關與電磁閥在三菱 FX3U 上的位址分配。"
+        },
+        {
+            "step": "步驟 3: 撰寫 FreeCAD Python 3D 腳本 — 用代碼參數化建構機構",
+            "description": "學習 FreeCAD Part / Draft API，透過 AI 生成可調整尺寸的 3D 零件與組裝座標系，並實時執行模擬。"
+        },
+        {
+            "step": "步驟 4: 檢視 Antigravity 開發歷程與 C# 數位孿生整合驗證",
+            "description": "追蹤從 FreeCAD 模擬驗證到匯出 GLTF/Three.js 整合進 C# WinForms WebView2 的完整實測紀錄。"
+        }
+    ],
+    "promptTemplate": "你是一位精通 FreeCAD Python API 與機電整合機構設計的資深 CAD/自動化工程師。\n請協助我以「CAD-as-Code」方式撰寫 FreeCAD Python 腳本，建立機電整合丙級第二題的 3D 機構組件：\n1. 請定義一個參數化幾何字典（如底座長寬高、垂直滑台行程、迴轉手臂半徑、真空吸盤直徑）。\n2. 使用 `Part.makeBox`、`Part.makeCylinder` 與位置矩陣 (`App.Placement`) 建構「底座平台」、「垂直翻料夾爪」與「迴轉吸盤臂」三個獨立群組，方便後續轉為數位孿生可動關節。\n3. 加上可直接匯出為 `.gltf` / `.obj` 供 Three.js 載入的匯出程式碼。",
+    "codeSnippet": {
+        "language": "python",
+        "code": "# FreeCAD Python 參數化建構機丙二機構骨架範例\nimport FreeCAD as App\nimport Part\n\ndoc = App.newDocument('Mechatronics_Station2')\nbase = doc.addObject('Part::Feature', 'StationBase')\nbase.Shape = Part.makeBox(400, 260, 20)\n\n# 迴轉手臂中心軸 (對應 Y 軸旋轉關節)\npivot = doc.addObject('Part::Feature', 'RotaryArm')\npivot.Shape = Part.makeCylinder(15, 120)\npivot.Placement = App.Placement(App.Vector(200, 130, 20), App.Rotation())\ndoc.recompute()"
+    },
+    "references": [
+        {
+            "title": "機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生 (專屬教學頁)",
+            "url": "Vibe Coding/06.專題/機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生.html",
+            "bgColor": "rgba(6, 182, 212, 0.15)",
+            "borderColor": "rgba(6, 182, 212, 0.6)",
+            "color": "#22d3ee",
+            "icon": "fa-solid fa-cubes",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2) (單元 33)",
+            "url": "Vibe Coding/06.專題/機丙二_3D模擬/3d_three_js_c_webview2.html"
+        },
+        {
+            "title": "從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生 (單元 32)",
+            "url": "Vibe Coding/06.專題/從頭到尾一步一步：用 Antigravity 打造三菱 FX3U 監控 → 機丙第二題 → 3D 數位孿生.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-code",
+            "scenario": "CAD-as-Code 參數化 3D 模型快速生成",
+            "description": "不必手動在傳統 CAD 軟體拉線擠出，透過 AI 產出 FreeCAD Python 腳本即可瞬間生成可微調的 3D 機構模型。"
+        },
+        {
+            "icon": "fa-solid fa-industry",
+            "scenario": "技能檢定機構教學與虛實整合驗證",
+            "description": "結合機構原理、SFC 控制順序與 C# 數位孿生，大幅降低機電整合乙/丙級實習機台損耗與學習門檻。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -3242,7 +3326,8 @@ vibe_labs = [
     unit_22_cicd_gary,
     unit_antigravity_fx3u_twin,
     unit_3d_twin_webview2,
-    unit_plc_3d_controller
+    unit_plc_3d_controller,
+    unit_mechatronics_freecad_twin
 ]
 
 # 自動依序重新編號所有單元 labNumber，確保 01, 02, 03 ... 完全連續且零填充
