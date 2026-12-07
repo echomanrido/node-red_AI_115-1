@@ -2657,5 +2657,75 @@ window.INITIAL_VIBE_DATA = [
         "description": "結合機構原理、SFC 控制順序與 C# 數位孿生，大幅降低機電整合乙/丙級實習機台損耗與學習門檻。"
       }
     ]
+  },
+  {
+    "id": "vibe-antigravity-blender-csharp-twin",
+    "labNumber": "36",
+    "title": "從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生",
+    "shortTitle": "Antigravity → Blender CLI → C# 數位孿生",
+    "category": "專案",
+    "subCategory": "機丙二 3D 模擬",
+    "date": "2026-12-07",
+    "summary": "完整實戰「Antigravity → Blender 5.3 CLI (bpy/bmesh) → C# WinForms + WebView2 (Three.js) → 三菱 FX3U PLC」的機電整合丙級第二題 PC-Based 數位孿生方案！深入比較為何捨棄 MCP 改採 blender -b --python 無頭腳本以確保座標與版控穩定，並逐行拆解 01~09 機構部件、皮帶保平角度抵銷公式、280 格動畫、FX3U Serial Port 封包手算與內建互動式 3D 模擬控制台。",
+    "flowTitle": "Antigravity 驅動 Blender CLI 到 C# FX3U 數位孿生架構",
+    "resultTitle": "機丙二數位孿生全攻略互動教材與 3D 模擬工作台",
+    "flowImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzBiMTUyMiAwJSwgIzBkMjIyOSAxMDAlKTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgU2Vnb2UgVUksIE5vdG8gU2FucyBUQywgc2Fucy1zZXJpZjsiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkQmFyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0ZjQ2ZTUiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI2IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAgNSBMIDAgOSB6IiBmaWxsPSIjNGY0NmU1Ii8+CiAgICA8L21hcmtlcj4KICAgIDxmaWx0ZXIgaWQ9ImNhcmRHbG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTSAzMCAwIEwgMCAwIDAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPC9wYXR0ZXJuPgogIDxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgogIDxyZWN0IHg9IjI1IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iMjgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dyYWRCYXIpIi8+CiAgPHRleHQgeD0iMzgiIHk9IjQyIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QW50aWdyYXZpdHkg4oaSIEJsZW5kZXIgQ0xJIOKGkiBDIyDmlbjkvY3lrb/nlJ88L3RleHQ+CiAgPHRleHQgeD0iMzgiIHk9IjYwIiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjExIj5DTEkg54Sh6aCt6IWz5pys5bu65qihIC0mZ3Q7IC5nbGIg5qmf5qeL5Yyv5Ye6IC0mZ3Q7IEMjIFdpbkZvcm1zICsgV2ViVmlldzIgLSZndDsgRlgzVSBTZXJpYWwgUG9ydCDlr6bmqZ/lkIzmraU8L3RleHQ+CiAgPHJlY3QgeD0iMjUiIHk9IjgwIiB3aWR0aD0iNjcwIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wOCkiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjMzIiB5PSIxMTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iMzMiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzRmNDZlNSIvPgogICAgPGNpcmNsZSBjeD0iNTUiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iIzRmNDZlNSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1NSIgeT0iMTQwIiBmaWxsPSIjNGY0NmU1IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0xJLTE8L3RleHQ+CiAgICA8cmVjdCB4PSIxMzUiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iMTU2IiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DTEkgdnMgTUNQPC90ZXh0PgogICAgPHRleHQgeD0iNDUiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPkFudGlncmF2aXR5IENMSTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1IiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij5ibGVuZGVyIC1iIC0tcDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1IiB5PSIyMDAiIGZpbGw9IiM2NDc0OGIiIGZvbnQtc2l6ZT0iOC41Ij55dGhvbiDnhKHpoK3ln7fooYw8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gMTg2IDE2MCBMIDE5OCAxNjAiIHN0cm9rZT0iIzRmNDZlNSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzRmNDZlNSIvPgogICAgPGNpcmNsZSBjeD0iMjIzIiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiM0ZjQ2ZTUiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMjIzIiB5PSIxNDAiIGZpbGw9IiM0ZjQ2ZTUiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DQUQtMjwvdGV4dD4KICAgIDxyZWN0IHg9IjMwMyIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSIzMjQiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmJweSAvIC5nbGI8L3RleHQ+CiAgICA8dGV4dCB4PSIyMTMiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPkJsZW5kZXIg5qmf5qeLPC90ZXh0PgogICAgPHRleHQgeD0iMjEzIiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij4wMX4wOSDpg6jku7boiIfkv53lubPmirXpirflhaw8L3RleHQ+CiAgICA8dGV4dCB4PSIyMTMiIHk9IjIwMCIgZmlsbD0iIzY0NzQ4YiIgZm9udC1zaXplPSI4LjUiPuW8jzwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSAzNTQgMTYwIEwgMzY2IDE2MCIgc3Ryb2tlPSIjNGY0NmU1IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjM2OSIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjM2OSIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjNGY0NmU1Ii8+CiAgICA8Y2lyY2xlIGN4PSIzOTEiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iIzRmNDZlNSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSIzOTEiIHk9IjE0MCIgZmlsbD0iIzRmNDZlNSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBMQy0zPC90ZXh0PgogICAgPHJlY3QgeD0iNDcxIiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjQ5MiIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2VyaWFsIFBvcnQ8L3RleHQ+CiAgICA8dGV4dCB4PSIzODEiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPkMjIEZYM1Ug5Y2U5a6aPC90ZXh0PgogICAgPHRleHQgeD0iMzgxIiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij45NjAwLTctRS0xIOWwgeWMheaJizwvdGV4dD4KICAgIDx0ZXh0IHg9IjM4MSIgeT0iMjAwIiBmaWxsPSIjNjQ3NDhiIiBmb250LXNpemU9IjguNSI+566X6IiHIFNGQzwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA1MjIgMTYwIEwgNTM0IDE2MCIgc3Ryb2tlPSIjNGY0NmU1IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjUzNyIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjUzNyIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjNGY0NmU1Ii8+CiAgICA8Y2lyY2xlIGN4PSI1NTkiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iIzRmNDZlNSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1NTkiIHk9IjE0MCIgZmlsbD0iIzRmNDZlNSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNJTS00PC90ZXh0PgogICAgPHJlY3QgeD0iNjM5IiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjY2MCIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RGlnaXRhbCBUd2luPC90ZXh0PgogICAgPHRleHQgeD0iNTQ5IiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj4zRCDmlbjkvY3lrb/nlJ88L3RleHQ+CiAgICA8dGV4dCB4PSI1NDkiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPldlYlZpZXcyICsgVGhyPC90ZXh0PgogICAgPHRleHQgeD0iNTQ5IiB5PSIyMDAiIGZpbGw9IiM2NDc0OGIiIGZvbnQtc2l6ZT0iOC41Ij5lZS5qcyDkupLli5Xlj7A8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gNjEyIDIxOCBDIDYxMiAyNjUsIDEwOCAyNjUsIDEwOCAyMTgiIHN0cm9rZT0iIzRmNDZlNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzNjAiIHk9IjI2MCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjUwMCI+5LiN6ZyA5a+m6auU5qmf5Y+w5Lmf6IO96amX6K2JIFNGQyDpoIbluo/mjqfliLbvvJrnqIvlvI/ljJblu7rmqKEgKyDpgJroqIrljZTlrpogKyAzRCDljbPmmYLlkIzmraU8L3RleHQ+Cjwvc3ZnPg==",
+    "resultImage": "Vibe Coding/06.專題/從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生.html",
+    "slideUrl": "Vibe Coding/06.專題/從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生.html",
+    "objective": "1. 理解為何在精確工業建模場景捨棄 Blender MCP，改以 Antigravity 呼叫 `blender -b --python` 無頭 CLI 腳本確保座標精度與 Git 版控穩定。\n2. 掌握 Blender 5.3 (`bpy` / `bmesh`) 建構機丙二 01~09 機構、皮帶保平角度抵銷公式與 `.glb` 模型匯出流程。\n3. 學會 C# WinForms 透過 Serial Port (9600, 7, E, 1) 與三菱 FX3U 通訊之封包手算及 SFC 順序控制邏輯。\n4. 操作內建的 Three.js 互動式 3D 數位孿生 & FX3U PLC 模擬控制台驗證完整機構動作。",
+    "tutorialSteps": [
+      {
+        "step": "步驟 1: CLI 無頭建模 vs MCP — 建立可重現的 3D 建模工作流",
+        "description": "比較 Blender CLI (`blender -b --python`) 與 MCP 在座標精準度、自動化回歸與 Git 版控上的關鍵差異。"
+      },
+      {
+        "step": "步驟 2: Blender 5.3 機構拆解與 sim_panel.py 逐行解析",
+        "description": "掌握 01~09 機構部件結構、280 格動畫設計與皮帶保平角度抵銷數學公式，並產出輕量化 `.glb` 資產。"
+      },
+      {
+        "step": "步驟 3: C# WinForms + 三菱 FX3U Serial Port 封包與 SFC 邏輯",
+        "description": "深入解析 9600-7-E-1 序列通訊協定封包結構、CheckSum 驗證與 WebView2 雙向橋接架構。"
+      },
+      {
+        "step": "步驟 4: 互動式 3D 數位孿生 & FX3U PLC 模擬控制台實測",
+        "description": "在網頁內建的 Three.js 3D 模擬控制台即時觸發 X/Y 接點與循環測試，驗證整套機丙二動作流程。"
+      }
+    ],
+    "promptTemplate": "請透過 Antigravity 執行無頭 Blender CLI 腳本 (`blender -b --python build_station2.py`)，建立機電整合丙級第二題的 3D 機構模型並匯出 `.glb`：\n1. 使用 `bpy` 與 `bmesh` 依序建立 01~09 機構層級（底座、垂直滑台、翻料夾爪、迴轉吸盤臂與工件）。\n2. 在旋轉關節處加入皮帶保平角度抵銷邏輯，確保夾爪/吸盤姿態隨臂旋轉時保持水平。\n3. 設定 280 格關鍵影格動畫測試，並以 `bpy.ops.export_scene.gltf` 匯出供 C# WebView2 (Three.js) 載入。",
+    "codeSnippet": {
+      "language": "bash",
+      "code": "# 透過 Antigravity 呼叫 Blender 5.3 CLI 無頭執行建模腳本並匯出 GLB\nblender -b --python sim_panel.py -- --export-glb ./station2.glb"
+    },
+    "references": [
+      {
+        "title": "從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生 (專屬教學與 3D 模擬頁)",
+        "url": "Vibe Coding/06.專題/從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生.html",
+        "bgColor": "rgba(79, 70, 229, 0.15)",
+        "borderColor": "rgba(79, 70, 229, 0.6)",
+        "color": "#818cf8",
+        "icon": "fa-solid fa-cube",
+        "badge": "本單元專題"
+      },
+      {
+        "title": "機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生 (單元 35)",
+        "url": "Vibe Coding/06.專題/mechatronics-freecad-csharp-twin.html"
+      },
+      {
+        "title": "機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2) (單元 33)",
+        "url": "Vibe Coding/06.專題/機丙二_3D模擬/3d_three_js_c_webview2.html"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-terminal",
+        "scenario": "AI CLI 自動化工業 3D 資產管線",
+        "description": "以可版控的 Python 腳本取代滑鼠手動建模，讓 Antigravity 能精準調整機構尺寸並一鍵重產 `.glb` 模型。"
+      },
+      {
+        "icon": "fa-solid fa-vr-cardboard",
+        "scenario": "C# PC-Based 虛實整合教學與離線除錯",
+        "description": "透過 WebView2 + Three.js 結合三菱 FX3U Serial Port 通訊，在無實體氣壓機台下完成 SFC 邏輯驗證。"
+      }
+    ]
   }
 ];

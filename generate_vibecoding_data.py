@@ -3292,6 +3292,89 @@ unit_mechatronics_freecad_twin = {
     ]
 }
 
+# 專案分類單元 5：從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生
+unit_antigravity_blender_csharp_twin = {
+    "id": "vibe-antigravity-blender-csharp-twin",
+    "labNumber": "36",
+    "title": "從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生",
+    "shortTitle": "Antigravity → Blender CLI → C# 數位孿生",
+    "category": "專案",
+    "subCategory": "機丙二 3D 模擬",
+    "date": "2026-12-07",
+    "summary": "完整實戰「Antigravity → Blender 5.3 CLI (bpy/bmesh) → C# WinForms + WebView2 (Three.js) → 三菱 FX3U PLC」的機電整合丙級第二題 PC-Based 數位孿生方案！深入比較為何捨棄 MCP 改採 blender -b --python 無頭腳本以確保座標與版控穩定，並逐行拆解 01~09 機構部件、皮帶保平角度抵銷公式、280 格動畫、FX3U Serial Port 封包手算與內建互動式 3D 模擬控制台。",
+    "flowTitle": "Antigravity 驅動 Blender CLI 到 C# FX3U 數位孿生架構",
+    "resultTitle": "機丙二數位孿生全攻略互動教材與 3D 模擬工作台",
+    "flowImage": make_svg_diagram(
+        "Antigravity → Blender CLI → C# 數位孿生",
+        "CLI 無頭腳本建模 -> .glb 機構匯出 -> C# WinForms + WebView2 -> FX3U Serial Port 實機同步",
+        [
+            {"num": "CLI-1", "title": "Antigravity CLI", "sub": "blender -b --python 無頭執行", "tag": "CLI vs MCP"},
+            {"num": "CAD-2", "title": "Blender 機構", "sub": "01~09 部件與保平抵銷公式", "tag": "bpy / .glb"},
+            {"num": "PLC-3", "title": "C# FX3U 協定", "sub": "9600-7-E-1 封包手算與 SFC", "tag": "Serial Port"},
+            {"num": "SIM-4", "title": "3D 數位孿生", "sub": "WebView2 + Three.js 互動台", "tag": "Digital Twin"}
+        ],
+        loop_label="不需實體機台也能驗證 SFC 順序控制：程式化建模 + 通訊協定 + 3D 即時同步",
+        accent="#4f46e5"
+    ),
+    "resultImage": "Vibe Coding/06.專題/從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生.html",
+    "slideUrl": "Vibe Coding/06.專題/從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生.html",
+    "objective": "1. 理解為何在精確工業建模場景捨棄 Blender MCP，改以 Antigravity 呼叫 `blender -b --python` 無頭 CLI 腳本確保座標精度與 Git 版控穩定。\n2. 掌握 Blender 5.3 (`bpy` / `bmesh`) 建構機丙二 01~09 機構、皮帶保平角度抵銷公式與 `.glb` 模型匯出流程。\n3. 學會 C# WinForms 透過 Serial Port (9600, 7, E, 1) 與三菱 FX3U 通訊之封包手算及 SFC 順序控制邏輯。\n4. 操作內建的 Three.js 互動式 3D 數位孿生 & FX3U PLC 模擬控制台驗證完整機構動作。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: CLI 無頭建模 vs MCP — 建立可重現的 3D 建模工作流",
+            "description": "比較 Blender CLI (`blender -b --python`) 與 MCP 在座標精準度、自動化回歸與 Git 版控上的關鍵差異。"
+        },
+        {
+            "step": "步驟 2: Blender 5.3 機構拆解與 sim_panel.py 逐行解析",
+            "description": "掌握 01~09 機構部件結構、280 格動畫設計與皮帶保平角度抵銷數學公式，並產出輕量化 `.glb` 資產。"
+        },
+        {
+            "step": "步驟 3: C# WinForms + 三菱 FX3U Serial Port 封包與 SFC 邏輯",
+            "description": "深入解析 9600-7-E-1 序列通訊協定封包結構、CheckSum 驗證與 WebView2 雙向橋接架構。"
+        },
+        {
+            "step": "步驟 4: 互動式 3D 數位孿生 & FX3U PLC 模擬控制台實測",
+            "description": "在網頁內建的 Three.js 3D 模擬控制台即時觸發 X/Y 接點與循環測試，驗證整套機丙二動作流程。"
+        }
+    ],
+    "promptTemplate": "請透過 Antigravity 執行無頭 Blender CLI 腳本 (`blender -b --python build_station2.py`)，建立機電整合丙級第二題的 3D 機構模型並匯出 `.glb`：\n1. 使用 `bpy` 與 `bmesh` 依序建立 01~09 機構層級（底座、垂直滑台、翻料夾爪、迴轉吸盤臂與工件）。\n2. 在旋轉關節處加入皮帶保平角度抵銷邏輯，確保夾爪/吸盤姿態隨臂旋轉時保持水平。\n3. 設定 280 格關鍵影格動畫測試，並以 `bpy.ops.export_scene.gltf` 匯出供 C# WebView2 (Three.js) 載入。",
+    "codeSnippet": {
+        "language": "bash",
+        "code": "# 透過 Antigravity 呼叫 Blender 5.3 CLI 無頭執行建模腳本並匯出 GLB\nblender -b --python sim_panel.py -- --export-glb ./station2.glb"
+    },
+    "references": [
+        {
+            "title": "從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生 (專屬教學與 3D 模擬頁)",
+            "url": "Vibe Coding/06.專題/從 Antigravity 呼叫 Blender 建模到 C# PC-Based 數位孿生.html",
+            "bgColor": "rgba(79, 70, 229, 0.15)",
+            "borderColor": "rgba(79, 70, 229, 0.6)",
+            "color": "#818cf8",
+            "icon": "fa-solid fa-cube",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "機電整合丙級第二題：從機構原理、FreeCAD 3D 建構到 C# 數位孿生 (單元 35)",
+            "url": "Vibe Coding/06.專題/mechatronics-freecad-csharp-twin.html"
+        },
+        {
+            "title": "機電整合丙級 3D 數位孿生模擬器 (Three.js + C# WebView2) (單元 33)",
+            "url": "Vibe Coding/06.專題/機丙二_3D模擬/3d_three_js_c_webview2.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-terminal",
+            "scenario": "AI CLI 自動化工業 3D 資產管線",
+            "description": "以可版控的 Python 腳本取代滑鼠手動建模，讓 Antigravity 能精準調整機構尺寸並一鍵重產 `.glb` 模型。"
+        },
+        {
+            "icon": "fa-solid fa-vr-cardboard",
+            "scenario": "C# PC-Based 虛實整合教學與離線除錯",
+            "description": "透過 WebView2 + Three.js 結合三菱 FX3U Serial Port 通訊，在無實體氣壓機台下完成 SFC 邏輯驗證。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -3327,7 +3410,8 @@ vibe_labs = [
     unit_antigravity_fx3u_twin,
     unit_3d_twin_webview2,
     unit_plc_3d_controller,
-    unit_mechatronics_freecad_twin
+    unit_mechatronics_freecad_twin,
+    unit_antigravity_blender_csharp_twin
 ]
 
 # 自動依序重新編號所有單元 labNumber，確保 01, 02, 03 ... 完全連續且零填充
