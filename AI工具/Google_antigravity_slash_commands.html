@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity 斜線指令（Slash Commands）完全互動教學指南</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    svg text {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .svg-node:hover {
+      filter: drop-shadow(0 6px 12px rgba(79, 70, 229, 0.22));
+    }
+    .svg-node.active-node rect.node-bg {
+      stroke-width: 3px;
+      filter: drop-shadow(0 6px 14px rgba(79, 70, 229, 0.28));
+    }
+    .highlight-pulse {
+      animation: cardPulse 1.4s ease-out;
+    }
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+    .cmd-pill {
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
+    <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">已複製到剪貼簿</span>
+  </div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 text-slate-900 hover:text-indigo-600 transition-colors">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-extrabold text-white shadow-sm">/</span>
+        <span class="text-sm font-bold tracking-tight sm:text-base">Google Antigravity 斜線指令教學</span>
+      </a>
+      <nav class="hidden items-center gap-1 md:flex" aria-label="主導覽">
+        <a href="#featured" class="rounded-lg px-3 py-1.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors">精選 7 大指令</a>
+        <a href="#decision" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">決策器與流程圖</a>
+        <a href="#comparison" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">多代理對比</a>
+        <a href="#catalog" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">完整 31 指令總覽</a>
+        <a href="#recipes" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">組合技與快捷鍵</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../aitools.html" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          回 AI 工具箱
+        </a>
+        <a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700 transition-colors">
+          官方文件 ↗
+        </a>
+        <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 md:hidden" aria-label="開啟選單">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-1.5">
+        <a href="#featured" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-semibold text-indigo-700 bg-indigo-50">精選 7 大指令</a>
+        <a href="#decision" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">決策器與流程圖</a>
+        <a href="#comparison" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">多代理對比</a>
+        <a href="#catalog" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">完整 31 指令總覽</a>
+        <a href="#recipes" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">組合技與快捷鍵</a>
+        <a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer" class="rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50">前往官方文件 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+
+    <!-- Top Reading Guide & Hero -->
+    <section class="mb-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-lg sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-indigo-500/25 px-3 py-1 text-indigo-200 ring-1 ring-indigo-400/30">Google Antigravity Docs 導讀</span>
+        <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-emerald-200 ring-1 ring-emerald-400/30">7 大精選指令深度解析</span>
+        <span class="rounded-full bg-sky-500/20 px-3 py-1 text-sky-200 ring-1 ring-sky-400/30">全站 7 分類・31 個指令</span>
+      </div>
+      <h1 class="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
+        Google Antigravity 斜線指令（Slash Commands）實戰教學
+      </h1>
+      <div class="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-3.5 py-2.5 text-xs sm:text-sm">
+        <span class="font-bold text-indigo-200">官方原文來源：</span>
+        <a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-amber-200 underline decoration-amber-200/60 underline-offset-4 hover:text-white break-all">https://antigravity.google/docs/slash-commands/ ↗</a>
+        <button type="button" class="copy-btn ml-auto rounded-md bg-white/15 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/25 transition-colors" data-copy="https://antigravity.google/docs/slash-commands/">複製連結</button>
+      </div>
+      <div class="mt-4 rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-300">一句話說明</p>
+        <p class="mt-1 text-sm leading-relaxed text-slate-100 sm:text-base">
+          在 Antigravity App、CLI 或 IDE 擴充功能的輸入框按下 <code class="rounded bg-white/20 px-1.5 py-0.5 font-mono text-amber-200">/</code>，即可喚出快捷工作流選單——不用每次寫落落長的提示詞，一鍵切換 AI 代理人的<strong>需求訪談、架構規劃、自主執行、深度推理與多代理團隊協作</strong>。
+        </p>
+      </div>
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+          <div class="text-xs font-semibold text-indigo-300">適用介面（Available on）</div>
+          <div class="mt-1 text-sm font-medium text-white">Antigravity App、Antigravity CLI、IDE 擴充功能（VS Code / Visual Studio / Eclipse / JetBrains 等）與獨立 Antigravity IDE</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+          <div class="text-xs font-semibold text-emerald-300">本頁閱讀路線</div>
+          <div class="mt-1 text-sm font-medium text-white">① 先掌握最上方<strong>精選 7 大核心指令</strong> → ② 用決策器與流程圖選對模式 → ③ 檢索全站 31 個指令與組合技</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+          <div class="text-xs font-semibold text-amber-300">方案權限提醒</div>
+          <div class="mt-1 text-sm font-medium text-white">多數指令皆為全方案可用；僅 <code class="text-amber-200">/boost</code> 與 <code class="text-amber-200">/teamwork</code> 限定<strong>付費方案（Paid plans）</strong>使用。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1 (TOP PRIORITY): 精選 7 大指令 (EXACT IMAGE ORDER) -->
+    <!-- ========================================================= -->
+    <section id="featured" class="mb-14 scroll-mt-20">
+      <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">
+            ★ 精選（Featured）置頂核心
+          </span>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            精選 7 大斜線指令詳細教學
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">
+            依照官方側邊欄「精選」順序排列：點擊下方任一指令可快速定位到詳細解析卡片，每張卡片皆含生活化比喻、運作機制、適用情境與可一鍵複製的官方範例。
+          </p>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <button id="btn-expand-all" type="button" class="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">全部展開</button>
+          <button id="btn-collapse-all" type="button" class="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">全部收合</button>
+        </div>
+      </div>
+
+      <!-- Featured Quick-Jump Menu (Mirrors User Screenshot Exactly) -->
+      <div class="mb-8 rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <span class="text-xs font-bold tracking-wider text-slate-500">精選指令快速導覽（對應官方精選清單）</span>
+          <span class="text-xs text-slate-400">點擊直接跳轉至詳細介紹</span>
+        </div>
+        <div id="featured-quick-bar" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Detailed Cards for All 7 Featured Commands -->
+      <div id="featured-cards-container" class="space-y-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: 互動決策器 + 雙向連動 SVG 流程架構圖              -->
+    <!-- ========================================================= -->
+    <section id="decision" class="mb-14 scroll-mt-20">
+      <div class="mb-5">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+          互動導航與視覺化架構
+        </span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          我現在該下哪個指令？互動選用決策器與開發流程圖
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+          點選左側「你目前遇到的任務情境」或直接點擊右側「SVG 流程圖節點」，兩側將雙向連動高亮，並即時顯示推薦指令、原因與可直接複製套用的起手式。
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Left: Scenario Buttons -->
+        <div class="lg:col-span-5 flex flex-col gap-2.5" id="scenario-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Right: Interactive SVG + Live Recommendation Panel -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">雙向連動 SVG：Antigravity 任務分流與協作架構（文字可直接選取）</span>
+              <span class="text-[11px] text-indigo-600 font-medium">點擊節點切換詳解</span>
+            </div>
+            <div class="overflow-x-auto">
+              <svg id="architecture-svg" viewBox="0 0 680 330" class="w-full h-auto min-w-[540px]" role="img" aria-label="Antigravity 斜線指令流程架構圖">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+                  </marker>
+                </defs>
+
+                <!-- Background Lanes -->
+                <rect x="8" y="8" width="188" height="314" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <text x="102" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">① 建置前對齊與規劃</text>
+
+                <rect x="210" y="8" width="278" height="314" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-dasharray="4 3" />
+                <text x="349" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">② 依難度與規模委派執行</text>
+
+                <rect x="502" y="8" width="170" height="314" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-dasharray="4 3" />
+                <text x="587" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">③ 驗證、排程與維護</text>
+
+                <!-- Connecting Arrows -->
+                <path d="M 102 122 L 102 152" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+                <path d="M 180 198 C 200 198, 200 78, 224 78" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+                <path d="M 180 198 C 200 198, 200 134, 224 134" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+                <path d="M 180 198 L 224 190" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+                <path d="M 180 198 C 200 198, 200 246, 224 246" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+                <path d="M 180 198 C 200 198, 200 296, 224 296" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+                <path d="M 474 165 L 516 165" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+                <!-- Node: /grill-me -->
+                <g class="svg-node" data-scenario="grill-me" transform="translate(22, 54)">
+                  <rect class="node-bg" width="160" height="66" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="2" />
+                  <text x="12" y="24" font-size="12" font-weight="700" fill="#5b21b6">/grill-me 設計訪談</text>
+                  <text x="12" y="42" font-size="10.5" fill="#475569">一次一題・附推薦答案</text>
+                  <text x="12" y="56" font-size="10" fill="#7c3aed">先讀程式庫，釐清模糊需求</text>
+                </g>
+
+                <!-- Node: /plan -->
+                <g class="svg-node" data-scenario="plan" transform="translate(22, 158)">
+                  <rect class="node-bg" width="160" height="76" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+                  <text x="12" y="24" font-size="12" font-weight="700" fill="#1d4ed8">/plan 規劃</text>
+                  <text x="12" y="42" font-size="10.5" fill="#475569">探索程式庫・產出實施計畫</text>
+                  <text x="12" y="58" font-size="10" fill="#2563eb">可留註解、核准後才改碼</text>
+                </g>
+
+                <!-- Tip badge -->
+                <g transform="translate(22, 254)">
+                  <rect width="160" height="50" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1" />
+                  <text x="80" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">黃金起手式</text>
+                  <text x="80" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">/plan /grill-me &lt;task&gt;</text>
+                </g>
+
+                <!-- Node: /goal -->
+                <g class="svg-node" data-scenario="goal" transform="translate(228, 48)">
+                  <rect class="node-bg" width="242" height="46" rx="9" fill="#ffffff" stroke="#059669" stroke-width="2" />
+                  <text x="12" y="20" font-size="12" font-weight="700" fill="#047857">/goal 目標（自主長任務）</text>
+                  <text x="12" y="36" font-size="10.5" fill="#475569">不中途停頓，驗證達成標準才收工</text>
+                </g>
+
+                <!-- Node: /boost -->
+                <g class="svg-node" data-scenario="boost" transform="translate(228, 104)">
+                  <rect class="node-bg" width="242" height="46" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+                  <text x="12" y="20" font-size="12" font-weight="700" fill="#b45309">/boost 深度推理（付費）</text>
+                  <text x="12" y="36" font-size="10.5" fill="#475569">高難度 Bug・競態條件・多輪挑戰驗證</text>
+                </g>
+
+                <!-- Node: /swarm -->
+                <g class="svg-node" data-scenario="swarm" transform="translate(228, 160)">
+                  <rect class="node-bg" width="242" height="46" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+                  <text x="12" y="20" font-size="12" font-weight="700" fill="#0369a1">/swarm Swarm 團隊</text>
+                  <text x="12" y="36" font-size="10.5" fill="#475569">具名 Worker + @verifier 共用看板協作</text>
+                </g>
+
+                <!-- Node: /teamwork -->
+                <g class="svg-node" data-scenario="teamwork" transform="translate(228, 216)">
+                  <rect class="node-bg" width="242" height="46" rx="9" fill="#ffffff" stroke="#e11d48" stroke-width="2" />
+                  <text x="12" y="20" font-size="12" font-weight="700" fill="#be123c">/teamwork 代理程式團隊（付費）</text>
+                  <text x="12" y="36" font-size="10.5" fill="#475569">跨天多里程碑・獨立目錄・四重審查閘門</text>
+                </g>
+
+                <!-- Node: /run-workflow -->
+                <g class="svg-node" data-scenario="run-workflow" transform="translate(228, 270)">
+                  <rect class="node-bg" width="242" height="44" rx="9" fill="#ffffff" stroke="#4f46e5" stroke-width="2" />
+                  <text x="12" y="19" font-size="12" font-weight="700" fill="#4338ca">/run-workflow 動態工作流程</text>
+                  <text x="12" y="35" font-size="10.5" fill="#475569">Python 腳本編排 parallel / pipeline</text>
+                </g>
+
+                <!-- Right Column: Support Commands -->
+                <g transform="translate(518, 56)">
+                  <rect width="140" height="54" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+                  <text x="10" y="21" font-size="11.5" font-weight="700" fill="#166534">/browser</text>
+                  <text x="10" y="39" font-size="10" fill="#475569">UI 自動驗證與截圖</text>
+                </g>
+                <g transform="translate(518, 122)">
+                  <rect width="140" height="54" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+                  <text x="10" y="21" font-size="11.5" font-weight="700" fill="#166534">/btw &amp; /compact</text>
+                  <text x="10" y="39" font-size="10" fill="#475569">不中斷插問・長對話瘦身</text>
+                </g>
+                <g transform="translate(518, 188)">
+                  <rect width="140" height="54" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+                  <text x="10" y="21" font-size="11.5" font-weight="700" fill="#166534">/schedule &amp; /automation</text>
+                  <text x="10" y="39" font-size="10" fill="#475569">定時喚醒・背景排程任務</text>
+                </g>
+                <g transform="translate(518, 254)">
+                  <rect width="140" height="54" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+                  <text x="10" y="21" font-size="11.5" font-weight="700" fill="#166534">/learn</text>
+                  <text x="10" y="39" font-size="10" fill="#475569">將糾正固化為 Rules/Skills</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Dynamic Recommendation Output Box -->
+          <div id="decision-detail-box" class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5 shadow-sm">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: 官方多代理協作模式完整對比表                      -->
+    <!-- ========================================================= -->
+    <section id="comparison" class="mb-14 scroll-mt-20">
+      <div class="mb-4">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+          官方核心對照表
+        </span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          Subagents vs. /boost vs. /swarm vs. /teamwork vs. /run-workflow
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+          整理自官方 <code class="cmd-pill">/boost</code>、<code class="cmd-pill">/teamwork</code> 與 <code class="cmd-pill">/run-workflow</code> 文件的決策對照表，一眼看懂五種多代理分工機制的邊界。
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <table class="min-w-[820px] w-full text-left text-sm">
+          <thead class="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th class="px-4 py-3.5 w-28">比較維度</th>
+              <th class="px-4 py-3.5">Subagents（子代理）</th>
+              <th class="px-4 py-3.5 text-amber-800 bg-amber-50/60">/boost 深度推理</th>
+              <th class="px-4 py-3.5 text-sky-800 bg-sky-50/60">/swarm 團隊</th>
+              <th class="px-4 py-3.5 text-rose-800 bg-rose-50/60">/teamwork 代理團隊</th>
+              <th class="px-4 py-3.5 text-indigo-800 bg-indigo-50/60">/run-workflow 動態流程</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="px-4 py-3.5 font-bold text-slate-900 bg-slate-50/50">最適合情境</td>
+              <td class="px-4 py-3.5">委派單一專注的支線任務（查程式庫、瀏覽器檢查、跑測試）</td>
+              <td class="px-4 py-3.5 bg-amber-50/20"><strong>難度高</strong>的問題：棘手 Bug、競態條件、演算法優化、複雜重構</td>
+              <td class="px-4 py-3.5 bg-sky-50/20"><strong>範圍廣</strong>且可乾淨拆分的任務：獨立檔案、套件或平行調查</td>
+              <td class="px-4 py-3.5 bg-rose-50/20">跨多里程碑大型專案、全儲存庫遷移、系統模擬、數學證明與深度研究</td>
+              <td class="px-4 py-3.5 bg-indigo-50/20">可預測的<strong>腳本化控制流</strong>：對多檔跑相同檢查、分階段流程或審查修復迴圈</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3.5 font-bold text-slate-900 bg-slate-50/50">協作方式</td>
+              <td class="px-4 py-3.5">背景獨立運作，完成後私下回報給發起它的主代理</td>
+              <td class="px-4 py-3.5 bg-amber-50/20">協調器執行迭代管線：實作 → 挑戰找碴 → 修復 → 重測</td>
+              <td class="px-4 py-3.5 bg-sky-50/20">協調器拆分給具名 Worker 與 Verifier，在<strong>單一共用訊息看板</strong>用 <code>@name</code> 溝通</td>
+              <td class="px-4 py-3.5 bg-rose-50/20">Sentinel 與 Project Orchestrator 依里程碑計畫調度專責角色與審查閘門</td>
+              <td class="px-4 py-3.5 bg-indigo-50/20">Python 腳本以 <code>parallel()</code> / <code>pipeline()</code> 調度，代理彼此不聊天，依 JSON Schema 回傳結果給腳本</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3.5 font-bold text-slate-900 bg-slate-50/50">啟動方式</td>
+              <td class="px-4 py-3.5">自動委派或 <code>@subagent</code> 提及</td>
+              <td class="px-4 py-3.5 bg-amber-50/20"><code>/boost &lt;task&gt;</code>（立即開始）</td>
+              <td class="px-4 py-3.5 bg-sky-50/20"><code>/swarm &lt;task&gt;</code>（立即開始）</td>
+              <td class="px-4 py-3.5 bg-rose-50/20"><code>/teamwork &lt;goal&gt;</code>，先進行範疇訪談</td>
+              <td class="px-4 py-3.5 bg-indigo-50/20"><code>/run-workflow &lt;task&gt;</code>，核准產生的 Python 腳本後執行</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3.5 font-bold text-slate-900 bg-slate-50/50">工作區隔離</td>
+              <td class="px-4 py-3.5">目前工作區（或依要求獨立分支/複本）</td>
+              <td class="px-4 py-3.5 bg-amber-50/20">目前工作區，各子代理記憶體空間隔離</td>
+              <td class="px-4 py-3.5 bg-sky-50/20">預設共用，若重疊修改可配給各別工作複本</td>
+              <td class="px-4 py-3.5 bg-rose-50/20">專屬專案目錄（<code>~/teamwork_projects/{PROJECT_NAME}</code>）+ 獨佔檔案所有權</td>
+              <td class="px-4 py-3.5 bg-indigo-50/20">預設繼承；可指定 <code>branch</code>（獨立 Git worktree）或 <code>share</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3.5 font-bold text-slate-900 bg-slate-50/50">驗證機制</td>
+              <td class="px-4 py-3.5">主代理檢查子代理回覆</td>
+              <td class="px-4 py-3.5 bg-amber-50/20">改進代理嘗試打破前版並跑真實測試，協調器獨立抽檢</td>
+              <td class="px-4 py-3.5 bg-sky-50/20">專責 <code>@verifier</code> 審查 diff 與跑測試（可指定不同模型）</td>
+              <td class="px-4 py-3.5 bg-rose-50/20">獨立 Critic、Challenger、Auditor 與最終 Success Auditor 層層把關</td>
+              <td class="px-4 py-3.5 bg-indigo-50/20">依 JSON Schema 強制結構化回傳，可編寫持久化 Reviewer 複驗</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3.5 font-bold text-slate-900 bg-slate-50/50">典型耗時</td>
+              <td class="px-4 py-3.5">數秒至數分鐘</td>
+              <td class="px-4 py-3.5 bg-amber-50/20">數秒至數小時</td>
+              <td class="px-4 py-3.5 bg-sky-50/20">數分鐘至數小時</td>
+              <td class="px-4 py-3.5 bg-rose-50/20">數小時至數天</td>
+              <td class="px-4 py-3.5 bg-indigo-50/20">視腳本階段與檔案數量而定（背景執行）</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3.5 font-bold text-slate-900 bg-slate-50/50">方案權限</td>
+              <td class="px-4 py-3.5"><span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">全方案</span></td>
+              <td class="px-4 py-3.5 bg-amber-50/20"><span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">付費方案</span></td>
+              <td class="px-4 py-3.5 bg-sky-50/20"><span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">全方案 (Preview)</span></td>
+              <td class="px-4 py-3.5 bg-rose-50/20"><span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-800">付費方案</span></td>
+              <td class="px-4 py-3.5 bg-indigo-50/20"><span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">全方案</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: 全站 7 大分類・31 個斜線指令完整互動總覽          -->
+    <!-- ========================================================= -->
+    <section id="catalog" class="mb-14 scroll-mt-20">
+      <div class="mb-5">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-200 px-3 py-1 text-xs font-bold text-slate-800">
+          antigravity.google/docs/slash-commands/ 全站內容
+        </span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          完整 7 大分類・31 個斜線指令互動速查表
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+          完整收錄官方斜線指令總覽頁的所有指令。可依關鍵字、功能分類或使用平台（App / CLI / IDE 擴充功能）即時篩選，並支援一鍵複製指令名稱。
+        </p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="grid gap-4 md:grid-cols-12">
+          <!-- Search Box -->
+          <div class="md:col-span-5">
+            <label for="catalog-search" class="block text-xs font-bold text-slate-500 mb-1.5">搜尋指令或功能關鍵字</label>
+            <div class="relative">
+              <input id="catalog-search" type="text" placeholder="例如：/btw、/compact、測試、排程、CLI..." class="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pl-3.5 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+              <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md px-1.5 py-0.5 text-xs font-bold text-slate-400 hover:bg-slate-200 hover:text-slate-700" aria-label="清除搜尋">✕</button>
+            </div>
+          </div>
+
+          <!-- Surface Filter -->
+          <div class="md:col-span-7">
+            <span class="block text-xs font-bold text-slate-500 mb-1.5">依使用平台篩選（Available on）</span>
+            <div id="surface-filters" class="flex flex-wrap gap-2">
+              <button type="button" data-surface="all" class="surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-indigo-600 text-white shadow-sm">全部平台</button>
+              <button type="button" data-surface="App" class="surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Antigravity App</button>
+              <button type="button" data-surface="CLI" class="surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Antigravity CLI</button>
+              <button type="button" data-surface="IDE" class="surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">IDE 擴充功能</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-4 border-t border-slate-100 pt-3.5">
+          <span class="block text-xs font-bold text-slate-500 mb-2">依官方 7 大功能分類篩選</span>
+          <div id="category-filters" class="flex flex-wrap gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+          <span id="catalog-count" class="font-semibold text-indigo-700">顯示 31 / 31 個指令</span>
+          <button id="reset-filters-btn" type="button" class="text-slate-500 hover:text-indigo-700 underline underline-offset-2">重設所有篩選</button>
+        </div>
+      </div>
+
+      <!-- Catalog Results Grid -->
+      <div id="catalog-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Rendered by JS -->
+      </div>
+      <div id="catalog-empty" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+        <p class="text-sm font-semibold text-slate-700">找不到符合條件的指令</p>
+        <p class="mt-1 text-xs text-slate-500">請嘗試清除搜尋關鍵字或切換回「全部平台 / 全部分類」。</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: 實戰組合技與 CLI / Swarm 快捷鍵速查              -->
+    <!-- ========================================================= -->
+    <section id="recipes" class="mb-12 scroll-mt-20">
+      <div class="mb-5">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-xs font-bold text-purple-800">
+          實戰精華與效率秘訣
+        </span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          官方推薦指令組合技 &amp; CLI 必背快捷鍵
+        </h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Left: Command Chaining Recipes -->
+        <div class="space-y-4">
+          <h3 class="text-base font-bold text-slate-900">1. 四大官方推薦組合技</h3>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-indigo-800">組合技 A：先訪談釐清，再產出核准計畫</span>
+              <button type="button" class="copy-btn rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-indigo-100 hover:text-indigo-700" data-copy="/plan /grill-me Add per-user rate limiting to the bookmarks API">複製範例</button>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              將 <code class="cmd-pill">/plan</code> 與 <code class="cmd-pill">/grill-me</code> 疊加在同一句提示詞中。代理人會先逐題訪談對齊所有技術決策，再自動生成實施計畫並強制等待你點選 Proceed 核准才動程式碼。
+            </p>
+            <pre class="mt-2.5 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-emerald-300"><code>/plan /grill-me Add per-user rate limiting to the bookmarks API</code></pre>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-emerald-800">組合技 B：長任務自主推進 + 定時進度回報</span>
+              <button type="button" class="copy-btn rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-emerald-100 hover:text-emerald-700" data-copy='/schedule "0 9 * * 1-5" Run git fetch, prune stale local branches, and summarize pending PR reviews.'>複製範例</button>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              大型重構先用 <code class="cmd-pill">/plan</code> 定案，再交給 <code class="cmd-pill">/goal</code> 搭配明確可驗證的測試指標跑完；過程中可加上 <code class="cmd-pill">/schedule</code> 設定單次或 cron 週期排程定時喚醒代理回報進度。
+            </p>
+            <pre class="mt-2.5 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-emerald-300"><code>/schedule "0 9 * * 1-5" Run git fetch, prune stale local branches, and summarize pending PR reviews.</code></pre>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-sky-800">組合技 C：長對話瘦身不丟重點 + 經驗固化</span>
+              <button type="button" class="copy-btn rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-sky-100 hover:text-sky-700" data-copy="/compact Keep the API schema findings, and now add integration tests for the handler.">複製範例</button>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              對話累積大量日誌時，用 <code class="cmd-pill">/compact</code> 並指定「要保留的結論 + 下一步」，就能壓縮 context 窗口並無縫續作；若反覆糾正過代理人，下一次 <code class="cmd-pill">/learn</code> 讓它提案轉為 Rules 或 Skills 永久記住。
+            </p>
+            <pre class="mt-2.5 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-emerald-300"><code>/compact Keep the API schema findings, and now add integration tests for the handler.</code></pre>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-purple-800">組合技 D：背景執行中插問 + 視覺化 UI 驗收</span>
+              <button type="button" class="copy-btn rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-purple-100 hover:text-purple-700" data-copy="/browser Open http://localhost:3000/dashboard, verify that the analytics charts render, and capture a screenshot.">複製範例</button>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              想問小問題又不想打斷主線或汙染對話紀錄？用 <code class="cmd-pill">/btw</code> 開唯讀分支快問快答；前端改完後直接用 <code class="cmd-pill">/browser</code> 派瀏覽器子代理開頁面驗收並截圖。
+            </p>
+            <pre class="mt-2.5 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-emerald-300"><code>/browser Open http://localhost:3000/dashboard, verify that the analytics charts render, and capture a screenshot.</code></pre>
+          </div>
+        </div>
+
+        <!-- Right: CLI / Swarm / Workflow Shortcuts -->
+        <div class="space-y-4">
+          <h3 class="text-base font-bold text-slate-900">2. Antigravity CLI・Swarm・Workflow 必背快捷鍵</h3>
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-200 bg-slate-50 text-xs font-bold text-slate-600">
+                <tr>
+                  <th class="px-4 py-3 w-36">快捷鍵 / 指令</th>
+                  <th class="px-4 py-3">用途說明（來自官方文件）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="px-4 py-2.5 font-mono font-semibold text-indigo-700">/ + Tab</td>
+                  <td class="px-4 py-2.5">輸入斜線開啟指令選單，輸入前綴（如 <code>/run-work</code>）按 Tab 快速補全</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono font-semibold text-indigo-700">Alt + J</td>
+                  <td class="px-4 py-2.5">從主對話直接跳轉至下一個<strong>等待權限核准</strong>的子代理（Swarm / Teamwork / Workflow 通用）</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono font-semibold text-indigo-700">Ctrl + K</td>
+                  <td class="px-4 py-2.5">不離開主對話，直接核准子代理或 Workflow 代理的待決權限請求</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono font-semibold text-indigo-700">Alt + S</td>
+                  <td class="px-4 py-2.5">在 CLI 中開啟全螢幕即時 <strong>Swarm 訊息看板</strong>（等同 <code>/swarm board</code>）</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono font-semibold text-indigo-700">Ctrl + O</td>
+                  <td class="px-4 py-2.5">在 CLI 對話紀錄中展開或收合 <code>/run-workflow</code> 的階段樹狀結構（Script / Logs / Agents / Output）</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono font-semibold text-indigo-700">Ctrl + T / /tasks</td>
+                  <td class="px-4 py-2.5">開啟背景任務管理面板，檢視 Workflow 詳情、背景 shell 日誌或計時器</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono font-semibold text-indigo-700">j/k · f · p · z · o · q</td>
+                  <td class="px-4 py-2.5">Swarm 全螢幕看板操作：上下移動（<code>j/k</code>）、切換追蹤最新貼文（<code>f</code>）、依成員過濾（<code>p</code>）、放大窗格（<code>z</code>）、開啟該成員對話（<code>o</code>）、關閉看板（<code>q</code>）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 text-xs leading-relaxed text-slate-700">
+            <p class="font-bold text-indigo-900">延伸官方學習資源</p>
+            <ul class="mt-2 space-y-1.5 list-disc list-inside">
+              <li><a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-700 hover:underline">Slash commands overview（官方斜線指令總覽）↗</a></li>
+              <li><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-700 hover:underline">CLI commands reference（完整 CLI 指令與啟動參數）↗</a></li>
+              <li><a href="https://antigravity.google/docs/subagents/" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-700 hover:underline">Custom subagents（自訂子代理與背景執行模型）↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <p>本互動教學網站內容整理自 <a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-600 hover:underline">Google Antigravity Docs — Slash commands overview</a> 與各精選指令官方文件。</p>
+  </footer>
+
+  <script>
+    // ============================================================
+    // 1. DATA: 7 FEATURED COMMANDS (EXACT ORDER FROM USER IMAGE)
+    // ============================================================
+    const FEATURED_COMMANDS = [
+      {
+        id: 'plan',
+        zhName: '規劃',
+        cmd: '/plan',
+        enTitle: 'Planning',
+        docUrl: 'https://antigravity.google/docs/plan',
+        planTier: '全方案',
+        tierColor: 'emerald',
+        accent: 'blue',
+        surfaces: ['Antigravity App', 'Antigravity CLI', 'IDE 擴充功能（全編輯器）'],
+        oneLiner: '動手改程式碼前，先探索程式庫、釐清需求並產出可審查與註解的「實施計畫（Implementation Plan）」。',
+        analogy: '就像裝潢動工前先請建築師進場丈量、畫出藍圖與工項清單；你可以直接在藍圖上畫紅筆批註修改範圍，滿意按下「開工（Proceed）」後師傅才進場敲牆。',
+        howItWorks: [
+          '分析與探索（無副作用）：代理人只讀檔案、追蹤呼叫鏈與相依性，不會過早改動任何程式碼。',
+          '互動釐清：若需求模糊或有多種架構選項，會以結構化選項提問對齊取捨。',
+          '產出實施計畫產出物：建立標準格式的 Implementation Plan artifact，清楚列出任務拆解與驗證檢查點。',
+          '使用者審查與核准：支援在計畫內留下行內註解（inline comments）、縮減或調整步驟，確認無誤點擊 Proceed 轉入實作並逐項跑測試驗證。'
+        ],
+        whenToUse: [
+          '跨多檔複雜重構、升級函式庫或重整介面時',
+          '需求仍有開放性問題或多種技術路線待決時',
+          '資料庫遷移、驗證機制翻新或安全性修補等高風險變更',
+          '也可以不帶任何參數直接輸入 /plan，讓代理根據目前開啟的檔案啟動開放式探索'
+        ],
+        examples: [
+          {
+            label: 'Antigravity App / 帶任務目標',
+            code: '/plan Refactor our authentication middleware to support OIDC token verification with JWKS caching'
+          },
+          {
+            label: 'Antigravity CLI 範例',
+            code: '/plan Add rate limiting middleware to all public API endpoints using Redis token buckets'
+          }
+        ],
+        extraTip: '可在專案的 Artifact Review Policy 設定是否強制暫停等待核准；若想先經過更深度的逐題訪談再產出計畫，直接疊加使用 /plan /grill-me <task>。'
+      },
+      {
+        id: 'grill-me',
+        zhName: '設計訪談',
+        cmd: '/grill-me',
+        enTitle: 'Design interview',
+        docUrl: 'https://antigravity.google/docs/commands/grill-me/',
+        planTier: '全方案',
+        tierColor: 'emerald',
+        accent: 'purple',
+        surfaces: ['Antigravity App', 'Antigravity CLI', 'IDE 擴充功能'],
+        oneLiner: '開工前反過來讓 AI「一次一題」訪談你，每題附上推薦答案，把所有模糊細節問清楚再動手。',
+        analogy: '就像一位資深架構師在你提出「我要加限流」時，不是自己亂猜就開始寫，而是先看完你家系統原始碼，再拿著選擇題逐題確認：「我們用 Redis 好嗎（推薦）？超限回傳 429 嗎？」',
+        howItWorks: [
+          '先讀程式庫再發問：凡是原始碼就能找到答案的事，代理人會自己讀程式，絕不浪費時間問你。',
+          '一次一題＋推薦答案：每題以卡片（App）或編號清單（CLI）呈現，第一項固定標註 (Recommended) 推薦解法，也可選 Other / Write-in 自填答案。',
+          '動態分支追問：你的每一個回答都會決定下一題方向，把相依的設計決策逐一收斂。',
+          '對齊後自動接續：所有未決問題都解決後即展開實作；若搭配 /plan，則會先寫出完整計畫並強制等你點 Proceed 核准。'
+        ],
+        whenToUse: [
+          '一句話的簡短需求（如「加上 rate limiting」）背後藏著許多未定義規格時',
+          '面臨快取策略、儲存後端、併發模型或驗證流程等設計權衡（Trade-offs）',
+          '高風險重構前，想先對齊相容性、遷移與測試標準',
+          '壓力測試你自己的設計想法，請 AI 幫你找出漏洞與邊界條件'
+        ],
+        examples: [
+          {
+            label: '單獨啟動設計訪談',
+            code: '/grill-me Add per-user rate limiting to the bookmarks API'
+          },
+          {
+            label: '與 /plan 疊加（先訪談、再產出必審計畫）',
+            code: '/plan /grill-me Add per-user rate limiting to the bookmarks API'
+          }
+        ],
+        extraTip: '在 CLI 中可用 ↑/↓ 與 Enter 或直接按數字鍵作答，按 Esc 可跳過該題；在 App 裡問答卡片開啟時輸入框仍保持可用，可隨時輸入補充訊息排隊送出。'
+      },
+      {
+        id: 'goal',
+        zhName: '目標',
+        cmd: '/goal',
+        enTitle: 'Goals',
+        docUrl: 'https://antigravity.google/docs/commands/goal',
+        planTier: '全方案',
+        tierColor: 'emerald',
+        accent: 'emerald',
+        surfaces: ['Antigravity App', 'Antigravity CLI', 'IDE 擴充功能'],
+        oneLiner: '進入自主長任務模式，不中途停頓回報半成品，持續實作、驗證與修正直到目標有真實證據達成。',
+        analogy: '就像把任務交給可靠的資深工程師：「今晚把驗證套件從 Cookie 換成 OAuth2，所有單元與整合測試全綠燈再叫我」，不會每改完一個檔就停下來問你「要不要繼續？」。',
+        howItWorks: [
+          '記錄目標：/goal 後的文字會被設為 Active Goal，系統提示代理這是一項預期長時運作的任務。',
+          '停止攔截機制（Goal Stop Hook）：每當代理想提早結束回合，Hook 會攔截並附上「已耗時、續行次數與原始需求」，要求它繼續。',
+          '證據導向自我稽核：代理必須重讀原始需求、列出交付物清單，並逐一對照檔案內容、測試結果與建置日誌，不能只憑感覺宣告完成。',
+          '無迭代次數上限＆等待幫手：會自然等待相依的 subagents 或背景任務跑完；只改變停止行為，不繞過原本的權限與審查設定。'
+        ],
+        whenToUse: [
+          '跨夜大型遷移、把整套壞掉的測試修到全部通過等長流程任務',
+          '你已經明確定義出「客觀可驗證的完成標準」（如 npm run build 零錯誤、p95 延遲 < 50ms）',
+          '搭配流程：先用 /plan 或 /grill-me 定案，再用 /goal 自主跑完，必要時加 /schedule 定時回報'
+        ],
+        examples: [
+          {
+            label: '官方標準範例（含明確驗證條件）',
+            code: '/goal Migrate the auth package from session cookies to OAuth2 and make sure all unit and integration tests pass'
+          },
+          {
+            label: '隨時中途取消正在執行的目標',
+            code: 'Stop the current goal. I\'ll take it from here.'
+          }
+        ],
+        extraTip: '同一段對話中同時只會有一個 Active Goal，啟動新的 /goal 會自動取消前一個。寫目標時務必「指明驗收證據」與「明確界定檔案/套件範圍」。'
+      },
+      {
+        id: 'boost',
+        zhName: '深度推理',
+        cmd: '/boost',
+        enTitle: 'Deep reasoning',
+        docUrl: 'https://antigravity.google/docs/boost/',
+        planTier: '付費方案',
+        tierColor: 'amber',
+        accent: 'amber',
+        surfaces: ['Antigravity App', 'Antigravity CLI', 'IDE 擴充功能'],
+        oneLiner: '啟動隨需三階段多代理深度推理管線，專門攻克高難度 Bug、競態條件、演算法優化與根因追查。',
+        analogy: '就像遇到產線最難解的間歇性死鎖 Bug，一鍵請出「紅藍隊專家小組」：第一組人先修，第二組人專門想辦法把修好的版本弄壞再補洞，最後總工程師親自抽檢驗收。',
+        howItWorks: [
+          'Phase 1 目標與策略定調：主協調器評估任務屬於實作型（DeepCoder）或根因調查型（DeepInvestigator），將完整任務與脈絡交給管線協調器。',
+          'Phase 2 迭代執行與挑戰回合：首輪 Worker 在隔離 context 中實作或追查並跑測試；接著 Improvement Workers 獨立重審需求、刻意試圖打破前版、修復漏洞並重測。',
+          'Phase 3 獨立驗證與交付：主協調器對照每一項原始需求抽檢程式碼變更與測試紀錄，若有遺漏則再啟動一輪，全過後交付精簡總結。',
+          '安全與隔離：子代理在隔離記憶體空間執行，冗長除錯日誌不會弄亂你的主對話紀錄，並完整遵守既有檔案與指令權限。'
+        ],
+        whenToUse: [
+          '併發與競態條件（Concurrency / Race conditions / Deadlocks）',
+          '高效能演算法與資料結構實作（如 SIMD 向量化、lock-free ring buffer）',
+          '緊密耦合模組的高難度跨檔重構（同步轉非同步 API 等）',
+          '不改程式碼的深度根因調查（Deep root-cause investigation）'
+        ],
+        examples: [
+          {
+            label: '修復多執行緒競態條件',
+            code: '/boost Investigate the race condition in the session cache and implement a thread-safe fix with tests.'
+          },
+          {
+            label: '純追查根因（不修改程式碼）',
+            code: '/boost Trace why HTTP request timeouts spike when batch payload size exceeds 2MB, without modifying code.'
+          }
+        ],
+        extraTip: '核心口訣：「問題很『難』選 /boost；問題很『廣』選 /swarm；專案跨多天多里程碑選 /teamwork」。'
+      },
+      {
+        id: 'swarm',
+        zhName: 'Swarm 團隊',
+        cmd: '/swarm',
+        enTitle: 'Swarms',
+        docUrl: 'https://antigravity.google/docs/swarm',
+        planTier: '全方案 (Preview)',
+        tierColor: 'sky',
+        accent: 'sky',
+        surfaces: ['Antigravity App', 'Antigravity CLI', 'Remote Agents'],
+        oneLiner: '派出多個具名 Worker 與獨立 @verifier 在「單一共用訊息看板」即時平行協作，適合範圍廣、可拆分的任務。',
+        analogy: '就像開了一個專案 Slack 頻道：隊長（Coordinator）把不同檔案分給 @parser、@api-tests、@docs 同時開工，還配了品管員 @verifier 檢查每個人的 diff，沒事做的成員自動休眠不花 token。',
+        howItWorks: [
+          '主對話化身為協調器（Coordinator）：不自己動手寫碼，專心拆解互不衝突的工作、指派具名 Worker（或 @fix-1 ~ @fix-4）並隨時回應你。',
+          '公開任務簡報＋共用看板：所有派工、跨成員提問、diff 摘要與測試結果都以 @name / @group / @all 張貼在共用看板（Shared Message Board），無私訊黑箱。',
+          '專責驗證與防卡死：每 2–4 名 Worker 通常配一名 @verifier 審查變更並跑測試；另配 @monitor 監控全員靜默時喚醒進度。',
+          '待機零耗費＆跨模型審核：Waiting 狀態成員不消耗 token，被 mention 才醒來；你可指定 @verifier 改用不同模型進行跨模型審查！'
+        ],
+        whenToUse: [
+          '任務可乾淨拆分到不同檔案、套件、測試集或平行研究子題',
+          '希望一個模型寫碼、另一個不同模型當 @verifier 審查並跑 race detector',
+          '想即時透過 App 側邊欄（Board / Members / Graph 回放圖）或 CLI 全螢幕看板（Alt + S 或 /swarm board）監看與介入指揮'
+        ],
+        examples: [
+          {
+            label: '多檔案平行補單元測試與驗證',
+            code: '/swarm Add unit tests for the date utilities in src/utils/date.ts and the currency formatter in src/utils/currency.ts, and run npm test to verify.'
+          },
+          {
+            label: '跨模型實作與驗證（指定 Verifier 用不同模型）',
+            code: '/swarm Add retry with exponential backoff to the HTTP client in pkg/httpclient and the webhook sender in pkg/webhooks. Run the verifier on a different model than the workers, and have it check for race conditions and run go test -race ./....'
+          }
+        ],
+        extraTip: '提醒：Swarm 目前為 Preview，因每個 Worker 都是獨立代理，額度（Quota）消耗速度比單一對話快得多。在 CLI 可直接輸入 @verifier <訊息> 對單一成員私下對話。'
+      },
+      {
+        id: 'teamwork',
+        zhName: '代理程式團隊',
+        cmd: '/teamwork',
+        enTitle: 'Agent teams',
+        docUrl: 'https://antigravity.google/docs/teamwork/',
+        planTier: '付費方案',
+        tierColor: 'rose',
+        accent: 'rose',
+        surfaces: ['Antigravity App', 'Antigravity CLI', 'IDE 擴充功能'],
+        oneLiner: '針對跨多天、數十檔案遷移、系統模擬或數學證明打造的完整工程團隊，具備獨立工作目錄與四重對抗式驗證閘門。',
+        analogy: '就像外包給一家制度嚴謹的軟體顧問公司：先開需求規格會議簽約（Phase 1），接著專案總監拆里程碑、發包給各工程師獨立管轄檔案，每一關都要過程式碼審查員、壓力測試員與稽核員才算結案。',
+        howItWorks: [
+          'Phase 1 範疇訪談（說「做什麼」而非「怎麼做」）：釐清目標、獨立驗證指標與驗收標準，產出可審核的 prompt artifact，等你一次核准。',
+          'Phase 2 自主里程碑執行：Sentinel 接管並派出 Project Orchestrator（里程碑間交接給全新繼任者防止 context 退化）、唯讀 Explorers 與獨佔檔案所有權的 Workers。',
+          '四重對抗式驗證閘門：Critic（獨立審查正確性與風格）→ Challenger（寫極端邊界與壓力測試）→ Auditor（查核真實指令輸出禁止造假）→ Success Auditor（最終端對端驗收）。',
+          '5 種執行路徑 × 3 種誠信模式：自動對應 General / Iterative / Document Review / Math Proof / Large Team；並依需求套用 development（寬鬆）、demo（中等，禁抄開源核心）或 benchmark（最嚴格，僅標準庫從零實作）。'
+        ],
+        whenToUse: [
+          '全儲存庫框架遷移（如 Express 遷移至 Fastify 含完整 TypeScript、測試與基準驗證）',
+          '複雜系統研究與模擬（如 Cycle-accurate CPU/記憶體控制器模擬器、分散式共識引擎）',
+          '正式數學證明、邊界推導、反例搜尋或多角度論文/RFC 審查',
+          '所有操作都在獨立目錄 ~/teamwork_projects/{PROJECT_NAME} 執行，不弄髒主專案'
+        ],
+        examples: [
+          {
+            label: '全儲存庫框架遷移（App）',
+            code: '/teamwork Migrate our REST API service from Express to Fastify, including full test coverage, TypeScript typing, and benchmark validation.'
+          },
+          {
+            label: '高難度系統模擬（CLI）',
+            code: '/teamwork Design and implement a cycle-accurate memory controller with lockstep simulation tests.'
+          }
+        ],
+        extraTip: '透過 Request / Project plan / Progress 三大結構化產出物交接進度；若想在 CLI 快速處理等待授權的子代理，按 Alt + J 即可秒跳。'
+      },
+      {
+        id: 'run-workflow',
+        zhName: '動態工作流程',
+        cmd: '/run-workflow',
+        enTitle: 'Dynamic workflows',
+        docUrl: 'https://antigravity.google/docs/dynamic-workflows/',
+        planTier: '全方案',
+        tierColor: 'indigo',
+        accent: 'indigo',
+        surfaces: ['Antigravity App', 'Antigravity CLI'],
+        oneLiner: '讓代理自動撰寫並執行短 Python 腳本，用可預測的程式流程（平行或循序）編排大量子代理並回收結構化結果。',
+        analogy: '就像把臨時找一群人開會討論（/swarm），改成寫好一條「自動化產線腳本」：第一站掃描所有異動檔案、第二站同時開 10 個 flash 代理平行檢查、最後把 JSON 檢查報告整齊彙整回主控台。',
+        howItWorks: [
+          '自動產出 Python 編排腳本：你用自然語言描述目標，代理會寫出使用內建積木 phase()、parallel()、pipeline()、agent() 與 log() 的腳本。',
+          '核准後背景執行：顯示完整 Python 腳本請你確認後於獨立 Python 環境（Antigravity 內建，免自行安裝）在背景執行，完全不汙染主對話 context。',
+          '強制 JSON Schema 結構化輸出：每個子代理各自擁有獨立對話，依指定 schema 回傳解析後的資料給腳本；支援單次代理或跨回合持久化代理（例如同一位 Reviewer 複驗修復結果）。',
+          '彈性模型與 Git 隔離：可為高量檢查指定 flash_lite / flash、深度任務指定 pro；並可設定 workspace="branch" 讓每個平行代理在獨立 Git worktree 改碼與跑測試，腳本還可存成 .py 重複使用。'
+        ],
+        whenToUse: [
+          '對分支中每一個異動檔案或 monorepo 每個 package 跑相同審查/修復',
+          '需要嚴格分階段（如先寫失敗測試 → 再修碼直到通過）或「審查 → 平行修復 → 原審查員複驗」迴圈',
+          '子代理之間不需要彼此聊天討論（若需要彼此討論對齊介面，請改用 /swarm）'
+        ],
+        examples: [
+          {
+            label: '平行審查分支異動檔案（指定使用 flash 模型）',
+            code: '/run-workflow List the Python files changed since main, then review each file in parallel for unhandled exceptions using the flash model, and log a one-line verdict per file.'
+          },
+          {
+            label: '持久化 Reviewer + 平行 Fixer + 複驗迴圈',
+            code: '/run-workflow Have a persistent Reviewer agent list the bugs in src/billing, fan out one Fixer agent per bug in parallel, and then ask the same Reviewer to confirm that every bug it found is fixed.'
+          }
+        ],
+        workflowScript: `phase("Discover")  # 建立名為 Discover 的階段，介面會將日誌與代理卡片分組顯示
+files = await agent(
+    "List the Python files changed since main. Paths only.",
+    schema={"type": "array", "items": {"type": "string"}},  # 強制以 JSON 陣列回傳檔案路徑
+)
+
+phase("Review")  # 進入第二階段：平行審查
+# parallel() 會同時為清單中的每個檔案啟動一位獨立代理，並依原順序回傳結果
+reviews = await parallel(
+    files,
+    lambda f: agent(
+        f"Review {f} for unhandled exceptions. Reply with a one-line verdict.",
+        schema={"type": "string"},   # 要求回傳單一字串結論
+        role=f"Review {f}",          # 顯示在側邊欄或 CLI 樹狀圖的代理卡片名稱
+        model="flash",               # 指定輕量高速模型處理大批量掃描
+    ),
+)
+
+for r in reviews:
+    log(r)  # 將每一行的審查結果寫入階段日誌並回傳給主對話總結`,
+        extraTip: '若常跑同一個流程，可請代理把腳本存成專案內的 .py 檔，之後直接輸入 /run-workflow Run scripts/review-changes.py 即可重複執行。'
+      }
+    ];
+
+    // ============================================================
+    // 2. DATA: INTERACTIVE SCENARIO DECISION WIZARD
+    // ============================================================
+    const SCENARIOS = [
+      {
+        id: 'grill-me',
+        title: '需求還很模糊，怕 AI 自己腦補做錯方向',
+        tag: '建置前釐清',
+        cmd: '/grill-me',
+        why: '先讓代理人讀完你的程式庫，再用「一次一題＋推薦答案」把規格、資料模型與邊界條件逐一問清楚。若想接著看到文字計畫，直接疊加 /plan /grill-me。',
+        starter: '/plan /grill-me 為我們的 API 加上使用者級別的流量限制（Rate Limiting）'
+      },
+      {
+        id: 'plan',
+        title: '要動多個檔案或高風險重構，想先審查計畫再改碼',
+        tag: '藍圖先行',
+        cmd: '/plan',
+        why: '代理人只探索不寫碼，產出結構化的 Implementation Plan 產出物。你可以直接在計畫上留行內註解調整範圍，點 Proceed 後才開始實作。',
+        starter: '/plan 重構身分驗證中介層，改為支援 OIDC token 驗證與 JWKS 快取'
+      },
+      {
+        id: 'goal',
+        title: '計畫很明確，要 AI 一口氣做到全部測試通過不要停',
+        tag: '自主長任務',
+        cmd: '/goal',
+        why: '啟動 Goal Stop Hook 防止 AI 做一半停下來回報進度；在所有可驗證條件（測試、建置日誌）獲得真實證據前會持續自我稽核並修正。',
+        starter: '/goal 將 auth 套件從 session cookies 遷移至 OAuth2，並確保所有單元與整合測試全數通過'
+      },
+      {
+        id: 'boost',
+        title: '卡在超棘手 Bug、多執行緒死鎖或演算法效能瓶頸',
+        tag: '深度推理（付費）',
+        cmd: '/boost',
+        why: '問題屬於「難」而不是「廣」時，/boost 會啟動 DeepCoder / DeepInvestigator 三階段挑戰迴圈：實作 → 紅隊找碴打破前版 → 修復重測 → 協調器抽檢。',
+        starter: '/boost 調查 session cache 中的競態條件（race condition），實作執行緒安全修復並補上壓力測試'
+      },
+      {
+        id: 'swarm',
+        title: '大任務可拆成多個獨立檔案/套件平行開發並互相審查',
+        tag: '平行看板團隊',
+        cmd: '/swarm',
+        why: '主對話變身協調器，派多個具名 Worker 與專責 @verifier 在共用訊息看板平行作業；待機不耗 token，還能指定 @verifier 用不同模型交叉驗證。',
+        starter: '/swarm 為 src/routes/ 下的 users、orders、products 三個 handler 各派一位 worker 加上輸入驗證與測試，並派不同模型的 @verifier 審查 diff 跑 npm test'
+      },
+      {
+        id: 'teamwork',
+        title: '跨多天的大型架構遷移、系統模擬或嚴謹研究專案',
+        tag: '多里程碑團隊（付費）',
+        cmd: '/teamwork',
+        why: '先做 Phase 1 範疇訪談鎖定驗收標準與誠信模式，再在獨立專案目錄中由 Sentinel、Orchestrator 與 Critic/Challenger/Auditor/Success Auditor 四重閘門跑完多里程碑。',
+        starter: '/teamwork 將 REST API 服務從 Express 完整遷移至 Fastify，包含完整測試覆蓋、TypeScript 型別與效能基準驗證'
+      },
+      {
+        id: 'run-workflow',
+        title: '要對大量檔案跑固定檢查、分階段流程或審查修復迴圈',
+        tag: 'Python 腳本編排',
+        cmd: '/run-workflow',
+        why: '當你需要「可預測的腳本化控制流」而非代理自由聊天，/run-workflow 會自動寫 Python 腳本以 parallel() / pipeline() 執行並強制 JSON Schema 回傳，還能存檔重用。',
+        starter: '/run-workflow 找出自 main 分支以來異動的 Python 檔案，使用 flash 模型平行檢查未處理的例外，並為每個檔案輸出單行結論'
+      }
+    ];
+
+    // ============================================================
+    // 3. DATA: FULL 31 COMMANDS ACROSS 7 OFFICIAL CATEGORIES
+    // ============================================================
+    const FULL_CATALOG = [
+      // 1. Plan before you build
+      { cmd: '/plan', category: '建置前先規劃', enCat: 'Plan before you build', desc: '在修改任何程式碼之前，先探索程式庫、釐清需求並起草可審查的實施計畫。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE（全編輯器）', featured: true, url: 'https://antigravity.google/docs/plan' },
+      { cmd: '/grill-me', category: '建置前先規劃', enCat: 'Plan before you build', desc: '在動工前以「一次一題」訪談你，每題附上推薦答案，直到雙方對需求完全對齊。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: true, url: 'https://antigravity.google/docs/commands/grill-me/' },
+
+      // 2. Delegate work
+      { cmd: '/goal', category: '委派工作', enCat: 'Delegate work', desc: '持續自主推進不中途暫停請求確認，直到目標經真實證據驗證完成。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: true, url: 'https://antigravity.google/docs/commands/goal' },
+      { cmd: '/boost', category: '委派工作', enCat: 'Delegate work', desc: '針對棘手 Bug、競態條件與演算法執行多代理深度推理（僅限付費方案）。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE（付費）', featured: true, url: 'https://antigravity.google/docs/boost/' },
+      { cmd: '/swarm', category: '委派工作', enCat: 'Delegate work', desc: '將任務拆分給具名代理與驗證員，在共用訊息看板即時協調（全方案）。', surfaces: ['App', 'CLI'], surfaceNote: 'App, CLI', featured: true, url: 'https://antigravity.google/docs/swarm' },
+      { cmd: '/teamwork', category: '委派工作', enCat: 'Delegate work', desc: '啟動多代理專責團隊處理跨多天專案、大型遷移與深度研究（僅限付費方案）。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE（付費）', featured: true, url: 'https://antigravity.google/docs/teamwork/' },
+      { cmd: '/run-workflow', category: '委派工作', enCat: 'Delegate work', desc: '撰寫並執行 Python 腳本，以平行或循序階段編排大量代理並回收結構化結果（全方案）。', surfaces: ['App', 'CLI'], surfaceNote: 'App, CLI', featured: true, url: 'https://antigravity.google/docs/dynamic-workflows/' },
+      { cmd: '/browser', category: '委派工作', enCat: 'Delegate work', desc: '將 UI 測試、畫面截圖與網頁檢查交給瀏覽器子代理（支援 App 內建瀏覽器或 Chrome）。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: false, url: 'https://antigravity.google/docs/commands/browser' },
+      { cmd: '/automation', category: '委派工作', enCat: 'Delegate work', desc: '建立週期性背景自動化任務，並於 App 的 Automations 分頁統一管理。', surfaces: ['App'], surfaceNote: '僅限 App', featured: false, url: 'https://antigravity.google/docs/commands/automation' },
+      { cmd: '/schedule', category: '委派工作', enCat: 'Delegate work', desc: '在同一對話中設定單次或週期排程（如 cron），在指定時間自動喚醒代理執行任務。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: false, url: 'https://antigravity.google/docs/commands/schedule' },
+
+      // 3. Get help
+      { cmd: '/btw', category: '取得協助', enCat: 'Get help', desc: '在對話的唯讀分支中回答臨時插問，不中斷正在工作的代理，也不會寫入主對話紀錄。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: false, url: 'https://antigravity.google/docs/commands/btw' },
+      { cmd: '/codesearch', category: '取得協助', enCat: 'Get help', desc: '無須離開目前對話工作階段，直接在工作區中快速搜尋程式碼。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/codesearch' },
+      { cmd: '/voice', category: '取得協助', enCat: 'Get help', desc: '以語音模式與代理直接口說對話，或即時語音聽寫提示詞。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/voice' },
+      { cmd: '/generative_ui', category: '取得協助', enCat: 'Get help', desc: '在側邊欄或對話內即時生成互動式視覺小工具，如架構圖、圖表或概念解說元件。', surfaces: ['App'], surfaceNote: '僅限 App', featured: false, url: 'https://antigravity.google/docs/commands/generative-ui' },
+      { cmd: '/antigravity-guide', category: '取得協助', enCat: 'Get help', desc: '直接依據官方文件回答任何關於 Antigravity 使用方式與設定的問題。', surfaces: ['App', 'CLI'], surfaceNote: 'App, CLI', featured: false, url: 'https://antigravity.google/docs/commands/antigravity-guide' },
+
+      // 4. Review and manage sessions
+      { cmd: '/diff', category: '審查與管理對話', enCat: 'Review and manage sessions', desc: '在互動式差異檢視器中查看工作區變更、Git 提交歷史與代理每一輪的修改。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/diff' },
+      { cmd: '/compact', category: '審查與管理對話', enCat: 'Review and manage sessions', desc: '將目前對話摘要壓縮為檢查點，釋放模型的 context 視窗空間（可指定保留重點與下一步）。', surfaces: ['App', 'CLI'], surfaceNote: 'App, CLI', featured: false, url: 'https://antigravity.google/docs/commands/compact' },
+      { cmd: '/context', category: '審查與管理對話', enCat: 'Review and manage sessions', desc: '顯示目前對話已使用了多少比例的模型 context 視窗容量。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/context' },
+      { cmd: '/resume', category: '審查與管理對話', enCat: 'Review and manage sessions', desc: '搜尋並重新開啟過去的歷史對話工作階段。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/resume' },
+      { cmd: '/agents', category: '審查與管理對話', enCat: 'Review and manage sessions', desc: '切換自訂代理人，並即時監控所有背景子代理的狀態與推理日誌。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/agents' },
+
+      // 5. Customize the agent
+      { cmd: '/learn', category: '自訂代理人', enCat: 'Customize the agent', desc: '將你在對話中對代理的糾正整理為提案，經你核准後寫成 Rules（規則）或 Skills（技能）。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: false, url: 'https://antigravity.google/docs/commands/learn' },
+      { cmd: '/agy-customizations', category: '自訂代理人', enCat: 'Customize the agent', desc: '載入自訂功能參考文件，讓代理能幫你建立、修正或解釋 Rules、Skills、Plugins、Hooks 與 MCP 伺服器。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: false, url: 'https://antigravity.google/docs/commands/agy-customizations' },
+      { cmd: '/mcp-app-development', category: '自訂代理人', enCat: 'Customize the agent', desc: '載入 MCP Apps 開發指南，協助建置、套用主題、打包或除錯互動式 MCP App 外掛。', surfaces: ['App'], surfaceNote: '僅限 App', featured: false, url: 'https://antigravity.google/docs/commands/mcp-app-development' },
+      { cmd: '/plugin', category: '自訂代理人', enCat: 'Customize the agent', desc: '管理已安裝的外掛程式並瀏覽官方外掛市集（Marketplace）。', surfaces: ['App', 'CLI', 'IDE'], surfaceNote: 'App, CLI, IDE', featured: false, url: 'https://antigravity.google/docs/plugins' },
+
+      // 6. Configure the CLI
+      { cmd: '/permissions', category: '設定 CLI', enCat: 'Configure the CLI', desc: '開啟互動式面板管理代理的工具與檔案存取權限規則。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/permissions' },
+      { cmd: '/effort', category: '設定 CLI', enCat: 'Configure the CLI', desc: '調整模型的推理思考深度（Reasoning effort），在回應速度與思考深度之間做取捨。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/effort' },
+      { cmd: '/statusline', category: '設定 CLI', enCat: 'Configure the CLI', desc: '開啟或關閉終端機狀態列，或設定自訂指令來渲染狀態列內容。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/statusline' },
+      { cmd: '/title', category: '設定 CLI', enCat: 'Configure the CLI', desc: '開啟或關閉即時動態更新的終端機視窗標題。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/title' },
+
+      // 7. Account and updates
+      { cmd: '/usage', category: '帳戶與更新', enCat: 'Account and updates', desc: '查看目前各模型的配額（Quota）使用量。', surfaces: ['CLI', 'IDE'], surfaceNote: 'CLI, IDE（JetBrains / Android Studio / Zed / Xcode）', featured: false, url: 'https://antigravity.google/docs/cli/commands/usage' },
+      { cmd: '/credits', category: '帳戶與更新', enCat: 'Account and updates', desc: '檢視你的 AI 點數（Credits）餘額，並提供加購連結。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/credits' },
+      { cmd: '/changelog', category: '帳戶與更新', enCat: 'Account and updates', desc: '直接在終端機中開啟 Antigravity CLI 的版本更新日誌。', surfaces: ['CLI'], surfaceNote: '僅限 CLI', featured: false, url: 'https://antigravity.google/docs/cli/commands/changelog' }
+    ];
+
+    // ============================================================
+    // 4. STATE & UTILITIES
+    // ============================================================
+    const expandedCards = new Set(FEATURED_COMMANDS.map(c => c.id)); // Default all expanded
+    let activeScenarioId = 'grill-me';
+    const catalogState = { query: '', category: 'all', surface: 'all' };
+
+    const ACCENT_MAP = {
+      blue:    { border: 'border-blue-200',    bg: 'bg-blue-50',    text: 'text-blue-800',    badge: 'bg-blue-100 text-blue-800',       ring: 'ring-blue-500' },
+      purple:  { border: 'border-purple-200',  bg: 'bg-purple-50',  text: 'text-purple-800',  badge: 'bg-purple-100 text-purple-800',   ring: 'ring-purple-500' },
+      emerald: { border: 'border-emerald-200', bg: 'bg-emerald-50', text: 'text-emerald-800', badge: 'bg-emerald-100 text-emerald-800', ring: 'ring-emerald-500' },
+      amber:   { border: 'border-amber-200',   bg: 'bg-amber-50',   text: 'text-amber-800',   badge: 'bg-amber-100 text-amber-800',     ring: 'ring-amber-500' },
+      sky:     { border: 'border-sky-200',     bg: 'bg-sky-50',     text: 'text-sky-800',     badge: 'bg-sky-100 text-sky-800',         ring: 'ring-sky-500' },
+      rose:    { border: 'border-rose-200',    bg: 'bg-rose-50',    text: 'text-rose-800',    badge: 'bg-rose-100 text-rose-800',       ring: 'ring-rose-500' },
+      indigo:  { border: 'border-indigo-200',  bg: 'bg-indigo-50',  text: 'text-indigo-800',  badge: 'bg-indigo-100 text-indigo-800',   ring: 'ring-indigo-500' }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('已複製：' + (text.length > 36 ? text.slice(0, 36) + '…' : text));
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製：' + (text.length > 36 ? text.slice(0, 36) + '…' : text));
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ============================================================
+    // 5. RENDER FEATURED QUICK-JUMP BAR & DETAILED CARDS
+    // ============================================================
+    function renderFeaturedQuickBar() {
+      const container = document.getElementById('featured-quick-bar');
+      container.innerHTML = FEATURED_COMMANDS.map((item, idx) => {
+        const tierBadge = item.planTier.includes('付費')
+          ? '<span class="ml-1 shrink-0 whitespace-nowrap rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">付費</span>'
+          : '';
+        return `
+          <button type="button" data-jump="${item.id}" class="quick-jump-btn group flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-left transition-all hover:border-indigo-400 hover:bg-indigo-50/60 hover:shadow-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-bold text-indigo-700">${idx + 1}</span>
+              <span class="truncate text-sm font-bold text-slate-800 group-hover:text-indigo-800">${escapeHtml(item.zhName)}</span>
+              ${tierBadge}
+            </div>
+            <span class="cmd-pill ml-2 shrink-0 group-hover:border-indigo-300 group-hover:bg-white group-hover:text-indigo-700">${escapeHtml(item.cmd)}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.quick-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-jump');
+          expandedCards.add(id);
+          renderFeaturedCards();
+          const target = document.getElementById('card-' + id);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.classList.remove('highlight-pulse');
+            void target.offsetWidth;
+            target.classList.add('highlight-pulse');
+          }
+        });
+      });
+    }
+
+    function renderFeaturedCards() {
+      const container = document.getElementById('featured-cards-container');
+      container.innerHTML = FEATURED_COMMANDS.map((item, idx) => {
+        const isExpanded = expandedCards.has(item.id);
+        const acc = ACCENT_MAP[item.accent] || ACCENT_MAP.indigo;
+        const tierBadgeClass = item.planTier.includes('付費')
+          ? 'bg-amber-100 text-amber-800 border-amber-200'
+          : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+
+        const workflowScriptHtml = item.workflowScript ? `
+          <div class="mt-4 rounded-xl border border-indigo-200 bg-slate-900 p-4">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-300">官方 Python 動態工作流程範例腳本（附逐行中文註解）</span>
+              <button type="button" class="copy-btn rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/20" data-copy="${escapeHtml(item.workflowScript)}">複製腳本</button>
+            </div>
+            <pre class="overflow-x-auto text-xs leading-relaxed text-slate-100"><code>${escapeHtml(item.workflowScript)}</code></pre>
+          </div>
+        ` : '';
+
+        return `
+          <article id="card-${item.id}" class="scroll-mt-24 overflow-hidden rounded-2xl border ${acc.border} bg-white shadow-sm transition-all">
+            <!-- Card Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 ${acc.bg} px-5 py-4 border-b ${acc.border}">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-xs font-extrabold ${acc.text} shadow-sm">${idx + 1}</span>
+                <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">${escapeHtml(item.zhName)}</h3>
+                <button type="button" class="copy-btn cmd-pill bg-white hover:border-indigo-400 hover:text-indigo-700" title="點擊複製指令" data-copy="${escapeHtml(item.cmd)}">${escapeHtml(item.cmd)}</button>
+                <span class="text-xs font-medium text-slate-500 hidden sm:inline">${escapeHtml(item.enTitle)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full border px-2.5 py-0.5 text-xs font-bold ${tierBadgeClass}">${escapeHtml(item.planTier)}</span>
+                <a href="${item.docUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:text-indigo-700 hover:border-indigo-300 transition-colors">官方文件 ↗</a>
+                <button type="button" data-toggle="${item.id}" class="toggle-card-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+                  ${isExpanded ? '收合 ▲' : '展開詳細 ▼'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Always-visible Summary -->
+            <div class="px-5 py-3.5 border-b border-slate-100 bg-white">
+              <p class="text-sm font-semibold text-slate-800 leading-relaxed">${escapeHtml(item.oneLiner)}</p>
+              <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold text-slate-400">支援平台：</span>
+                ${item.surfaces.map(s => `<span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">${escapeHtml(s)}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Collapsible Deep-Dive Content -->
+            <div class="${isExpanded ? 'block' : 'hidden'} p-5 space-y-5">
+              <!-- Analogy Callout -->
+              <div class="rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5">
+                <div class="text-xs font-bold text-amber-900">💡 生活化比喻（秒懂核心概念）</div>
+                <p class="mt-1 text-sm leading-relaxed text-amber-950">${escapeHtml(item.analogy)}</p>
+              </div>
+
+              <!-- 2-Column Desktop Grid: How it Works + When to Use -->
+              <div class="grid gap-4 md:grid-cols-2">
+                <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">核心運作機制（How it works）</h4>
+                  <ol class="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-700 list-decimal list-inside">
+                    ${item.howItWorks.map(step => `<li>${escapeHtml(step)}</li>`).join('')}
+                  </ol>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">最佳使用時機（When to use）</h4>
+                  <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-700 list-disc list-inside">
+                    ${item.whenToUse.map(use => `<li>${escapeHtml(use)}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Official Examples -->
+              <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2.5">官方實戰指令範例（一鍵複製）</h4>
+                <div class="grid gap-3 md:grid-cols-2">
+                  ${item.examples.map(ex => `
+                    <div class="rounded-xl border border-slate-200 bg-slate-900 p-3.5 flex flex-col justify-between">
+                      <div class="mb-2 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(ex.label)}</span>
+                        <button type="button" class="copy-btn rounded bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-indigo-200 hover:bg-white/20" data-copy="${escapeHtml(ex.code)}">複製</button>
+                      </div>
+                      <pre class="overflow-x-auto text-xs leading-relaxed text-emerald-300"><code>${escapeHtml(ex.code)}</code></pre>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              ${workflowScriptHtml}
+
+              <!-- Extra Practical Tip -->
+              <div class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-xs leading-relaxed text-indigo-950">
+                <strong class="font-bold text-indigo-800">實戰小撇步：</strong>${escapeHtml(item.extraTip)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach toggle & copy handlers
+      container.querySelectorAll('.toggle-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle');
+          if (expandedCards.has(id)) {
+            expandedCards.delete(id);
+          } else {
+            expandedCards.add(id);
+          }
+          renderFeaturedCards();
+        });
+      });
+      attachCopyListeners(container);
+    }
+
+    // ============================================================
+    // 6. RENDER INTERACTIVE DECISION WIZARD & BIDIRECTIONAL SVG
+    // ============================================================
+    function renderDecisionWizard() {
+      const listEl = document.getElementById('scenario-list');
+      listEl.innerHTML = SCENARIOS.map(sc => {
+        const isActive = sc.id === activeScenarioId;
+        return `
+          <button type="button" data-scenario="${sc.id}" class="scenario-btn w-full rounded-xl border p-3.5 text-left transition-all ${
+            isActive
+              ? 'border-indigo-500 bg-indigo-50 shadow-sm ring-1 ring-indigo-500'
+              : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold ${isActive ? 'text-indigo-700' : 'text-slate-500'}">${escapeHtml(sc.tag)}</span>
+              <span class="cmd-pill text-xs ${isActive ? 'bg-white border-indigo-300 text-indigo-700' : ''}">${escapeHtml(sc.cmd)}</span>
+            </div>
+            <p class="mt-1 text-sm font-bold ${isActive ? 'text-indigo-950' : 'text-slate-800'}">${escapeHtml(sc.title)}</p>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeScenarioId = btn.getAttribute('data-scenario');
+          renderDecisionWizard();
+        });
+      });
+
+      // Sync SVG node highlights
+      document.querySelectorAll('#architecture-svg .svg-node').forEach(node => {
+        const nid = node.getAttribute('data-scenario');
+        if (nid === activeScenarioId) {
+          node.classList.add('active-node');
+          const bg = node.querySelector('rect.node-bg');
+          if (bg) bg.setAttribute('fill', '#eef2ff');
+        } else {
+          node.classList.remove('active-node');
+          const bg = node.querySelector('rect.node-bg');
+          if (bg) bg.setAttribute('fill', '#ffffff');
+        }
+      });
+
+      // Render active detail box
+      const active = SCENARIOS.find(s => s.id === activeScenarioId) || SCENARIOS[0];
+      const box = document.getElementById('decision-detail-box');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-bold text-white">推薦指令</span>
+            <span class="font-mono text-base font-extrabold text-indigo-900">${escapeHtml(active.cmd)}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="jump-to-featured-from-decision" class="rounded-lg border border-indigo-300 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">看完整教學 ↑</button>
+            <button type="button" class="copy-btn rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-700" data-copy="${escapeHtml(active.starter)}">複製起手式</button>
+          </div>
+        </div>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-800">${escapeHtml(active.why)}</p>
+        <div class="mt-3 rounded-xl bg-slate-900 p-3">
+          <div class="text-[11px] font-semibold text-slate-400 mb-1">建議起手提示詞範本：</div>
+          <pre class="overflow-x-auto text-xs text-emerald-300"><code>${escapeHtml(active.starter)}</code></pre>
+        </div>
+      `;
+
+      attachCopyListeners(box);
+      const jumpBtn = document.getElementById('jump-to-featured-from-decision');
+      if (jumpBtn) {
+        jumpBtn.addEventListener('click', () => {
+          expandedCards.add(active.id);
+          renderFeaturedCards();
+          const target = document.getElementById('card-' + active.id);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.classList.remove('highlight-pulse');
+            void target.offsetWidth;
+            target.classList.add('highlight-pulse');
+          }
+        });
+      }
+    }
+
+    // ============================================================
+    // 7. RENDER FULL 31-COMMAND CATALOG & FILTERS
+    // ============================================================
+    function renderCategoryFilters() {
+      const cats = ['all', ...Array.from(new Set(FULL_CATALOG.map(c => c.category)))];
+      const container = document.getElementById('category-filters');
+      container.innerHTML = cats.map(cat => {
+        const active = catalogState.category === cat;
+        const label = cat === 'all' ? '全部分類（31）' : `${cat}（${FULL_CATALOG.filter(c => c.category === cat).length}）`;
+        return `
+          <button type="button" data-cat="${escapeHtml(cat)}" class="cat-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+            active ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }">${escapeHtml(label)}</button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catalogState.category = btn.getAttribute('data-cat');
+          renderCategoryFilters();
+          renderCatalogGrid();
+        });
+      });
+    }
+
+    function renderCatalogGrid() {
+      const q = catalogState.query.trim().toLowerCase();
+      const filtered = FULL_CATALOG.filter(item => {
+        const matchCat = catalogState.category === 'all' || item.category === catalogState.category;
+        const matchSurface = catalogState.surface === 'all' || item.surfaces.includes(catalogState.surface);
+        const matchQuery = !q ||
+          item.cmd.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.enCat.toLowerCase().includes(q) ||
+          item.surfaceNote.toLowerCase().includes(q);
+        return matchCat && matchSurface && matchQuery;
+      });
+
+      const countEl = document.getElementById('catalog-count');
+      countEl.textContent = `顯示 ${filtered.length} / ${FULL_CATALOG.length} 個指令`;
+
+      const grid = document.getElementById('catalog-grid');
+      const empty = document.getElementById('catalog-empty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="flex flex-col justify-between rounded-xl border ${item.featured ? 'border-indigo-200 bg-indigo-50/25' : 'border-slate-200 bg-white'} p-4 shadow-sm transition-all hover:border-indigo-300 hover:shadow">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" class="copy-btn cmd-pill bg-white hover:border-indigo-400 hover:text-indigo-700" title="點擊複製指令" data-copy="${escapeHtml(item.cmd)}">${escapeHtml(item.cmd)}</button>
+                ${item.featured ? '<span class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800">★ 精選</span>' : ''}
+              </div>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-indigo-600 shrink-0">文件 ↗</a>
+            </div>
+            <div class="mt-2 text-[11px] font-bold text-slate-400">${escapeHtml(item.category)}</div>
+            <p class="mt-1 text-sm leading-relaxed text-slate-700">${escapeHtml(item.desc)}</p>
+          </div>
+          <div class="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
+            <span class="font-medium">${escapeHtml(item.surfaceNote)}</span>
+            <button type="button" class="copy-btn font-semibold text-indigo-600 hover:underline" data-copy="${escapeHtml(item.cmd)}">複製</button>
+          </div>
+        </div>
+      `).join('');
+
+      attachCopyListeners(grid);
+    }
+
+    function attachCopyListeners(root) {
+      root.querySelectorAll('.copy-btn').forEach(btn => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const text = btn.getAttribute('data-copy');
+          if (text) copyText(text);
+        });
+      });
+    }
+
+    // ============================================================
+    // 8. INIT & EVENT BINDINGS
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedQuickBar();
+      renderFeaturedCards();
+      renderDecisionWizard();
+      renderCategoryFilters();
+      renderCatalogGrid();
+      attachCopyListeners(document);
+
+      // Expand / Collapse all featured cards
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        FEATURED_COMMANDS.forEach(c => expandedCards.add(c.id));
+        renderFeaturedCards();
+      });
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        expandedCards.clear();
+        renderFeaturedCards();
+      });
+
+      // SVG Node bidirectional click (ignores drag text-selection)
+      document.querySelectorAll('#architecture-svg .svg-node').forEach(node => {
+        node.addEventListener('click', () => {
+          const sel = window.getSelection ? window.getSelection().toString() : '';
+          if (sel && sel.trim().length > 0) return;
+          const sid = node.getAttribute('data-scenario');
+          if (sid) {
+            activeScenarioId = sid;
+            renderDecisionWizard();
+          }
+        });
+      });
+
+      // Search input
+      const searchInput = document.getElementById('catalog-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', () => {
+        catalogState.query = searchInput.value;
+        clearBtn.classList.toggle('hidden', !catalogState.query);
+        renderCatalogGrid();
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        catalogState.query = '';
+        clearBtn.classList.add('hidden');
+        renderCatalogGrid();
+      });
+
+      // Surface filter pills
+      document.querySelectorAll('.surface-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catalogState.surface = btn.getAttribute('data-surface');
+          document.querySelectorAll('.surface-btn').forEach(b => {
+            const isAct = b.getAttribute('data-surface') === catalogState.surface;
+            b.className = isAct
+              ? 'surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-indigo-600 text-white shadow-sm'
+              : 'surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+          });
+          renderCatalogGrid();
+        });
+      });
+
+      // Reset all filters
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        catalogState.query = '';
+        catalogState.category = 'all';
+        catalogState.surface = 'all';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        document.querySelectorAll('.surface-btn').forEach(b => {
+          const isAct = b.getAttribute('data-surface') === 'all';
+          b.className = isAct
+            ? 'surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-indigo-600 text-white shadow-sm'
+            : 'surface-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderCategoryFilters();
+        renderCatalogGrid();
+      });
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity 實戰教學：用 /swarm 與 /browser 打造 3D 瀏覽器世界 (Skycrest Archipelago)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpolygon points='32,12 52,44 12,44' fill='%2338bdf8'/%3E%3Cpolygon points='32,22 44,44 20,44' fill='%23818cf8'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+    svg text {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .svg-node:hover {
+      filter: drop-shadow(0 6px 14px rgba(14, 165, 233, 0.28));
+    }
+    .svg-node.is-active rect.node-card {
+      stroke-width: 3;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+    }
+    .code-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .timeline-line {
+      position: absolute;
+      left: 1.25rem;
+      top: 2.25rem;
+      bottom: 1.5rem;
+      width: 2px;
+      background: linear-gradient(180deg, #38bdf8 0%, #6366f1 55%, #10b981 100%);
+    }
+    @media (min-width: 640px) {
+      .timeline-line {
+        left: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">已複製到剪貼簿</span>
+  </div>
+
+  <!-- Sticky Single-Line Navbar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </span>
+        <div class="truncate">
+          <div class="font-bold text-slate-900 text-sm sm:text-base leading-tight truncate">Skycrest Archipelago 教學</div>
+          <div class="text-xs text-slate-500 hidden sm:block truncate">Google Antigravity 3D 瀏覽器世界實戰指南</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600" aria-label="主要導覽">
+        <a href="#guide" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">導讀總覽</a>
+        <a href="#prereqs" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">環境需求</a>
+        <a href="#architecture" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">平行架構</a>
+        <a href="#simulator" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">3D 預覽器</a>
+        <a href="#steps" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">五步驟實作</a>
+        <a href="#guardrails" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">設計原理</a>
+        <a href="#customize" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">進階改裝</a>
+        <a href="#troubleshooting" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">排解指南</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://antigravity.google/docs/learn/build-3d-browser-world/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
+          <span>官方原文</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+        <a href="../aitools.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-bold border border-slate-200 transition shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        回 AI 工具箱
+      </a>
+      <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium text-slate-700">
+      <a href="#guide" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">1. 導讀總覽與生活化比喻</a>
+      <a href="#prereqs" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">2. 環境需求與 App / CLI 對照</a>
+      <a href="#architecture" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">3. 互動式 /swarm 多代理人架構圖</a>
+      <a href="#simulator" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">4. Skycrest Archipelago 3D 概念預覽器</a>
+      <a href="#steps" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">5. 五步驟單一垂直時間軸實作</a>
+      <a href="#guardrails" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">6. 四大護欄與設計原理</a>
+      <a href="#customize" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">7. 進階改裝提示詞工坊 (Make it yours)</a>
+      <a href="#troubleshooting" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">8. 常見問題排解與延伸學習</a>
+      <a href="https://antigravity.google/docs/learn/build-3d-browser-world/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sky-700 font-semibold hover:bg-sky-50">
+        <span>開啟官方文件原文</span>
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- Section 1: Hero & Top Reading Guide -->
+    <section id="guide" class="space-y-6">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-10 shadow-xl border border-slate-700/60">
+        <div class="relative z-10 max-w-4xl space-y-5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500 text-white hover:bg-sky-400 transition shadow-sm">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Antigravity Learn 學習首頁 (antigravity.google/docs/learn/)</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a href="https://antigravity.google/docs/learn/build-3d-browser-world/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 hover:bg-sky-500/30 border border-sky-400/35 transition">
+              <span>本篇原文</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Antigravity App &amp; CLI</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Three.js CDN · 免 Blender / Unity</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+            從空資料夾打造可遊玩的 3D 瀏覽器世界：<br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-amber-200">Skycrest Archipelago</span> 完整導覽
+          </h1>
+
+          <!-- One-sentence summary -->
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 sm:p-5">
+            <div class="text-xs uppercase tracking-wider font-bold text-sky-300 mb-1 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              一句話說明
+            </div>
+            <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
+              這份官方實戰指南示範如何在 <strong>Google Antigravity</strong> 中，只靠<strong>一段結構化的 <code>/swarm</code> 提示詞</strong>，將 3D 地形、滑翔翼物理、水晶玩法與測試拆給<strong>四位平行 AI 代理人</strong>從零建置低多邊形 3D 群島遊戲，再搭配 <strong><code>/browser</code></strong> 自動執行 WebGL 視覺與零錯誤驗收，全程不需安裝 Blender、Unity 或任何本機打包工具。
+            </p>
+          </div>
+
+          <!-- Everyday Life Analogy -->
+          <div class="rounded-2xl bg-amber-400/10 border border-amber-300/25 p-4 sm:p-5">
+            <div class="text-xs uppercase tracking-wider font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+              <i data-lucide="clapperboard" class="w-4 h-4"></i>
+              生活化比喻：電影劇組的平行分工
+            </div>
+            <p class="text-sm text-amber-50/95 leading-relaxed">
+              傳統單一 AI 對話就像「一個人同時當導演、美術、特技與剪接」，對話一長就容易忘東忘西或改壞檔案。<code>/swarm</code> 則像專業電影劇組：<strong>協調者（Coordinator）</strong>是總導演，一次指派四組人馬各自鎖定專屬檔案——<code>@world</code> 搭山海與浮島佈景、<code>@physics</code> 調滑翔翼與防穿模鏡頭、<code>@gameplay</code> 擺發光水晶與配樂 HUD、<code>@verifier</code> 先用數學公式驗收再透過 <code>/browser</code> 親自試飛截圖，彼此互不踩線！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reading Roadmap & 4 Core Practices -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Roadmap Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 text-slate-900 font-bold text-base">
+            <i data-lucide="map" class="w-5 h-5 text-sky-600"></i>
+            本頁閱讀路線圖
+          </div>
+          <ol class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>確認 <strong>App / CLI 環境需求</strong>與 Chrome 遠端偵錯設定</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>點擊 <strong>SVG 平行架構圖</strong>看懂 4 位代理人的檔案邊界</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>試玩內建 <strong>3D 概念預覽器</strong>（體驗 3 種天空與暴雨模式）</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>照<strong>五步驟時間軸</strong>複製官方提示詞並在 Port 4173 啟動</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span>吸收<strong>四大護欄心法</strong>、解鎖 3 種進階改裝與排解手冊</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 4 Practices -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-slate-900 font-bold text-base">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-600"></i>
+              透過這個範例，你會練到哪 4 項 AI 開發核心能力？
+            </div>
+            <span class="text-xs text-slate-400 hidden sm:inline">靈感源自 Google Three-Live 專案</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-100 space-y-1">
+              <div class="font-bold text-sky-900 text-sm">1. 提示詞與指令設計 (Prompting)</div>
+              <p class="text-xs text-slate-600 leading-relaxed">在單一起始提示詞內明確界定目標、檔案歸屬邊界、技術限制與驗收標準。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-1">
+              <div class="font-bold text-indigo-900 text-sm">2. 上下文視窗與 Token 管理</div>
+              <p class="text-xs text-slate-600 leading-relaxed">讓每個子系統在獨立乾淨的 Worker 上下文運作，避免單一超長對話塞爆記憶。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
+              <div class="font-bold text-emerald-900 text-sm">3. AI 代理人協作機制</div>
+              <p class="text-xs text-slate-600 leading-relaxed">在共享的 <code>/swarm</code> 看板上，協調具名平行工作者與獨立的 <code>@verifier</code>。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100 space-y-1">
+              <div class="font-bold text-amber-900 text-sm">4. 驗證與護欄 (Verification)</div>
+              <p class="text-xs text-slate-600 leading-relaxed">結合快速的 <code>node --test</code> 數學斷言，與 <code>/browser</code> 即時畫面及 Console 零錯誤檢查。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Prerequisites & App vs CLI Side-by-Side -->
+    <section id="prereqs" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Before You Start</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">開始前準備：環境需求與雙平台對照</h2>
+        </div>
+        <p class="text-sm text-slate-500">免裝 Blender、Unity 或任何外部貼圖包</p>
+      </div>
+
+      <!-- Availability Callout -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-5 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+        <div class="text-sm text-amber-950 space-y-1 leading-relaxed">
+          <div class="font-bold">可用性與配額提醒（Availability &amp; Quota）</div>
+          <p>
+            <strong><code>/swarm</code> (Preview)</strong>：支援 Antigravity App 與 Antigravity CLI 的所有方案（企業／商業帳號需管理員開啟權限）。請注意：<strong>平行 Worker 消耗配額的速度會比單線程更快</strong>。
+          </p>
+        </div>
+      </div>
+
+      <!-- Side-by-Side 2-Column Comparison: App vs CLI -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                <i data-lucide="app-window" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900">Antigravity App（桌面應用）</h3>
+                <p class="text-xs text-slate-500">適合個人 Google 帳號與視覺化側邊欄操作</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">v2.30.0+</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>內建瀏覽器驗收</strong>：個人帳號需 <code>v2.30.0+</code>；若要使用「匯出 .glb 下載核准提示」則需 <code>v2.31.0+</code>。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>專案建立</strong>：左側欄點 <code>New Project</code> → <code>Add Folder</code> 選取空資料夾 → <code>Create</code>。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>看板監控</strong>：點選回覆中的 <code>Open the Swarm UI</code>，在側邊欄切換 <code>Board</code> / <code>Members</code> / <code>Graph</code>。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                <i data-lucide="terminal" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900">Antigravity CLI (<code>agy</code>) / 企業帳號</h3>
+                <p class="text-xs text-slate-500">適合終端機開發者與商業／企業帳號環境</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Chrome v144+</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>本機 Chrome 後端</strong>：使用本機 Google Chrome <code>v144+</code>，須先開啟 <code>chrome://inspect/#remote-debugging</code>。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>必要 PATH</strong>：確保 <code>npx</code> 位於系統 <code>PATH</code> 內，供 CLI 的 <code>/browser</code> 呼叫。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>終端機快捷鍵</strong>：<code>/swarm board</code> 或 <code>Alt + S</code> 開全螢幕看板；<code>Alt + J</code> 跳至待核准項目；<code>Ctrl + K</code> 快速核准。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Requirements Summary Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/70 font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="list-checks" class="w-4 h-4 text-sky-600"></i>
+          官方環境需求總表
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 bg-slate-50/40">
+                <th class="py-3 px-6 font-semibold w-44">需求項目</th>
+                <th class="py-3 px-6 font-semibold">詳細規格</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slate-900">實作形式 (Format)</td>
+                <td class="py-3.5 px-6">單一起始提示詞（Single starter prompt） + 即時視覺驗收（Live visual check）</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slate-900">執行介面 (Surface)</td>
+                <td class="py-3.5 px-6">Antigravity App（<code>v2.30.0+</code> 支援內建瀏覽器；<code>v2.31.0+</code> 支援下載核准提示）或 Antigravity CLI（<code>agy</code>）</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slate-900">本機工具 (Local tools)</td>
+                <td class="py-3.5 px-6"><strong>Node.js 22+</strong>（執行 <code>node --test</code> 與 CLI <code>/browser</code> 所需之 <code>npx</code>）與 <strong>Python 3</strong>（啟動靜態網頁伺服器）。需具備網路連線以載入 Three.js CDN 模組。</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slate-900">瀏覽器後端</td>
+                <td class="py-3.5 px-6">個人 App 帳號（<code>v2.30.0+</code>）使用內建瀏覽器；CLI 與商業／企業帳號使用本機 Google Chrome <code>v144+</code> 並開啟 <code>chrome://inspect/#remote-debugging</code>。</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slate-900">MCP 或外掛</td>
+                <td class="py-3.5 px-6"><strong>完全不需要（None）</strong>。免安裝 Blender、Unity 或任何外部貼圖素材包。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Bidirectional SVG Architecture Diagram -->
+    <section id="architecture" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Parallel Multi-Agent Architecture</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">互動式 <code>/swarm</code> 四代理人分工架構圖</h2>
+        </div>
+        <p class="text-sm text-slate-500">點擊圖中任一節點或下方標籤，查看專屬檔案邊界與職責（圖中文字皆可直接選取複製）</p>
+      </div>
+
+      <!-- Quick Worker Selector Pills -->
+      <div class="flex flex-wrap gap-2" id="worker-pills" role="tablist" aria-label="切換檢視代理人">
+        <button type="button" data-worker-btn="coordinator" class="worker-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-900 text-white border-slate-900">Coordinator 總導演</button>
+        <button type="button" data-worker-btn="world" class="worker-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-200 hover:border-sky-400">@world 場景美術</button>
+        <button type="button" data-worker-btn="physics" class="worker-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-200 hover:border-indigo-400">@physics 滑翔物理</button>
+        <button type="button" data-worker-btn="gameplay" class="worker-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-200 hover:border-amber-400">@gameplay 玩法介面</button>
+        <button type="button" data-worker-btn="verifier" class="worker-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-200 hover:border-emerald-400">@verifier 雙層驗收</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Interactive SVG Canvas -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col justify-center">
+          <svg id="swarm-svg" viewBox="0 0 720 440" class="w-full h-auto" role="img" aria-label="Skycrest Archipelago /swarm 四代理人平行架構圖">
+            <defs>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              </marker>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              </marker>
+            </defs>
+
+            <!-- Background Grid Label -->
+            <rect x="12" y="12" width="696" height="416" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+            <text x="30" y="36" fill="#64748b" font-size="11" font-weight="700" letter-spacing="0.06em">SHARED /SWARM BOARD · 檔案邊界完全隔離，零編輯衝突</text>
+
+            <!-- Connectors: Coordinator -> 4 Workers -->
+            <path d="M 360 112 L 360 138 L 100 138 L 100 166" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)" />
+            <path d="M 360 112 L 360 138 L 273 138 L 273 166" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)" />
+            <path d="M 360 112 L 360 138 L 447 138 L 447 166" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)" />
+            <path d="M 360 112 L 360 138 L 620 138 L 620 166" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)" />
+
+            <!-- Connectors: Workers -> Verification Layer -->
+            <path d="M 100 284 L 100 320 L 295 320 L 295 342" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-emerald)" />
+            <path d="M 273 284 L 273 320 L 340 320 L 340 342" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-emerald)" />
+            <path d="M 447 284 L 447 320 L 385 320 L 385 342" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-emerald)" />
+            <path d="M 620 284 L 620 320 L 430 320 L 430 342" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-emerald)" />
+
+            <!-- Node: Coordinator -->
+            <g class="svg-node is-active" data-worker="coordinator">
+              <rect class="node-card" x="200" y="50" width="320" height="62" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+              <text x="360" y="75" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">/swarm Coordinator (協調者)</text>
+              <text x="360" y="96" text-anchor="middle" fill="#94a3b8" font-size="11">解析單一起始 Prompt → 拆分成 4 條平行任務線</text>
+            </g>
+
+            <!-- Node: @world -->
+            <g class="svg-node" data-worker="world">
+              <rect class="node-card" x="26" y="170" width="148" height="114" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+              <rect x="26" y="170" width="148" height="28" rx="14" fill="#0284c7" />
+              <text x="100" y="189" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">@world</text>
+              <text x="100" y="217" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">src/terrain_math.js</text>
+              <text x="100" y="234" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">src/world.js</text>
+              <text x="100" y="256" text-anchor="middle" fill="#475569" font-size="10">群島、海洋、松樹岩石</text>
+              <text x="100" y="271" text-anchor="middle" fill="#475569" font-size="10">4 浮島與 3 種天空 (T)</text>
+            </g>
+
+            <!-- Node: @physics -->
+            <g class="svg-node" data-worker="physics">
+              <rect class="node-card" x="199" y="170" width="148" height="114" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+              <rect x="199" y="170" width="148" height="28" rx="14" fill="#4f46e5" />
+              <text x="273" y="189" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">@physics</text>
+              <text x="273" y="222" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">src/player.js</text>
+              <text x="273" y="246" text-anchor="middle" fill="#475569" font-size="10">WASD / 方向鍵、Space 滑翔</text>
+              <text x="273" y="261" text-anchor="middle" fill="#475569" font-size="10">Shift 加速、著陸判定</text>
+              <text x="273" y="276" text-anchor="middle" fill="#475569" font-size="10">防穿模 Follow/Orbit (C)</text>
+            </g>
+
+            <!-- Node: @gameplay -->
+            <g class="svg-node" data-worker="gameplay">
+              <rect class="node-card" x="373" y="170" width="148" height="114" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <rect x="373" y="170" width="148" height="28" rx="14" fill="#d97706" />
+              <text x="447" y="189" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">@gameplay</text>
+              <text x="447" y="214" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700">src/gameplay.js</text>
+              <text x="447" y="229" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700">index.html · src/main.js</text>
+              <text x="447" y="251" text-anchor="middle" fill="#475569" font-size="10">Three.js CDN Import Map</text>
+              <text x="447" y="266" text-anchor="middle" fill="#475569" font-size="10">8 發光水晶、音效、玻璃HUD</text>
+            </g>
+
+            <!-- Node: @verifier -->
+            <g class="svg-node" data-worker="verifier">
+              <rect class="node-card" x="546" y="170" width="148" height="114" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+              <rect x="546" y="170" width="148" height="28" rx="14" fill="#059669" />
+              <text x="620" y="189" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">@verifier</text>
+              <text x="620" y="219" text-anchor="middle" fill="#064e3b" font-size="10.5" font-weight="700">tests/world_math.test.mjs</text>
+              <text x="620" y="243" text-anchor="middle" fill="#475569" font-size="10">Node 地形與水晶單元測試</text>
+              <text x="620" y="258" text-anchor="middle" fill="#475569" font-size="10">啟動 :4173 本機伺服器</text>
+              <text x="620" y="273" text-anchor="middle" fill="#475569" font-size="10">/browser 截圖與 0 錯誤檢查</text>
+            </g>
+
+            <!-- Bottom Verification Result Box -->
+            <g class="svg-node" data-worker="verifier">
+              <rect class="node-card" x="120" y="346" width="480" height="62" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2" />
+              <text x="360" y="372" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">雙層自動驗收：node --test + /browser (http://localhost:4173)</text>
+              <text x="360" y="393" text-anchor="middle" fill="#a7f3d0" font-size="11">驗證高程數學有限值、3 種天空切換、滑翔操作、攝影機不穿模、Console 0 錯誤</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Dynamic Detail Inspector Panel -->
+        <div id="worker-detail-panel" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <!-- Filled dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Live Interactive 3D Concept Simulator -->
+    <section id="simulator" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Interactive Live Preview</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Skycrest Archipelago 3D 概念預覽器</h2>
+        </div>
+        <p class="text-sm text-slate-500">直接體驗官方教學打造出的低多邊形群島、3 種天空預設（按 <kbd class="px-1.5 py-0.5 bg-slate-200 rounded text-xs font-mono">T</kbd>）與視角切換（按 <kbd class="px-1.5 py-0.5 bg-slate-200 rounded text-xs font-mono">C</kbd>）</p>
+      </div>
+
+      <div class="rounded-3xl bg-slate-900 border border-slate-700 shadow-xl overflow-hidden">
+        <!-- Simulator Controls Bar -->
+        <div class="px-4 sm:px-6 py-3.5 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-400 mr-1">天空模式 (T):</span>
+            <button type="button" data-sky="daylight" class="sky-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-sky-500 text-white">☀️ Daylight</button>
+            <button type="button" data-sky="sunset" class="sky-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">🌇 Golden Sunset</button>
+            <button type="button" data-sky="starlight" class="sky-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">✨ Starlight</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="cam-toggle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5">
+              <i data-lucide="video" class="w-3.5 h-3.5"></i>
+              <span id="cam-label">視角: Orbit 環繞 (C)</span>
+            </button>
+            <button type="button" id="rain-toggle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">🌧️ 暴雨模式: 關</button>
+            <button type="button" id="rings-toggle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">⭕ 6 光環競速: 關</button>
+          </div>
+        </div>
+
+        <!-- Three.js Canvas Container -->
+        <div class="relative h-80 sm:h-96 w-full bg-slate-900 select-none" id="three-container">
+          <canvas id="skycrest-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- Glass HUD Overlay (mirrors @gameplay spec) -->
+          <div class="absolute top-3 left-3 pointer-events-none bg-slate-950/55 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2 text-white text-xs space-y-1">
+            <div class="font-bold text-sky-300 flex items-center gap-1.5">
+              <span>🏝️ Skycrest Archipelago</span>
+              <span id="hud-sky-badge" class="px-1.5 py-0.5 rounded bg-sky-500/30 text-[10px]">Daylight</span>
+            </div>
+            <div class="text-slate-200 flex items-center gap-3">
+              <span>💎 水晶: <strong>8 / 8</strong></span>
+              <span>☁️ 浮島: <strong>4</strong></span>
+              <span id="hud-mode-badge" class="text-emerald-300">地形防穿模: ON</span>
+            </div>
+          </div>
+
+          <div class="absolute bottom-3 left-3 pointer-events-none bg-slate-950/55 backdrop-blur-md border border-white/10 rounded-lg px-3 py-1.5 text-[11px] text-slate-300">
+            提示：拖曳畫面旋轉視角 · 按 <kbd class="px-1 bg-white/15 rounded">T</kbd> 切天空 · 按 <kbd class="px-1 bg-white/15 rounded">C</kbd> 切跟隨／環繞鏡頭
+          </div>
+        </div>
+
+        <!-- Simulated /browser Verification Bar -->
+        <div class="px-4 sm:px-6 py-4 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="browser-sim-log" class="font-mono text-xs text-emerald-400 leading-relaxed">
+            [Ready] 模擬 /browser 驗收待命 — 點擊右側按鈕自動巡檢 3 種天空模式與 Console 狀態。
+          </div>
+          <button type="button" id="run-browser-sim-btn" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 justify-center">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i>
+            <span>執行模擬 /browser 巡檢</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 5-Step Single Vertical Timeline -->
+    <section id="steps" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Build It Step by Step</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">五步驟單一垂直時間軸實作教學</h2>
+        </div>
+
+        <!-- Global App / CLI Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-200/80 p-1 self-start sm:self-auto" role="group" aria-label="切換操作介面">
+          <button type="button" data-platform="app" class="platform-btn px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm">Antigravity App</button>
+          <button type="button" data-platform="cli" class="platform-btn px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Antigravity CLI (agy)</button>
+        </div>
+      </div>
+
+      <!-- Single Vertical Timeline -->
+      <div class="relative space-y-6">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <!-- Step 1 -->
+        <article class="relative pl-12 sm:pl-16">
+          <div class="absolute left-0 top-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-sky-600 text-white font-extrabold text-base flex items-center justify-center shadow-md ring-4 ring-slate-50">1</div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">建立空資料夾 <code>skycrest-archipelago</code> 並開啟專案</h3>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">初始化工作區</span>
+            </div>
+            <div class="platform-app-view text-sm text-slate-600 space-y-2 leading-relaxed">
+              <p>使用 Finder、檔案總管或資料夾選擇器建立一個名為 <code>skycrest-archipelago</code> 的空資料夾。</p>
+              <p>在 <strong>Antigravity App</strong> 左側邊欄點擊 <strong>New Project</strong> 圖示 → 點擊 <strong>Add Folder</strong> 選擇 <code>skycrest-archipelago</code> → 點擊 <strong>Create</strong>。</p>
+            </div>
+            <div class="platform-cli-view hidden space-y-2">
+              <p class="text-sm text-slate-600">在終端機建立資料夾並於其中啟動 <code>agy</code>：</p>
+              <div class="relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs sm:text-sm overflow-x-auto code-scroll">
+                <button type="button" class="copy-btn absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-sans font-semibold transition" data-copy="mkdir skycrest-archipelago && cd skycrest-archipelago&#10;agy">複製</button>
+<pre class="pr-16"><code>mkdir skycrest-archipelago && cd skycrest-archipelago
+agy</code></pre>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="relative pl-12 sm:pl-16">
+          <div class="absolute left-0 top-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-indigo-600 text-white font-extrabold text-base flex items-center justify-center shadow-md ring-4 ring-slate-50">2</div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">貼上並執行單一起始 <code>/swarm</code> 提示詞</h3>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">核心步驟 · 一句發動四代理人</span>
+            </div>
+            <p class="text-sm text-slate-600">先確認 <code>skycrest-archipelago</code> 是目前的活躍專案，再將以下官方完整提示詞貼入對話框或 <code>agy</code>：</p>
+
+            <div class="relative rounded-xl bg-slate-900 text-slate-100 p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto code-scroll">
+              <button type="button" class="copy-btn absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-sans font-bold transition" data-copy='/swarm Build a playable 3D explorer ("Skycrest Archipelago") using a Three.js CDN import map in index.html (no bundler or npm install) in four slices: @world (src/terrain_math.js, src/world.js: island, ocean, pines, rocks, 4 sky islands, clouds, Daylight/Golden Sunset/Starlight presets toggled with T), @physics (src/player.js: glider with WASD or arrow-key movement, Space jump/glide, Shift boost, island landings, terrain-clamped Follow and C-key Orbit camera), @gameplay (src/gameplay.js, index.html, src/main.js: 8 glowing crystals, Web Audio chimes, glass HUD, inline SVG favicon), and @verifier (tests/world_math.test.mjs Node tests for terrain, islands, and crystals, plus local server and /browser check of all 3 sky presets with zero console errors).'>複製提示詞</button>
+<pre class="whitespace-pre-wrap pr-24"><code><span class="text-sky-400 font-bold">/swarm</span> Build a playable 3D explorer ("Skycrest Archipelago") using a Three.js CDN import map in index.html (no bundler or npm install) in four slices:
+<span class="text-cyan-300 font-bold">@world</span> (src/terrain_math.js, src/world.js: island, ocean, pines, rocks, 4 sky islands, clouds, Daylight/Golden Sunset/Starlight presets toggled with T),
+<span class="text-indigo-300 font-bold">@physics</span> (src/player.js: glider with WASD or arrow-key movement, Space jump/glide, Shift boost, island landings, terrain-clamped Follow and C-key Orbit camera),
+<span class="text-amber-300 font-bold">@gameplay</span> (src/gameplay.js, index.html, src/main.js: 8 glowing crystals, Web Audio chimes, glass HUD, inline SVG favicon), and
+<span class="text-emerald-300 font-bold">@verifier</span> (tests/world_math.test.mjs Node tests for terrain, islands, and crystals, plus local server and /browser check of all 3 sky presets with zero console errors).</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="relative pl-12 sm:pl-16">
+          <div class="absolute left-0 top-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-violet-600 text-white font-extrabold text-base flex items-center justify-center shadow-md ring-4 ring-slate-50">3</div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">在 Swarm Board 追蹤平行代理人即時進度</h3>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">觀察協作與截圖</span>
+            </div>
+            <div class="platform-app-view text-sm text-slate-600 space-y-2 leading-relaxed">
+              <p>在 Coordinator 的回覆中點擊 <strong>Open the Swarm UI</strong> 開啟 Swarm 側邊面板。</p>
+              <p>你可以在 <strong>Board</strong>（任務看板）、<strong>Members</strong>（成員狀態）與 <strong>Graph</strong>（依賴關係圖）之間自由切換，即時查看 <code>@world</code>、<code>@physics</code>、<code>@gameplay</code>、<code>@verifier</code> 的訊息、測試結果與截圖。</p>
+            </div>
+            <div class="platform-cli-view hidden text-sm text-slate-600 space-y-3 leading-relaxed">
+              <p>在 CLI 中輸入 <code>/swarm board</code> 或按 <kbd class="px-1.5 py-0.5 bg-slate-200 rounded font-mono text-xs">Alt + S</kbd> 開啟全螢幕即時看板。</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <kbd class="px-1.5 py-0.5 bg-slate-800 text-white rounded font-mono">Alt + J</kbd>
+                  <span class="ml-2 text-slate-700">快速跳至待核准項目（Pending approvals）</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <kbd class="px-1.5 py-0.5 bg-slate-800 text-white rounded font-mono">Ctrl + K</kbd>
+                  <span class="ml-2 text-slate-700">直接在提示列核准代理人請求</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="relative pl-12 sm:pl-16">
+          <div class="absolute left-0 top-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-600 text-white font-extrabold text-base flex items-center justify-center shadow-md ring-4 ring-slate-50">4</div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">本機驗證與啟動 Skycrest Archipelago</h3>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">http://localhost:4173</span>
+            </div>
+
+            <div class="platform-app-view text-sm text-slate-600 leading-relaxed">
+              <p>建置過程中 <code>@verifier</code> 已自動執行單元測試，並可直接從對話中幫你啟動或重啟本機伺服器。若伺服器尚未啟動，直接請 Antigravity 在 <strong>Port 4173</strong> 啟動或重啟 Skycrest Archipelago 即可。</p>
+            </div>
+
+            <div class="platform-cli-view hidden space-y-2">
+              <p class="text-sm text-slate-600">在 <code>skycrest-archipelago</code> 資料夾內手動執行單元測試並啟動靜態伺服器：</p>
+              <div class="relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs sm:text-sm overflow-x-auto code-scroll">
+                <button type="button" class="copy-btn absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-sans font-semibold transition" data-copy="node --test tests/world_math.test.mjs&#10;python3 -m http.server 4173">複製</button>
+<pre class="pr-16"><code>node --test tests/world_math.test.mjs
+python3 -m http.server 4173</code></pre>
+              </div>
+            </div>
+
+            <!-- Controls Cheat Sheet -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+              <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">開啟 http://localhost:4173 後的操作鍵一覽</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700">
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center gap-2">
+                  <kbd class="px-1.5 py-0.5 bg-slate-900 text-white rounded font-mono">WASD</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-900 text-white rounded font-mono">↑↓←→</kbd>
+                  <span>移動角色</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center gap-2">
+                  <kbd class="px-1.5 py-0.5 bg-slate-900 text-white rounded font-mono">Space</kbd>
+                  <span>跳躍／按住滑翔</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center gap-2">
+                  <kbd class="px-1.5 py-0.5 bg-slate-900 text-white rounded font-mono">Shift</kbd>
+                  <span>噴射加速 (Boost)</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center gap-2">
+                  <kbd class="px-1.5 py-0.5 bg-slate-900 text-white rounded font-mono">T</kbd>
+                  <span>切換 3 種天空預設</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center gap-2 sm:col-span-2">
+                  <kbd class="px-1.5 py-0.5 bg-slate-900 text-white rounded font-mono">C</kbd>
+                  <span>切換 Follow（跟隨）與 Orbit（環繞）攝影機</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="relative pl-12 sm:pl-16">
+          <div class="absolute left-0 top-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center shadow-md ring-4 ring-slate-50">5</div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">隨時執行 <code>/browser</code> 視覺與防穿模檢查</h3>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">修改場景後的自動化品管</span>
+            </div>
+            <p class="text-sm text-slate-600">之後每次修改場景，都能貼上這段提示詞讓 AI 自動開瀏覽器測試按鍵、截圖並檢查 Console 錯誤：</p>
+            <div class="relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto code-scroll">
+              <button type="button" class="copy-btn absolute top-2.5 right-2.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-sans font-bold transition" data-copy="/browser Open http://localhost:4173, verify zero console errors, cycle through Daylight, Golden Sunset, and Starlight modes with the T key, test WASD and Space gliding, and show screenshots confirming the camera never clips into terrain.">複製檢查指令</button>
+<pre class="whitespace-pre-wrap pr-28"><code><span class="text-emerald-400 font-bold">/browser</span> Open http://localhost:4173, verify zero console errors, cycle through Daylight, Golden Sunset, and Starlight modes with the T key, test WASD and Space gliding, and show screenshots confirming the camera never clips into terrain.</code></pre>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: Why It Works & 4 Reusable Guardrails -->
+    <section id="guardrails" class="space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Design Principles &amp; Guardrails</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">為什麼這套架構與提示詞如此有效？</h2>
+      </div>
+
+      <!-- 2-Column Why /swarm and /browser fit -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 font-bold text-slate-900">
+            <i data-lucide="layers" class="w-5 h-5 text-sky-600"></i>
+            清晰的檔案邊界防止覆寫衝突
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            地形數學、滑翔物理、水晶玩法與測試各自擁有完全獨立的檔案。<code>/swarm</code> 讓 <code>@world</code>、<code>@physics</code>、<code>@gameplay</code> 與 <code>@verifier</code> 平行開工，且<strong>閒置等待中的 Worker 不會消耗 Token</strong>。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 font-bold text-slate-900">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
+            單元測試與視覺檢查捕捉不同層級的 Bug
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <code>node --test</code> 負責驗證高程圖數學是否為有限數值（非 NaN）以及水晶座標是否正確；<code>/browser</code> 則開啟真實 WebGL 畫面，檢查 Console 日誌、三種天空光影與攝影機構圖是否乾淨無穿模。
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Reusable Guardrails -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="wrench" class="w-5 h-5 text-amber-600"></i>
+          藏在起始提示詞裡的「四大可重複使用護欄」
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-xs">護欄 1</span>
+              Three.js CDN Import Map (<code>index.html</code>)
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">省去 Vite/Webpack 打包設定，並避免在終端機沙盒內觸發 <code>npm install</code> 網路權限提示，開箱即跑。</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs">護欄 2</span>
+              純數學模組 (<code>src/terrain_math.js</code>)
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">把地形高度計算與渲染解耦，讓 <code>@verifier</code> 在啟動瀏覽器前就能先跑極速的 <code>node --test</code> 斷言。</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs">護欄 3</span>
+              內嵌 SVG Favicon (<code>data:image/svg+xml</code>)
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">徹底消除瀏覽器自動請求 <code>/favicon.ico</code> 產生的 404 雜訊，確保 <code>/browser</code> 的「零 Console 錯誤」驗收精準可靠。</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs">護欄 4</span>
+              地形箝制攝影機規則 (<code>@physics</code>)
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">明確規定 Follow 與 Orbit 攝影機高度必須高於山坡與樹木，並搭配 <code>/browser</code> 截圖實證絕不穿模。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Make It Yours (3 Follow-up Prompts) -->
+    <section id="customize" class="space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Make It Yours</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">進階改裝提示詞工坊（3 種擴充玩法）</h2>
+        <p class="text-sm text-slate-500 mt-1">群島成功啟動後，直接把下面任一段提示詞貼回原本的 <code>skycrest-archipelago</code> 對話即可升級功能。</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="flex flex-wrap border-b border-slate-200 bg-slate-50" role="tablist" aria-label="進階改裝選項">
+          <button type="button" data-mod-tab="rain" class="mod-tab px-5 py-3.5 text-sm font-bold border-b-2 border-sky-600 text-sky-700 bg-white transition">🌧️ 暴雨模式（入門快改）</button>
+          <button type="button" data-mod-tab="race" class="mod-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">⏱️ 60 秒光環競速（中階）</button>
+          <button type="button" data-mod-tab="export" class="mod-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">📦 匯出 .glb 3D 模型（匯出）</button>
+        </div>
+
+        <div id="mod-panel" class="p-6 space-y-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Troubleshooting Accordion & Next Steps -->
+    <section id="troubleshooting" class="space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Troubleshooting &amp; Next Steps</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">常見問題排解與延伸學習</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-accordion">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="true">
+            <span class="font-bold text-slate-900 text-sm sm:text-base">1. 跳出 <code>localhost:4173</code> 站台執行核准提示（Site approval prompt）</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform rotate-180 shrink-0"></i>
+          </button>
+          <div class="faq-body px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            在 <code>Request Review</code> 或 <code>Auto</code> 模式下，<code>/browser</code> 會詢問 <code>Allow executing actions on this URL?</code>。請選擇 <strong>Yes, allow localhost:4173 in this conversation</strong>，即可授權本對話執行自動化視覺檢查。
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
+            <span class="font-bold text-slate-900 text-sm sm:text-base">2. Port <code>4173</code> 顯示已被佔用（already in use）</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform shrink-0"></i>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 space-y-2">
+            <p>這通常代表 <code>@verifier</code> 剛剛啟動的伺服器還在背景運行！你可以：</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>直接打開瀏覽器前往 <code>http://localhost:4173</code> 遊玩。</li>
+              <li>在對話中請 Antigravity 換一個 Port 重啟 Skycrest Archipelago。</li>
+              <li>或在終端機手動執行 <code>python3 -m http.server 4174</code> 改用 4174 埠。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
+            <span class="font-bold text-slate-900 text-sm sm:text-base">3. CLI 或企業帳號的 <code>/browser</code> 無法連線至 Chrome</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform shrink-0"></i>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            請開啟本機 Google Chrome（確認版本為 <code>v144+</code>），在網址列輸入 <code>chrome://inspect/#remote-debugging</code>，勾選開啟 <strong>Allow remote debugging for this browser instance</strong>，並在彈出授權視窗時於 <strong>60 秒內</strong>點擊 <strong>Allow</strong>。
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
+            <span class="font-bold text-slate-900 text-sm sm:text-base">4. 在 macOS 上按 <code>Alt + S</code> 無法開啟 CLI Swarm 看板</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform shrink-0"></i>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            請將你的終端機設定為把 <code>Option</code> 鍵當作 <code>Alt (Meta)</code> 傳送；或者直接輸入指令 <code>/swarm board</code>，這個指令在任何終端機環境下都能正常開啟。
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Steps Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <a href="https://antigravity.google/docs/learn/build-3d-browser-world/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-sky-400 hover:shadow-md transition space-y-2">
+          <div class="text-xs font-bold text-sky-600 uppercase">Feature Guide</div>
+          <div class="font-bold text-slate-900 group-hover:text-sky-700 flex items-center justify-between">
+            <span>Swarm (/swarm)</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-sky-600"></i>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">深入學習 Coordinator、具名 Worker 與 Verifier 如何在共享看板協同作戰。</p>
+        </a>
+
+        <a href="https://antigravity.google/docs/browser/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-400 hover:shadow-md transition space-y-2">
+          <div class="text-xs font-bold text-emerald-600 uppercase">Verification</div>
+          <div class="font-bold text-slate-900 group-hover:text-emerald-700 flex items-center justify-between">
+            <span>Browser use (/browser)</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600"></i>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">探索內建瀏覽器代理人、平行分頁操作與 Chrome DevTools 自動化檢查。</p>
+        </a>
+
+        <a href="https://antigravity.google/docs/learn/build-3d-browser-world/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-indigo-400 hover:shadow-md transition space-y-2">
+          <div class="text-xs font-bold text-indigo-600 uppercase">AI Foundations</div>
+          <div class="font-bold text-slate-900 group-hover:text-indigo-700 flex items-center justify-between">
+            <span>Prompting &amp; Instructions</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">回顧本次 3D 世界建置背後的提示詞結構解剖與約束護欄模式。</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>內容整理自 Google Antigravity 官方文件：<a href="https://antigravity.google/docs/learn/build-3d-browser-world/" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline font-medium">Build a playable 3D browser world</a></div>
+      <div>單一獨立 HTML 互動教學頁 · 內建 Three.js 概念預覽器</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Initialize Lucide icons
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // ------------------------------------------------------------------
+      // 1. Toast & Copy-to-Clipboard (with execCommand fallback)
+      // ------------------------------------------------------------------
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const text = document.getElementById('toast-text');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function copyText(str) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(() => {
+            showToast('已複製到剪貼簿');
+          }).catch(() => fallbackCopy(str));
+        } else {
+          fallbackCopy(str);
+        }
+      }
+
+      function fallbackCopy(str) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製到剪貼簿');
+        } catch (e) {
+          showToast('請手動選取並複製文字');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-btn');
+        if (btn && btn.dataset.copy) {
+          copyText(btn.dataset.copy);
+        }
+      });
+
+      // ------------------------------------------------------------------
+      // 2. Mobile Navigation Toggle
+      // ------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // 3. Bidirectional Interactive SVG Architecture Panel
+      // ------------------------------------------------------------------
+      const WORKERS = {
+        coordinator: {
+          badge: '總導演 / 任務拆解中樞',
+          badgeClass: 'bg-slate-900 text-sky-300',
+          title: '/swarm Coordinator（協調者）',
+          files: ['共享 /swarm 看板（Board / Members / Graph）'],
+          analogy: '就像電影總導演，拿到劇本後立刻把場景、特技、道具、品管分派給四個專業小組同步開拍。',
+          duties: [
+            '解析單一起始提示詞中的四個切片（@world、@physics、@gameplay、@verifier）。',
+            '確保每位 Worker 只修改自己擁有的檔案，從根源杜絕合併衝突。',
+            '閒置等待中的 Worker 停留在看板上不消耗 Token，提升效率。'
+          ],
+          slice: '/swarm Build a playable 3D explorer ("Skycrest Archipelago") using a Three.js CDN import map in index.html (no bundler or npm install) in four slices...'
+        },
+        world: {
+          badge: '場景美術組',
+          badgeClass: 'bg-sky-100 text-sky-800',
+          title: '@world（程序化世界與光影）',
+          files: ['src/terrain_math.js', 'src/world.js'],
+          analogy: '負責蓋島嶼、灌海水、種松樹與打光，並把「地形高度公式」獨立成純數學檔方便驗算。',
+          duties: [
+            '建置程序化群島地形、動態波浪海洋、Instanced 實例化松樹與岩石。',
+            '打造 4 座漂浮天空島與雲朵。',
+            '實作三種天空光影預設：Daylight、Golden Sunset、Starlight（按 T 鍵循環切換）。'
+          ],
+          slice: '@world (src/terrain_math.js, src/world.js: island, ocean, pines, rocks, 4 sky islands, clouds, Daylight/Golden Sunset/Starlight presets toggled with T)'
+        },
+        physics: {
+          badge: '載具與攝影機物理組',
+          badgeClass: 'bg-indigo-100 text-indigo-800',
+          title: '@physics（滑翔翼與防穿模鏡頭）',
+          files: ['src/player.js'],
+          analogy: '負責設計滑翔翼飛行的手感與跟拍攝影師走位，嚴格規定鏡頭永遠不能撞進山壁或樹叢。',
+          duties: [
+            '實作 WASD 與方向鍵移動、Space 跳躍與按住滑翔、Shift 噴射加速。',
+            '處理主島與 4 座漂浮天空島的著陸碰撞判定。',
+            '實作地形箝制（terrain-clamped）的 Follow 跟隨鏡頭與 C 鍵切換 Orbit 環繞鏡頭。'
+          ],
+          slice: '@physics (src/player.js: glider with WASD or arrow-key movement, Space jump/glide, Shift boost, island landings, terrain-clamped Follow and C-key Orbit camera)'
+        },
+        gameplay: {
+          badge: '道具、音效與介面組',
+          badgeClass: 'bg-amber-100 text-amber-800',
+          title: '@gameplay（水晶玩法與入口頁）',
+          files: ['src/gameplay.js', 'index.html', 'src/main.js'],
+          analogy: '負責把 Three.js 透過 CDN 接起來、藏好 8 顆發光水晶、加上清脆音效與透明玻璃介面。',
+          duties: [
+            '在 index.html 設定 Three.js CDN Import Map（免 bundler 與 npm install）。',
+            '加入 8 顆發光天空水晶、Web Audio 合成音效與玻璃擬態 HUD。',
+            '內嵌 data:image/svg+xml 的 inline SVG favicon，避免 404 干擾 Console 驗收。'
+          ],
+          slice: '@gameplay (src/gameplay.js, index.html, src/main.js: 8 glowing crystals, Web Audio chimes, glass HUD, inline SVG favicon)'
+        },
+        verifier: {
+          badge: '自動化品管驗收組',
+          badgeClass: 'bg-emerald-100 text-emerald-800',
+          title: '@verifier（單元測試 + 視覺巡檢）',
+          files: ['tests/world_math.test.mjs'],
+          analogy: '先拿計算機檢查每一座島的高度公式有沒有算錯，再親自開瀏覽器試飛、切三種天空並拍照存證。',
+          duties: [
+            '撰寫並執行 Node.js 單元測試（node --test），驗證高程有限值、浮島與水晶配置。',
+            '在本機 Port 4173 啟動伺服器。',
+            '使用 /browser 開啟 WebGL 場景，巡檢 3 種天空預設與鏡頭防穿模，確認 0 Console 錯誤。'
+          ],
+          slice: '@verifier (tests/world_math.test.mjs Node tests for terrain, islands, and crystals, plus local server and /browser check of all 3 sky presets with zero console errors)'
+        }
+      };
+
+      function renderWorkerDetail(key) {
+        const w = WORKERS[key] || WORKERS.coordinator;
+        const panel = document.getElementById('worker-detail-panel');
+        if (!panel) return;
+
+        const fileBadges = w.files.map((f) =>
+          `<code class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-800 text-xs font-mono">${f}</code>`
+        ).join('');
+
+        const dutyItems = w.duties.map((d) =>
+          `<li class="flex items-start gap-2 text-sm text-slate-600"><span class="text-sky-500 font-bold mt-0.5">•</span><span>${d}</span></li>`
+        ).join('');
+
+        panel.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${w.badgeClass}">${w.badge}</span>
+              <span class="text-xs text-slate-400">點擊左側節點切換</span>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900">${w.title}</h3>
+              <div class="mt-2 flex flex-wrap gap-1.5 items-center">
+                <span class="text-xs font-semibold text-slate-500 mr-1">負責檔案：</span>
+                ${fileBadges}
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950 leading-relaxed">
+              <strong>💡 劇組比喻：</strong>${w.analogy}
+            </div>
+            <ul class="space-y-2">${dutyItems}</ul>
+          </div>
+          <div class="pt-3 border-t border-slate-100 space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">對應提示詞切片原文</div>
+            <div class="p-3 rounded-xl bg-slate-900 text-slate-200 font-mono text-[11px] leading-relaxed break-words">${w.slice}</div>
+          </div>
+        `;
+
+        // Sync SVG highlight
+        document.querySelectorAll('#swarm-svg .svg-node').forEach((node) => {
+          node.classList.toggle('is-active', node.dataset.worker === key);
+        });
+
+        // Sync pill buttons
+        document.querySelectorAll('#worker-pills .worker-pill').forEach((btn) => {
+          const active = btn.dataset.workerBtn === key;
+          btn.classList.toggle('bg-slate-900', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-slate-900', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-slate-700', !active);
+          btn.classList.toggle('border-slate-200', !active);
+        });
+      }
+
+      document.querySelectorAll('#swarm-svg .svg-node').forEach((node) => {
+        node.addEventListener('click', () => {
+          const sel = window.getSelection ? window.getSelection().toString() : '';
+          if (sel && sel.trim().length > 0) return; // Allow selecting text without triggering click
+          renderWorkerDetail(node.dataset.worker);
+        });
+      });
+
+      document.querySelectorAll('#worker-pills .worker-pill').forEach((btn) => {
+        btn.addEventListener('click', () => renderWorkerDetail(btn.dataset.workerBtn));
+      });
+
+      renderWorkerDetail('coordinator');
+
+      // ------------------------------------------------------------------
+      // 4. Platform Switcher (App vs CLI) in Step-by-Step Timeline
+      // ------------------------------------------------------------------
+      function setPlatform(mode) {
+        document.querySelectorAll('.platform-btn').forEach((btn) => {
+          const active = btn.dataset.platform === mode;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-slate-900', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-slate-600', !active);
+        });
+        document.querySelectorAll('.platform-app-view').forEach((el) => {
+          el.classList.toggle('hidden', mode !== 'app');
+        });
+        document.querySelectorAll('.platform-cli-view').forEach((el) => {
+          el.classList.toggle('hidden', mode !== 'cli');
+        });
+      }
+
+      document.querySelectorAll('.platform-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setPlatform(btn.dataset.platform));
+      });
+
+      // ------------------------------------------------------------------
+      // 5. Make It Yours Tabs
+      // ------------------------------------------------------------------
+      const MODS = {
+        rain: {
+          level: '入門快改 (Quick Tweak)',
+          title: 'Rainstorm mode（暴雨模式）',
+          desc: '加入可切換的暴雨天氣效果：落雨粒子、深色風暴海浪，以及按住 Space 滑翔時出現在滑翔翼後方的發光光軌，並透過 /browser 確認幀率流暢且零錯誤。',
+          prompt: '/swarm Add a toggleable rainstorm mode with falling rain, dark storm waves, and glowing light trails behind the glider when holding Space to glide. Verify with /browser that frame rate stays smooth and console errors stay at zero.',
+          note: ''
+        },
+        race: {
+          level: '中階玩法 (Intermediate)',
+          title: '60-second ring race（60 秒天空光環競速）',
+          desc: '加入 6 個漂浮天空光環串聯 4 座天空島、60 秒倒數計時器與 localStorage 最佳紀錄排行榜；同時指派 @verifier 新增計時器啟動與重設的 Node 單元測試，並用 /browser 驗證在 390px 手機寬度下 HUD 依然清晰可讀。',
+          prompt: '/swarm Add 6 floating sky rings linking the four floating islands, a 60-second countdown timer, and a best-time scoreboard in localStorage. Have @verifier add Node unit tests for timer start and reset and verify the HUD stays readable at 390px mobile width with /browser.',
+          note: ''
+        },
+        export: {
+          level: '3D 檔案匯出 (Export)',
+          title: 'Save as a 3D file（一鍵匯出 .glb 模型）',
+          desc: '在畫面右上角 HUD 新增按鈕，呼叫 Three.js 內建的 GLTFExporter（three/addons/exporters/GLTFExporter.js）將整座島嶼下載為標準 .glb 3D 模型檔，可直接匯入其他 3D 軟體，並用 /browser 驗證下載乾淨無錯誤。',
+          prompt: "Add a top-right HUD button that downloads the island as a standard 3D model file (.glb) you can open in other 3D apps using Three.js's built-in GLTFExporter (three/addons/exporters/GLTFExporter.js), then verify in /browser that clicking it triggers a clean download with zero console errors.",
+          note: '💡 注意：在 Antigravity App 內建瀏覽器（v2.31.0+）中，blob: 檔案下載會暫停一次請求核准，點擊「Yes, allow this time」即可繼續。'
+        }
+      };
+
+      function renderMod(key) {
+        const m = MODS[key] || MODS.rain;
+        const panel = document.getElementById('mod-panel');
+        if (!panel) return;
+        const escapedPrompt = m.prompt.replace(/"/g, '&quot;');
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-slate-900">${m.title}</h3>
+            <span class="px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200 text-xs font-bold">${m.level}</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${m.desc}</p>
+          <div class="relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto code-scroll">
+            <button type="button" class="copy-btn absolute top-2.5 right-2.5 px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-sans font-bold transition" data-copy="${escapedPrompt}">複製改裝提示詞</button>
+            <pre class="whitespace-pre-wrap pr-28"><code>${m.prompt}</code></pre>
+          </div>
+          ${m.note ? `<div class="rounded-xl bg-sky-50 border border-sky-200 px-4 py-3 text-xs text-sky-900 font-medium">${m.note}</div>` : ''}
+        `;
+
+        document.querySelectorAll('.mod-tab').forEach((tab) => {
+          const active = tab.dataset.modTab === key;
+          tab.classList.toggle('border-sky-600', active);
+          tab.classList.toggle('text-sky-700', active);
+          tab.classList.toggle('bg-white', active);
+          tab.classList.toggle('border-transparent', !active);
+          tab.classList.toggle('text-slate-600', !active);
+        });
+      }
+
+      document.querySelectorAll('.mod-tab').forEach((tab) => {
+        tab.addEventListener('click', () => renderMod(tab.dataset.modTab));
+      });
+      renderMod('rain');
+
+      // ------------------------------------------------------------------
+      // 6. Troubleshooting Accordion
+      // ------------------------------------------------------------------
+      document.querySelectorAll('#faq-accordion .faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          if (!body) return;
+          const isHidden = body.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+          if (icon) icon.classList.toggle('rotate-180', !isHidden);
+        });
+      });
+
+      // ------------------------------------------------------------------
+      // 7. Interactive Three.js Mini-Simulator (Skycrest Archipelago)
+      // ------------------------------------------------------------------
+      function initSkycrestSimulator() {
+        const container = document.getElementById('three-container');
+        const canvas = document.getElementById('skycrest-canvas');
+        if (!container || !canvas || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+        } catch (err) {
+          container.innerHTML = '<div class="h-full flex items-center justify-center text-slate-300 text-sm p-6">此預覽環境暫不支援 WebGL，但不影響閱讀下方完整步驟教學。</div>';
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 220);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight, false);
+
+        // Lighting
+        const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e3a8a, 0.9);
+        scene.add(hemiLight);
+        const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
+        dirLight.position.set(18, 28, 14);
+        scene.add(dirLight);
+
+        // Ocean
+        const oceanGeo = new THREE.PlaneGeometry(140, 140, 28, 28);
+        oceanGeo.rotateX(-Math.PI / 2);
+        const oceanMat = new THREE.MeshStandardMaterial({
+          color: 0x0ea5e9,
+          roughness: 0.35,
+          metalness: 0.15,
+          flatShading: true
+        });
+        const ocean = new THREE.Mesh(oceanGeo, oceanMat);
+        ocean.position.y = -0.5;
+        scene.add(ocean);
+        const oceanBaseY = [];
+        for (let i = 0; i < oceanGeo.attributes.position.count; i++) {
+          oceanBaseY.push(oceanGeo.attributes.position.getY(i));
+        }
+
+        // Main Low-Poly Island
+        const mainIslandGroup = new THREE.Group();
+        const islandGeo = new THREE.ConeGeometry(8.5, 5.2, 8);
+        const islandMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, flatShading: true, roughness: 0.85 });
+        const mainPeak = new THREE.Mesh(islandGeo, islandMat);
+        mainPeak.position.y = 1.8;
+        mainIslandGroup.add(mainPeak);
+
+        const beachGeo = new THREE.CylinderGeometry(8.4, 9.8, 1.1, 8);
+        const beachMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, flatShading: true, roughness: 0.9 });
+        const beach = new THREE.Mesh(beachGeo, beachMat);
+        beach.position.y = -0.1;
+        mainIslandGroup.add(beach);
+
+        // Pines & Rocks on Main Island
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, flatShading: true });
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, flatShading: true });
+        const rockMat = new THREE.MeshStandardMaterial({ color: 0x64748b, flatShading: true });
+
+        const pineSpots = [
+          [-3.2, 2.0, 2.1], [2.8, 2.2, 2.6], [-1.8, 2.8, -2.5], [3.6, 1.6, -1.8],
+          [-4.8, 1.1, -0.8], [0.8, 3.3, 1.1], [4.5, 1.2, 1.5], [-2.5, 1.5, 4.1]
+        ];
+        pineSpots.forEach(([x, y, z]) => {
+          const tree = new THREE.Group();
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.9, 5), trunkMat);
+          trunk.position.y = 0.45;
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.85, 2.1, 6), leafMat);
+          cone.position.y = 1.6;
+          tree.add(trunk, cone);
+          tree.position.set(x, y - 0.5, z);
+          mainIslandGroup.add(tree);
+        });
+
+        [[-4.2, 0.7, 3.0], [4.6, 0.6, -3.2], [1.2, 0.8, -5.0], [-1.5, 0.7, 5.2]].forEach(([x, y, z]) => {
+          const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.65, 0), rockMat);
+          rock.position.set(x, y, z);
+          rock.scale.set(1.2, 0.7, 1.0);
+          mainIslandGroup.add(rock);
+        });
+        scene.add(mainIslandGroup);
+
+        // 4 Floating Sky Islands
+        const skyIslands = [];
+        const skyIslandCoords = [
+          [-14, 8.5, -10],
+          [15, 10.0, -9],
+          [13, 7.8, 13],
+          [-13, 9.2, 12]
+        ];
+        skyIslandCoords.forEach(([x, y, z], idx) => {
+          const g = new THREE.Group();
+          const top = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 2.8, 1.1, 7), islandMat);
+          const bottom = new THREE.Mesh(new THREE.ConeGeometry(2.8, 3.6, 7), rockMat);
+          bottom.rotation.x = Math.PI;
+          bottom.position.y = -2.35;
+          g.add(top, bottom);
+
+          // Small pine on sky island
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.8, 6), leafMat);
+          cone.position.set(0.7, 1.4, -0.4);
+          g.add(cone);
+
+          g.position.set(x, y, z);
+          g.userData = { baseY: y, phase: idx * 1.4 };
+          scene.add(g);
+          skyIslands.push(g);
+        });
+
+        // 8 Glowing Crystals
+        const crystals = [];
+        const crystalMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.7,
+          flatShading: true
+        });
+        const crystalCoords = [
+          [0, 5.4, 0], [-5.2, 2.4, 2.5], [5.0, 2.4, -2.5], [0, 3.1, 5.6],
+          [-14, 10.6, -10], [15, 12.1, -9], [13, 9.9, 13], [-13, 11.3, 12]
+        ];
+        crystalCoords.forEach(([x, y, z], idx) => {
+          const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), crystalMat);
+          c.position.set(x, y, z);
+          c.userData = { baseY: y, phase: idx * 0.9 };
+          scene.add(c);
+          crystals.push(c);
+        });
+
+        // Clouds
+        const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, transparent: true, opacity: 0.88 });
+        const clouds = [];
+        [[-18, 15, -18], [18, 16, -16], [0, 17, -22], [-20, 14, 15], [20, 15, 16]].forEach(([x, y, z]) => {
+          const cg = new THREE.Group();
+          for (let i = 0; i < 3; i++) {
+            const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(1.6 - i * 0.25, 0), cloudMat);
+            puff.position.set((i - 1) * 1.6, i === 1 ? 0.5 : 0, 0);
+            cg.add(puff);
+          }
+          cg.position.set(x, y, z);
+          scene.add(cg);
+          clouds.push(cg);
+        });
+
+        // Glider
+        const glider = new THREE.Group();
+        const wingMat = new THREE.MeshStandardMaterial({ color: 0xf97316, flatShading: true, emissive: 0x9a3412, emissiveIntensity: 0.25 });
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, flatShading: true });
+        const wing = new THREE.Mesh(new THREE.ConeGeometry(1.5, 2.4, 3), wingMat);
+        wing.rotation.x = Math.PI / 2;
+        wing.scale.set(1.4, 1, 0.16);
+        const fuselage = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 1.4), bodyMat);
+        fuselage.position.y = -0.25;
+        glider.add(wing, fuselage);
+        scene.add(glider);
+
+        // Glider Light Trail (shown in Rainstorm Mode)
+        const trailPoints = Array.from({ length: 18 }, () => new THREE.Vector3(0, 10, 0));
+        const trailGeo = new THREE.BufferGeometry().setFromPoints(trailPoints);
+        const trailMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+        const trailLine = new THREE.Line(trailGeo, trailMat);
+        trailLine.visible = false;
+        scene.add(trailLine);
+
+        // 6 Floating Sky Rings (Make It Yours: 60s Ring Race)
+        const ringsGroup = new THREE.Group();
+        const ringMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.65, flatShading: true });
+        const ringPath = [
+          [-10, 9.8, -5], [0, 10.8, -10], [10, 10.2, -4],
+          [11, 9.5, 6], [0, 9.2, 12], [-10, 9.6, 5]
+        ];
+        ringPath.forEach(([x, y, z], i) => {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.16, 6, 18), ringMat);
+          ring.position.set(x, y, z);
+          ring.rotation.y = (i / ringPath.length) * Math.PI * 2;
+          ringsGroup.add(ring);
+        });
+        ringsGroup.visible = false;
+        scene.add(ringsGroup);
+
+        // Rain Particles (Make It Yours: Rainstorm Mode)
+        const rainCount = 360;
+        const rainPos = new Float32Array(rainCount * 3);
+        for (let i = 0; i < rainCount; i++) {
+          rainPos[i * 3] = (Math.random() - 0.5) * 60;
+          rainPos[i * 3 + 1] = Math.random() * 26;
+          rainPos[i * 3 + 2] = (Math.random() - 0.5) * 60;
+        }
+        const rainGeo = new THREE.BufferGeometry();
+        rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+        const rainMat = new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.22, transparent: true, opacity: 0.75 });
+        const rainPoints = new THREE.Points(rainGeo, rainMat);
+        rainPoints.visible = false;
+        scene.add(rainPoints);
+
+        // Stars (visible in Starlight)
+        const starCount = 240;
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 140;
+          starPos[i * 3 + 1] = 16 + Math.random() * 45;
+          starPos[i * 3 + 2] = (Math.random() - 0.5) * 140;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const starPoints = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfef9c3, size: 0.32 }));
+        starPoints.visible = false;
+        scene.add(starPoints);
+
+        // Sky Presets
+        const SKY_PRESETS = {
+          daylight: {
+            label: 'Daylight',
+            bg: 0x7dd3fc,
+            fog: 0xbae6fd,
+            ocean: 0x0ea5e9,
+            hemiSky: 0xe0f2fe,
+            hemiGround: 0x0369a1,
+            dirColor: 0xfffbeb,
+            dirIntensity: 1.15,
+            stars: false
+          },
+          sunset: {
+            label: 'Golden Sunset',
+            bg: 0xfb923c,
+            fog: 0xfdba74,
+            ocean: 0x0f766e,
+            hemiSky: 0xfed7aa,
+            hemiGround: 0x7c2d12,
+            dirColor: 0xfde047,
+            dirIntensity: 1.25,
+            stars: false
+          },
+          starlight: {
+            label: 'Starlight',
+            bg: 0x0f172a,
+            fog: 0x1e1b4b,
+            ocean: 0x1e3a8a,
+            hemiSky: 0x818cf8,
+            hemiGround: 0x0f172a,
+            dirColor: 0xc7d2fe,
+            dirIntensity: 0.75,
+            stars: true
+          }
+        };
+
+        const skyOrder = ['daylight', 'sunset', 'starlight'];
+        let currentSky = 'daylight';
+        let cameraMode = 'orbit'; // 'orbit' | 'follow'
+        let rainMode = false;
+        let ringsMode = false;
+
+        let orbitTheta = 0.65;
+        let orbitPhi = 1.08;
+        const orbitRadius = 31;
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+
+        function applySky(key) {
+          currentSky = key;
+          const p = SKY_PRESETS[key];
+          const bgHex = rainMode ? 0x1e293b : p.bg;
+          scene.background = new THREE.Color(bgHex);
+          scene.fog = new THREE.FogExp2(rainMode ? 0x334155 : p.fog, rainMode ? 0.016 : 0.0085);
+          oceanMat.color.setHex(rainMode ? 0x0f172a : p.ocean);
+          hemiLight.color.setHex(p.hemiSky);
+          hemiLight.groundColor.setHex(p.hemiGround);
+          dirLight.color.setHex(p.dirColor);
+          dirLight.intensity = rainMode ? 0.55 : p.dirIntensity;
+          starPoints.visible = p.stars && !rainMode;
+
+          const badge = document.getElementById('hud-sky-badge');
+          if (badge) badge.textContent = rainMode ? `${p.label} + Rain` : p.label;
+
+          document.querySelectorAll('.sky-btn').forEach((btn) => {
+            const active = btn.dataset.sky === key;
+            btn.classList.toggle('bg-sky-500', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('bg-slate-800', !active);
+            btn.classList.toggle('text-slate-300', !active);
+          });
+        }
+
+        function toggleCameraMode() {
+          cameraMode = cameraMode === 'orbit' ? 'follow' : 'orbit';
+          const lbl = document.getElementById('cam-label');
+          if (lbl) lbl.textContent = cameraMode === 'orbit' ? '視角: Orbit 環繞 (C)' : '視角: Follow 跟隨 (C)';
+        }
+
+        // Control Listeners
+        document.querySelectorAll('.sky-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applySky(btn.dataset.sky));
+        });
+
+        const camBtn = document.getElementById('cam-toggle-btn');
+        if (camBtn) camBtn.addEventListener('click', toggleCameraMode);
+
+        const rainBtn = document.getElementById('rain-toggle-btn');
+        if (rainBtn) {
+          rainBtn.addEventListener('click', () => {
+            rainMode = !rainMode;
+            rainPoints.visible = rainMode;
+            trailLine.visible = rainMode;
+            rainBtn.textContent = rainMode ? '🌧️ 暴雨模式: 開' : '🌧️ 暴雨模式: 關';
+            rainBtn.classList.toggle('bg-sky-600', rainMode);
+            rainBtn.classList.toggle('text-white', rainMode);
+            rainBtn.classList.toggle('bg-slate-800', !rainMode);
+            applySky(currentSky);
+          });
+        }
+
+        const ringsBtn = document.getElementById('rings-toggle-btn');
+        if (ringsBtn) {
+          ringsBtn.addEventListener('click', () => {
+            ringsMode = !ringsMode;
+            ringsGroup.visible = ringsMode;
+            ringsBtn.textContent = ringsMode ? '⭕ 6 光環競速: 開' : '⭕ 6 光環競速: 關';
+            ringsBtn.classList.toggle('bg-amber-600', ringsMode);
+            ringsBtn.classList.toggle('text-white', ringsMode);
+            ringsBtn.classList.toggle('bg-slate-800', !ringsMode);
+          });
+        }
+
+        // Keyboard T & C
+        window.addEventListener('keydown', (e) => {
+          if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+          if (e.key === 't' || e.key === 'T') {
+            const next = skyOrder[(skyOrder.indexOf(currentSky) + 1) % skyOrder.length];
+            applySky(next);
+          } else if (e.key === 'c' || e.key === 'C') {
+            toggleCameraMode();
+          }
+        });
+
+        // Drag to Orbit
+        canvas.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging || cameraMode !== 'orbit') return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          orbitTheta -= dx * 0.008;
+          orbitPhi = Math.max(0.45, Math.min(1.38, orbitPhi - dy * 0.006));
+        });
+        window.addEventListener('pointerup', () => { isDragging = false; });
+
+        // Simulated /browser Verification Walkthrough
+        const simBtn = document.getElementById('run-browser-sim-btn');
+        const simLog = document.getElementById('browser-sim-log');
+        let simTimers = [];
+        if (simBtn && simLog) {
+          simBtn.addEventListener('click', () => {
+            simTimers.forEach(clearTimeout);
+            simTimers = [];
+            simBtn.disabled = true;
+            simBtn.classList.add('opacity-60');
+
+            const steps = [
+              { t: 0, sky: 'daylight', msg: '[1/4] /browser 開啟 http://localhost:4173 — 檢查 Daylight 光影與地形高程… Console errors: 0' },
+              { t: 1300, sky: 'sunset', msg: '[2/4] 按下 T 鍵切換至 Golden Sunset — 驗證 4 座浮島與 8 顆水晶渲染正常… Console errors: 0' },
+              { t: 2600, sky: 'starlight', msg: '[3/4] 按下 T 鍵切換至 Starlight — 測試滑翔翼移動與地形防穿模攝影機… Camera clip: NONE' },
+              { t: 3900, sky: 'daylight', msg: '[PASS] /browser 驗收完成：3 種天空截圖已存檔、0 console errors、無 /favicon.ico 404！' }
+            ];
+
+            steps.forEach((s, idx) => {
+              const id = setTimeout(() => {
+                applySky(s.sky);
+                simLog.textContent = s.msg;
+                if (idx === steps.length - 1) {
+                  simBtn.disabled = false;
+                  simBtn.classList.remove('opacity-60');
+                }
+              }, s.t);
+              simTimers.push(id);
+            });
+          });
+        }
+
+        // Resize handling
+        function handleResize() {
+          if (!container) return;
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 360;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+        window.addEventListener('resize', handleResize);
+        if (window.ResizeObserver) {
+          new ResizeObserver(handleResize).observe(container);
+        }
+
+        applySky('daylight');
+
+        // Animation loop
+        let t = 0;
+        let rafId = null;
+        function animate() {
+          rafId = requestAnimationFrame(animate);
+          t += 0.016;
+
+          // Ocean wave animation
+          const waveAmp = rainMode ? 0.55 : 0.22;
+          const posAttr = oceanGeo.attributes.position;
+          for (let i = 0; i < posAttr.count; i++) {
+            const x = posAttr.getX(i);
+            const z = posAttr.getZ(i);
+            posAttr.setY(i, oceanBaseY[i] + Math.sin(x * 0.22 + t * 2.2) * waveAmp + Math.cos(z * 0.2 + t * 1.8) * waveAmp);
+          }
+          posAttr.needsUpdate = true;
+
+          // Float sky islands & crystals
+          skyIslands.forEach((g) => {
+            g.position.y = g.userData.baseY + Math.sin(t * 1.1 + g.userData.phase) * 0.38;
+          });
+          crystals.forEach((c) => {
+            c.rotation.y += 0.025;
+            c.position.y = c.userData.baseY + Math.sin(t * 2.0 + c.userData.phase) * 0.25;
+          });
+
+          // Drift clouds
+          clouds.forEach((c, i) => {
+            c.position.x += 0.012 * (i % 2 === 0 ? 1 : -1);
+            if (c.position.x > 26) c.position.x = -26;
+            if (c.position.x < -26) c.position.x = 26;
+          });
+
+          // Glider flight path linking islands
+          const angle = t * 0.42;
+          const gx = Math.cos(angle) * 11.5;
+          const gz = Math.sin(angle) * 10.5;
+          const gy = 9.8 + Math.sin(angle * 2) * 1.2;
+          glider.position.set(gx, gy, gz);
+          const nextGx = Math.cos(angle + 0.08) * 11.5;
+          const nextGz = Math.sin(angle + 0.08) * 10.5;
+          const nextGy = 9.8 + Math.sin((angle + 0.08) * 2) * 1.2;
+          glider.lookAt(nextGx, nextGy, nextGz);
+
+          // Update trail
+          if (rainMode) {
+            trailPoints.pop();
+            trailPoints.unshift(new THREE.Vector3(gx, gy, gz));
+            trailGeo.setFromPoints(trailPoints);
+
+            const rAttr = rainGeo.attributes.position;
+            for (let i = 0; i < rainCount; i++) {
+              let ry = rAttr.getY(i) - 0.55;
+              if (ry < 0) ry = 26;
+              rAttr.setY(i, ry);
+            }
+            rAttr.needsUpdate = true;
+          }
+
+          // Camera positioning (terrain-clamped)
+          if (cameraMode === 'orbit') {
+            if (!isDragging) orbitTheta += 0.0025;
+            const cx = Math.sin(orbitPhi) * Math.cos(orbitTheta) * orbitRadius;
+            const cy = Math.max(4.5, Math.cos(orbitPhi) * orbitRadius + 6.5);
+            const cz = Math.sin(orbitPhi) * Math.sin(orbitTheta) * orbitRadius;
+            camera.position.set(cx, cy, cz);
+            camera.lookAt(0, 5.0, 0);
+          } else {
+            const backX = Math.cos(angle - 0.35) * 15.5;
+            const backZ = Math.sin(angle - 0.35) * 14.5;
+            camera.position.lerp(new THREE.Vector3(backX, Math.max(7.5, gy + 3.2), backZ), 0.08);
+            camera.lookAt(gx, gy - 0.5, gz);
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        if (rafId) cancelAnimationFrame(rafId);
+        animate();
+      }
+
+      window.addEventListener('load', initSkycrestSimulator);
+    })();
+  </script>
+</body>
+</html>

@@ -218,6 +218,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const aiStudioParamsStep = tool.id === 'tool-ai-studio-llm-params';
     const aiStudioParamsImgUrl = 'images_src/ok/20261202_ai_studio_llm_params_arch.png';
 
+    // 檢查是否有獨立的 工具 33-36 特寫
+    const quotaSplitStep = tool.id === 'tool-antigravity-quota-split';
+    const quotaSplitImgUrl = 'images_src/ok/20261208_antigravity_quota_split_arch.png';
+
+    const skycrest3dStep = tool.id === 'tool-antigravity-skycrest-3d';
+    const skycrest3dImgUrl = 'images_src/ok/20261208_antigravity_skycrest_3d_arch.png';
+
+    const slash31Step = tool.id === 'tool-antigravity-31-slash-commands';
+    const slash31ImgUrl = 'images_src/ok/20261208_antigravity_31_slash_commands_arch.png';
+
+    const multiAgent5Step = tool.id === 'tool-antigravity-5-multi-agent';
+    const multiAgent5ImgUrl = 'images_src/ok/20261208_antigravity_5_multi_agent_arch.png';
+
     let turboHighlightHtml = '';
     if (turboStep) {
       turboHighlightHtml = `
@@ -951,6 +964,169 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
 
+    let extraAntigravityHighlightHtml = '';
+    if (quotaSplitStep) {
+      extraAntigravityHighlightHtml = `
+        <!-- (2.578) 核心特寫：Gemini App 與 Antigravity 獨立額度與雙開協作 -->
+        <section class="section-card" style="border: 2px solid #3b82f6; background: linear-gradient(145deg, rgba(59, 130, 246, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(59, 130, 246, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #60a5fa; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-layer-group" style="color: #60a5fa; font-size: 1.2rem;"></i>
+              <span>Antigravity 2.38 × Gemini App 雙開協作與獨立額度架構</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(59, 130, 246, 0.2); color: #bfdbfe; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(59, 130, 246, 0.4);">
+              <i class="fa-solid fa-gauge-high"></i> 雙通道獨立計額 · 產能翻倍
+            </span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(59, 130, 246, 0.4); background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${quotaSplitImgUrl}" alt="Gemini App 與 Antigravity 額度雙開協作架構圖" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視「雙通道額度與協作架構圖」
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #3b82f6;">
+                <div style="font-weight: 700; color: #93c5fd; font-size: 0.9rem; margin-bottom: 4px;">💳 兩大獨立額度池（Pro 方案實測）</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">Gemini App（研究/Mac 任務）與 Antigravity IDE（5 小時滾動寫碼配額）分開計算，互不搶佔額度！</div>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #10b981;">
+                <div style="font-weight: 700; color: #6ee7b7; font-size: 0.9rem; margin-bottom: 4px;">⚡ Antigravity 2.38 14 大指令 + 33 章節詳解</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">完整覆蓋 Settings 權限防線、Remote Control/Agents、Plugins 與 3D 天冠群島範例實作。</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google_Antigravity _Gemini App 跟 Antigravity 額度分開算.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #2563eb, #3b82f6); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4); font-size: 0.92rem;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「額度分開算 &amp; 2.38 全功能教學」33 章節完整筆記</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    } else if (skycrest3dStep) {
+      extraAntigravityHighlightHtml = `
+        <!-- (2.578) 核心特寫：Skycrest Archipelago 3D 瀏覽器世界實戰架構 -->
+        <section class="section-card" style="border: 2px solid #06b6d4; background: linear-gradient(145deg, rgba(6, 182, 212, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(6, 182, 212, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(6, 182, 212, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #22d3ee; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-vr-cardboard" style="color: #22d3ee; font-size: 1.2rem;"></i>
+              <span>Skycrest Archipelago：/swarm 四代理人 × /browser 實機驗證架構</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(6, 182, 212, 0.2); color: #a5f3fc; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(6, 182, 212, 0.4);">
+              <i class="fa-solid fa-cubes"></i> Three.js 3D 飛行世界從零建置
+            </span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(6, 182, 212, 0.4); background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${skycrest3dImgUrl}" alt="/swarm 四代理人分工架構圖" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視「/swarm 四代理人平行分工架構圖」
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #06b6d4;">
+                <div style="font-weight: 700; color: #67e8f9; font-size: 0.9rem; margin-bottom: 4px;">🏝️ 四代理人模組隔離平行開發</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">地形建築、生物生態、音效物理、HUD 介面四路並進，從空資料夾快速組裝可玩 3D 世界。</div>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #10b981;">
+                <div style="font-weight: 700; color: #6ee7b7; font-size: 0.9rem; margin-bottom: 4px;">🌐 /browser 自主瀏覽器閉環試飛驗收</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">自動啟動本地伺服器並操作鍵盤滑鼠實機飛越檢查破圖與 Console 錯誤，內含 3D 概念預覽器與改裝提示詞！</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google_Antigravity __swarm_browser_3d_skycrest_archipelago.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #0891b2, #06b6d4); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(6, 182, 212, 0.4); font-size: 0.92rem;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「Skycrest Archipelago 3D 世界實戰指南」與概念預覽器</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    } else if (slash31Step) {
+      extraAntigravityHighlightHtml = `
+        <!-- (2.578) 核心特寫：完整 7 大分類・31 個斜線指令速查架構 -->
+        <section class="section-card" style="border: 2px solid #8b5cf6; background: linear-gradient(145deg, rgba(139, 92, 246, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(139, 92, 246, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #a78bfa; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color: #a78bfa; font-size: 1.2rem;"></i>
+              <span>Google Antigravity 完整 7 大分類・31 個斜線指令決策全景</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(139, 92, 246, 0.2); color: #ddd6fe; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(139, 92, 246, 0.4);">
+              <i class="fa-solid fa-compass"></i> 31 指令全圖鑑 · 互動選用決策器
+            </span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(139, 92, 246, 0.4); background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${slash31ImgUrl}" alt="Google Antigravity 31 個斜線指令開發流程圖" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視「完整開發流程與指令決策圖」
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #8b5cf6;">
+                <div style="font-weight: 700; color: #c4b5fd; font-size: 0.9rem; margin-bottom: 4px;">🧭 我現在該下哪個指令？互動決策器</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">精選 7 大高頻指令入門 + 完整 7 大分類 31 個指令互動速查表，徹底解決指令選擇障礙！</div>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(236, 72, 153, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #ec4899;">
+                <div style="font-weight: 700; color: #f472b6; font-size: 0.9rem; margin-bottom: 4px;">⌨️ 官方組合技 &amp; CLI 必背快捷鍵</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">完整對照 Subagents、/boost、/swarm、/teamwork、/run-workflow 並附上終端機加速快捷鍵。</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google_antigravity_slash_commands.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #7c3aed, #8b5cf6); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4); font-size: 0.92rem;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「31 個斜線指令完全互動教學指南」與決策器</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    } else if (multiAgent5Step) {
+      extraAntigravityHighlightHtml = `
+        <!-- (2.578) 核心特寫：五大多代理指令深度圖解與 30 秒診斷器 -->
+        <section class="section-card" style="border: 2px solid #10b981; background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.6)); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px dashed rgba(16, 185, 129, 0.4); padding-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 class="section-title" style="margin-bottom: 0; border-bottom: none; color: #34d399; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-network-wired" style="color: #34d399; font-size: 1.2rem;"></i>
+              <span>深度圖解 Antigravity 五大多代理指令：人數、脈絡與額度定位</span>
+            </h3>
+            <span style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.2); color: #a7f3d0; padding: 4px 12px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.4);">
+              <i class="fa-solid fa-scale-balanced"></i> 30 秒任務診斷 · 4 條實戰紀律
+            </span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; margin-bottom: 18px;">
+            <div style="border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(16, 185, 129, 0.4); background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
+              <img src="${multiAgent5ImgUrl}" alt="Antigravity 五大多代理指令定位與規模圖解" class="zoomable-img" style="width: 100%; display: block; cursor: zoom-in;" />
+              <div style="padding: 8px 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(255,255,255,0.06);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大檢視「五大多代理指令定位比較圖」
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #10b981;">
+                <div style="font-weight: 700; color: #6ee7b7; font-size: 0.9rem; margin-bottom: 4px;">🧹 主對話脈絡乾淨度 vs 額度倍率實驗室</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">全面拆解 Subagents、/boost、/swarm、/teamwork 與 /run-workflow 的底層 Context 隔離與額度消耗真相。</div>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 12px 14px; border-left: 4px solid #f59e0b;">
+                <div style="font-weight: 700; color: #fde68a; font-size: 0.9rem; margin-bottom: 4px;">📜 老手都在用的 4 條多代理紀律</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">內含 30 秒任務診斷器、獨立工作區防覆寫原則、先試跑後扇出與事件喚醒策略！</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center; padding-top: 6px;">
+            <a href="AI工具/Google Antigravity 多代理指令深度教學.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #059669, #10b981); color: #ffffff; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4); font-size: 0.92rem;">
+              <i class="fa-solid fa-play"></i>
+              <span>開啟「五大多代理指令深度教學」與 30 秒任務診斷器</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
     let usageHighlightHtml = '';
     if (usageStep) {
       usageHighlightHtml = `
@@ -1017,7 +1193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tool.flowImage) {
       const rawImages = Array.isArray(tool.flowImage) ? tool.flowImage : [tool.flowImage];
       // 若已有獨立展示特寫圖片，則在頂部通用畫廊中過濾掉，避免重複
-      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch') && !url.includes('20261202_antigravity_7_skills_arch') && !url.includes('20261202_antigravity_swarm_teamwork_arch') && !url.includes('20261202_ai_studio_llm_params_arch'));
+      const images = rawImages.filter(url => !url.includes('antigravity_settings_turbo_mode') && !url.includes('antigravity_settings_models_usage') && !url.endsWith('20261023_antigravity_remote_control.png') && !url.includes('antigravity_remote_agents_arch') && !url.includes('manus_voting_database_deidentified') && !url.includes('20261201_antigravity_10_slash_commands_arch') && !url.includes('20261202_antigravity_7_skills_arch') && !url.includes('20261202_antigravity_swarm_teamwork_arch') && !url.includes('20261202_ai_studio_llm_params_arch') && !url.includes('20261208_antigravity_quota_split_arch') && !url.includes('20261208_antigravity_skycrest_3d_arch') && !url.includes('20261208_antigravity_31_slash_commands_arch') && !url.includes('20261208_antigravity_5_multi_agent_arch'));
 
       if (images.length > 0) {
         const imgCardsHtml = images.map((imgUrl, index) => `
@@ -1090,6 +1266,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <!-- (2.577) 獨立設定專區框框：Google AI Studio 核心推理參數 -->
       ${aiStudioParamsHighlightHtml}
+
+      <!-- (2.578) 獨立設定專區框框：工具 33-36 Antigravity 深度實戰專題 -->
+      ${extraAntigravityHighlightHtml}
 
       <!-- (2.58) 獨立設定專區框框：Manus Database -->
       ${manusDatabaseHighlightHtml}
