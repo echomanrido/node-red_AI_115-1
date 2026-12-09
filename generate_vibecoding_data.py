@@ -589,6 +589,7 @@ unit_06_claude = {
     "labNumber": "07",
     "title": "Anthropic Claude：AI-Native SDLC 全週期實戰手冊 (Playbook)",
     "category": "軟體工程",
+    "subCategory": "Anthropic & Google 官方指南",
     "date": "2026-08-21",
     "summary": "Anthropic 官方權威發布《The AI-Native SDLC Playbook》。宣告『Code is no longer the bottleneck』！深入解構 Plan (規劃)、Design (設計)、Build (構建)、Test (測試)、Deploy (部署)、Maintain (維護) 六大階段，落實以版本控制工件鏈 (intent.md -> spec.md -> plan.md) 驅動的全自動閉環。",
     "flowTitle": "AI-Native SDLC 六大階段工件閉環架構",
@@ -971,6 +972,7 @@ google_children = [
 unit_07_google = {
     "id": "vibe-google-course",
     "labNumber": "08",
+    "subCategory": "Anthropic & Google 官方指南",
     "isGroup": True,
     "groupTitle": "Google 5-Day AI Agents 密集課程 (全五天系列)",
     "title": "Google 5-Day AI Agents 密集課程：完整實戰總覽 (Day 1 ~ Day 5)",
