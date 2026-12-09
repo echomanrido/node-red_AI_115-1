@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰教學網頁</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+  <style>
+    :root {
+      font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    /* 流程圖互動模式：預設可拖拉節點與畫布，切換選取模式可反白複製文字 */
+    svg.flow-interactive {
+      touch-action: none;
+      cursor: grab;
+    }
+    svg.flow-interactive:active {
+      cursor: grabbing;
+    }
+    svg.flow-interactive.mode-drag text,
+    svg.flow-interactive.mode-drag tspan {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    svg.flow-interactive.mode-select {
+      cursor: text;
+      touch-action: auto;
+    }
+    svg.flow-interactive.mode-select text,
+    svg.flow-interactive.mode-select tspan {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .svg-node {
+      cursor: grab;
+      transition: filter 0.18s ease;
+    }
+    .svg-node:hover {
+      filter: drop-shadow(0 6px 12px rgba(79, 70, 229, 0.22));
+    }
+    .svg-node.is-dragging {
+      cursor: grabbing;
+      filter: drop-shadow(0 10px 18px rgba(79, 70, 229, 0.32));
+    }
+    svg.mode-select .svg-node {
+      cursor: pointer;
+    }
+    .svg-node.is-active rect.node-box {
+      stroke: #4f46e5;
+      stroke-width: 3;
+    }
+    .svg-node-master.is-active rect.node-box,
+    .svg-node-agent.is-active rect.node-box {
+      stroke: #0d9488;
+      stroke-width: 3;
+    }
+    .svg-node-cs.is-running rect.node-box {
+      stroke: #0284c7;
+      stroke-width: 3.5;
+      fill: #e0f2fe;
+    }
+    .svg-node-cs.is-fault rect.node-box {
+      stroke: #e11d48;
+      stroke-width: 3.5;
+      fill: #ffe4e6;
+    }
+    .svg-node-cs.is-done rect.node-box {
+      stroke: #0d9488;
+      stroke-width: 3;
+      fill: #ccfbf1;
+    }
+    /* 強化 Prism 與內建彩色語法高亮配色（高對比深色程式碼主題） */
+    pre[class*="language-"] {
+      margin: 0;
+      border-radius: 0 0 0.75rem 0.75rem;
+      background: #0f172a !important;
+      color: #e2e8f0;
+      font-size: 0.83rem;
+      line-height: 1.68;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 1rem 1.15rem;
+    }
+    code[class*="language-"] {
+      background: transparent !important;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+    }
+    .token.comment, .tok-comment { color: #6ee7b7 !important; font-style: italic; }
+    .token.keyword, .tok-keyword { color: #c084fc !important; font-weight: 600; }
+    .token.class-name, .token.builtin, .tok-type { color: #fbbf24 !important; font-weight: 600; }
+    .token.function, .tok-func { color: #38bdf8 !important; }
+    .token.string, .tok-string { color: #86efac !important; }
+    .token.number, .token.boolean, .tok-num { color: #fb923c !important; }
+    .token.operator, .token.punctuation { color: #94a3b8 !important; }
+    .token.attr-name, .tok-attr { color: #f472b6 !important; }
+
+    .spectrum-gradient {
+      background: linear-gradient(90deg, #f59e0b 0%, #6366f1 50%, #0d9488 100%);
+    }
+    .timeline-line {
+      position: absolute;
+      left: 1.25rem;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      width: 3px;
+      background: linear-gradient(180deg, #6366f1 0%, #0d9488 100%);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast 通知元件 -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
+    <span id="toast-icon" class="text-emerald-400">✓</span>
+    <span id="toast-text">已複製到剪貼簿</span>
+  </div>
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/92 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="../../vibecoding.html?id=vibe-book-beyond-vibe-coding"
+           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border border-amber-500/30 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          <span>返回 Vibe Coding</span>
+        </a>
+        <a href="#top" class="flex items-center gap-2 text-slate-900 hover:text-indigo-600 transition-colors shrink-0">
+          <span class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white shadow-sm">AI</span>
+          <div class="leading-tight hidden sm:block">
+            <div class="text-sm font-bold tracking-tight">Beyond Vibe Coding × C# 機丙二</div>
+            <div class="hidden text-[11px] text-slate-500 md:block">全書 11 章一對一互動實戰教學</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 桌面精簡分組導覽 -->
+      <nav aria-label="章節導覽" class="hidden items-center gap-0.5 lg:flex">
+        <a href="#sec-spectrum" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.1 光譜</a>
+        <a href="#sec-prompting" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.2 提示</a>
+        <a href="#sec-70problem" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.3 70%</a>
+        <a href="#sec-ch4-human" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.4 職涯</a>
+        <a href="#sec-ch5-own" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.5 審查</a>
+        <a href="#sec-gates" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.6 五關卡</a>
+        <a href="#sec-csharp-case" class="whitespace-nowrap rounded-lg bg-sky-50 px-2 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100">Ch.7 整合模擬</a>
+        <a href="#sec-security" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.8 安全</a>
+        <a href="#sec-ch9-ethics" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.9 信任</a>
+        <a href="#sec-future" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.10 代理</a>
+        <a href="#sec-ch11-summary" class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">Ch.11 總覽</a>
+      </nav>
+
+      <!-- 行動版選單按鈕 -->
+      <button id="mobile-menu-btn" type="button" aria-label="展開章節選單" class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 行動版下拉選單 -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
+      <div class="grid grid-cols-2 gap-1.5 text-xs">
+        <a href="#sec-master-flow" class="mobile-nav-link col-span-2 rounded-lg bg-amber-50 px-3 py-2 font-semibold text-amber-800">🗺️ 全書 11 章對應總流程圖</a>
+        <a href="#sec-spectrum" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.1 編碼光譜</a>
+        <a href="#sec-prompting" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.2 提示與上下文</a>
+        <a href="#sec-70problem" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.3 70% 困境</a>
+        <a href="#sec-ch4-human" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.4 三階工程師</a>
+        <a href="#sec-ch5-own" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.5 審查與多數陷阱</a>
+        <a href="#sec-gates" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.6 原型轉生產五關卡</a>
+        <a href="#sec-csharp-case" class="mobile-nav-link rounded-lg bg-sky-50 px-3 py-2 font-semibold text-sky-700">Ch.7 契約整合與模擬台</a>
+        <a href="#sec-security" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.8 安全與 C# 完整碼</a>
+        <a href="#sec-ch9-ethics" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.9 倫理與信任紅綠燈</a>
+        <a href="#sec-future" class="mobile-nav-link rounded-lg bg-slate-50 px-3 py-2 font-medium text-slate-700">Ch.10 自主背景代理</a>
+        <a href="#sec-ch11-summary" class="mobile-nav-link col-span-2 rounded-lg bg-indigo-50 px-3 py-2 font-semibold text-indigo-700">Ch.11 未來演進與全書 11 章對照總表</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl space-y-16 px-4 py-8 sm:px-6 sm:py-10">
+
+    <!-- ==================== 頂部導讀指南區塊 ==================== -->
+    <section class="overflow-hidden rounded-3xl bg-slate-900 text-white shadow-xl">
+      <div class="relative px-6 py-8 sm:px-10 sm:py-10">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+          <span class="rounded-full bg-indigo-500/20 px-3 py-1 ring-1 ring-indigo-400/30">全書 11 章一對一雙軌教學</span>
+          <span class="rounded-full bg-teal-500/20 px-3 py-1 text-teal-200 ring-1 ring-teal-400/30">Addy Osmani (O'Reilly, 2025)</span>
+          <span class="rounded-full bg-sky-500/20 px-3 py-1 text-sky-200 ring-1 ring-sky-400/30">貫穿實例：C# 機丙第二題（顏色辨別與姿勢調整）</span>
+        </div>
+
+        <h1 class="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
+          從寫程式到 AI 協作開發
+          <span class="mt-1 block text-lg font-medium text-slate-300 sm:text-xl">Beyond Vibe Coding: From Coder to AI-Era Developer</span>
+        </h1>
+
+        <!-- 一句話說明 -->
+        <div class="mt-6 rounded-2xl border border-indigo-400/30 bg-indigo-950/60 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">一句話說明（Core Thesis）</div>
+          <p class="mt-2 text-base leading-relaxed text-slate-100 sm:text-lg">
+            <strong>Vibe Coding 是一台高速探索載具</strong>，能讓你靠自然語言迅速把想法變成能動的原型；但要把原型變成「能給別人用、接上實體機台也不會撞機」的正式系統，必須跨入<strong>AI 輔助工程（AI-Assisted Engineering）</strong>——本頁將原書 <strong>11 個章節</strong>逐一摘錄精華，並手把手對應到 <strong>C# 機丙第二題（17000-100302）</strong> 的每一步實作。
+          </p>
+        </div>
+
+        <!-- 四大核心重點卡片 + 生活化比喻 -->
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl bg-slate-800/80 p-4 ring-1 ring-white/10">
+            <div class="text-xs font-semibold text-amber-300">生活化比喻 1</div>
+            <div class="mt-1 text-sm font-bold text-white">編碼光譜：草模 vs. 藍圖</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">Vibe Coding 像用積木快速拼出模型；AI 輔助工程則是先畫結構藍圖、再蓋出耐震大樓。</p>
+          </div>
+          <div class="rounded-2xl bg-slate-800/80 p-4 ring-1 ring-white/10">
+            <div class="text-xs font-semibold text-indigo-300">核心瓶頸</div>
+            <div class="mt-1 text-sm font-bold text-white">70% 困境（最後 30%）</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">AI 飛快寫完 70% 晴天劇本，最後 30%（卡缸超時、跨執行緒、急停保護）最考驗工程基本功。</p>
+          </div>
+          <div class="rounded-2xl bg-slate-800/80 p-4 ring-1 ring-white/10">
+            <div class="text-xs font-semibold text-rose-300">安全警訊</div>
+            <div class="mt-1 text-sm font-bold text-white">25%–33% 潛在安全弱點</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">大規模研究指出約 25%–33% AI 程式碼含安全漏洞，工控現場更不能盲目合併未審查的程式。</p>
+          </div>
+          <div class="rounded-2xl bg-slate-800/80 p-4 ring-1 ring-white/10">
+            <div class="text-xs font-semibold text-teal-300">閱讀方式</div>
+            <div class="mt-1 text-sm font-bold text-white">每章「原書精華 → C# 實作」</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">全頁 11 章皆內建「📖 原書精華摘錄」＋「➡️ 機丙二實作步驟」＋可拖拉圖解與彩色 C# 程式碼。</p>
+          </div>
+        </div>
+
+        <!-- 11 章閱讀路線圖 -->
+        <div class="mt-6 border-t border-white/10 pt-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">全書 11 章一對一閱讀路線圖（點擊快速跳轉）</div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="#sec-master-flow" class="rounded-full bg-amber-500/25 px-3 py-1.5 text-xs font-semibold text-amber-200 ring-1 ring-amber-400/40 hover:bg-amber-500 hover:text-white transition-colors">🗺️ 全書 11 章對應總流程圖</a>
+            <a href="#sec-spectrum" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.1 編碼光譜 + 機丙工位圖</a>
+            <a href="#sec-prompting" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.2 提示詞與機丙規格</a>
+            <a href="#sec-70problem" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.3 70% 困境 + 互動圖表</a>
+            <a href="#sec-ch4-human" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.4 三階工程師分工</a>
+            <a href="#sec-ch5-own" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.5 多數陷阱 + C# 重構對照</a>
+            <a href="#sec-gates" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.6 五道關卡 + 6 大陷阱</a>
+            <a href="#sec-csharp-case" class="rounded-full bg-sky-500/25 px-3 py-1.5 text-xs font-semibold text-sky-100 ring-1 ring-sky-400/40 hover:bg-sky-500 transition-colors">Ch.7 契約架構 + 機丙模擬操作台</a>
+            <a href="#sec-security" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.8 安全防線 + 4 檔彩色 C#</a>
+            <a href="#sec-ch9-ethics" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.9 倫理與信任紅綠燈</a>
+            <a href="#sec-future" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.10 背景代理 + dotnet test 管線</a>
+            <a href="#sec-ch11-summary" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors">Ch.11 未來演進與 11 章總表</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 全書 11 章總覽流程圖：原書精華 ⇄ 機丙二實作一一對應 ==================== -->
+    <section id="sec-master-flow" class="scroll-mt-20 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Master Blueprint · 開篇全景總圖</span>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">原書精華摘錄 ⇄ 機丙二實作一一對應總流程圖</h2>
+          <p class="mt-1.5 text-sm text-slate-600">先從這張 11 章全景雙軌流程圖建立鳥瞰地圖：左側是《Beyond Vibe Coding》每章原書核心，右側是 C# 機丙二（17000-100302）對應實作；點擊任一節點可檢視摘錄並一鍵跳轉至該章節。</p>
+        </div>
+        <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200">可拖拉節點・可縮放・點擊跳轉章節</span>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-200">📖 左軌：原書 Ch.1–Ch.11</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-semibold text-amber-700 ring-1 ring-amber-200">⇄ 虛線：逐章一一對應</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 font-semibold text-teal-700 ring-1 ring-teal-200">⚙️ 右軌：機丙二 C# 實作</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="master-mode-btn" type="button" class="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700">✋ 拖拉模式</button>
+            <button id="master-zoom-in" type="button" class="rounded-lg bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200" title="放大">＋</button>
+            <button id="master-zoom-out" type="button" class="rounded-lg bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200" title="縮小">－</button>
+            <button id="master-reset" type="button" class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200">↺ 重置</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2 overflow-hidden">
+          <svg id="svg-master-map" viewBox="0 0 980 756" class="flow-interactive mode-drag w-full h-auto min-h-[460px]" role="img" aria-label="全書 11 章原書精華摘錄與機丙二 C# 實作一一對應流程圖">
+            <defs>
+              <marker id="arrow-master-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1"/>
+              </marker>
+              <marker id="arrow-master-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+              </marker>
+              <marker id="arrow-master-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+              </marker>
+              <marker id="arrow-master-amber-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 10 1 L 0 5 L 10 9 z" fill="#f59e0b"/>
+              </marker>
+            </defs>
+
+            <!-- 雙軌表頭標題 -->
+            <rect x="30" y="12" width="410" height="36" rx="10" fill="#1e1b4b"/>
+            <text x="235" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#e0e7ff">📖 原書《Beyond Vibe Coding》Ch.1–Ch.11 精華摘錄</text>
+
+            <rect x="452" y="15" width="76" height="30" rx="15" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="490" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">⇄ 一一對應</text>
+
+            <rect x="540" y="12" width="410" height="36" rx="10" fill="#134e4a"/>
+            <text x="745" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#ccfbf1">⚙️ C# 機丙第二題（17000-100302）實作步驟</text>
+
+            <!-- 動態連線層 -->
+            <g class="edges-layer">
+              <line class="flow-edge" data-from="b1" data-to="c1" x1="440" y1="87" x2="540" y2="87" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b1" data-to="b2" x1="235" y1="110" x2="235" y2="126" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c1" data-to="c2" x1="745" y1="110" x2="745" y2="126" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b2" data-to="c2" x1="440" y1="149" x2="540" y2="149" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b2" data-to="b3" x1="235" y1="172" x2="235" y2="188" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c2" data-to="c3" x1="745" y1="172" x2="745" y2="188" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b3" data-to="c3" x1="440" y1="211" x2="540" y2="211" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b3" data-to="b4" x1="235" y1="234" x2="235" y2="250" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c3" data-to="c4" x1="745" y1="234" x2="745" y2="250" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b4" data-to="c4" x1="440" y1="273" x2="540" y2="273" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b4" data-to="b5" x1="235" y1="296" x2="235" y2="312" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c4" data-to="c5" x1="745" y1="296" x2="745" y2="312" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b5" data-to="c5" x1="440" y1="335" x2="540" y2="335" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b5" data-to="b6" x1="235" y1="358" x2="235" y2="374" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c5" data-to="c6" x1="745" y1="358" x2="745" y2="374" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b6" data-to="c6" x1="440" y1="397" x2="540" y2="397" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b6" data-to="b7" x1="235" y1="420" x2="235" y2="436" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c6" data-to="c7" x1="745" y1="420" x2="745" y2="436" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b7" data-to="c7" x1="440" y1="459" x2="540" y2="459" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b7" data-to="b8" x1="235" y1="482" x2="235" y2="498" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c7" data-to="c8" x1="745" y1="482" x2="745" y2="498" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b8" data-to="c8" x1="440" y1="521" x2="540" y2="521" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b8" data-to="b9" x1="235" y1="544" x2="235" y2="560" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c8" data-to="c9" x1="745" y1="544" x2="745" y2="560" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b9" data-to="c9" x1="440" y1="583" x2="540" y2="583" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b9" data-to="b10" x1="235" y1="606" x2="235" y2="622" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c9" data-to="c10" x1="745" y1="606" x2="745" y2="622" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b10" data-to="c10" x1="440" y1="645" x2="540" y2="645" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+              <line class="flow-edge" data-from="b10" data-to="b11" x1="235" y1="668" x2="235" y2="684" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-master-indigo)"/>
+              <line class="flow-edge" data-from="c10" data-to="c11" x1="745" y1="668" x2="745" y2="684" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-master-teal)"/>
+              <line class="flow-edge" data-from="b11" data-to="c11" x1="440" y1="707" x2="540" y2="707" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrow-master-amber-rev)" marker-end="url(#arrow-master-amber)"/>
+            </g>
+
+            <!-- 22 個可拖拉節點層 -->
+            <g class="nodes-layer">
+              <g class="svg-node-master" data-mnode="b1" data-pair="1">
+                <rect class="node-box" x="30" y="64" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="83" font-size="11.5" font-weight="700" fill="#312e81">Ch.1 AI 編碼光譜：Vibe 原型 vs. 輔助工程</text>
+                <text x="44" y="99" font-size="10" fill="#475569">依壽命、風險與使用者決定開發站位</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c1" data-pair="1">
+                <rect class="node-box" x="540" y="64" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="83" font-size="11.5" font-weight="700" fill="#134e4a">Step 1 界定機丙二風險等級與四大工位藍圖</text>
+                <text x="554" y="99" font-size="10" fill="#475569">實體氣缸＋EMS 急停 → 鎖定 Plan-First 輔助工程</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b2" data-pair="2">
+                <rect class="node-box" x="30" y="126" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="145" font-size="11.5" font-weight="700" fill="#312e81">Ch.2 提示詞與上下文工程：先計畫再寫碼</text>
+                <text x="44" y="161" font-size="10" fill="#475569">Context is Everything，4 大提示技巧鎖定規格</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c2" data-pair="2">
+                <rect class="node-box" x="540" y="126" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="145" font-size="11.5" font-weight="700" fill="#134e4a">Step 2 撰寫機丙二 I/O 規格 Prompt（X0~X10）</text>
+                <text x="554" y="161" font-size="10" fill="#475569">要求 AI 先輸出類別架構與狀態轉移表再動工</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b3" data-pair="3">
+                <rect class="node-box" x="30" y="188" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="207" font-size="11.5" font-weight="700" fill="#312e81">Ch.3 70% 困境：快原型與退兩步除錯迴圈</text>
+                <text x="44" y="223" font-size="10" fill="#475569">前 70% 晴天劇本飛快，最後 30% 邊界最易卡關</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c3" data-pair="3">
+                <rect class="node-box" x="540" y="188" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="207" font-size="11.5" font-weight="700" fill="#134e4a">Step 3 識破無窮 while 卡缸死鎖與跨執行緒例外</text>
+                <text x="554" y="223" font-size="10" fill="#475569">從同步阻塞重構為 async/await＋5 秒逾時防護</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b4" data-pair="4">
+                <rect class="node-box" x="30" y="250" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="269" font-size="11.5" font-weight="700" fill="#312e81">Ch.4 跨過 70%：三階工程師的人類價值</text>
+                <text x="44" y="285" font-size="10" fill="#475569">Senior 總編輯、Mid 管流程 UX、Junior 不跳過 Why</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c4" data-pair="4">
+                <rect class="node-box" x="540" y="250" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="269" font-size="11.5" font-weight="700" fill="#134e4a">Step 4 拆解機丙二團隊分工與中斷點除錯驗證</text>
+                <text x="554" y="285" font-size="10" fill="#475569">初階追狀態機、中階寫驅動介面、資深審安全邊界</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b5" data-pair="5">
+                <rect class="node-box" x="30" y="312" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="331" font-size="11.5" font-weight="700" fill="#312e81">Ch.5 審查與多數陷阱（Majority Problem）</text>
+                <text x="44" y="347" font-size="10" fill="#475569">Review, Refine, Own；最常見寫法≠最適合寫法</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c5" data-pair="5">
+                <rect class="node-box" x="540" y="312" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="331" font-size="11.5" font-weight="700" fill="#134e4a">Step 5 拒絕把邏輯全塞 Button_Click，重構純狀態機</text>
+                <text x="554" y="347" font-size="10" fill="#475569">MainForm 零業務邏輯、零 Thread.Sleep 阻塞</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b6" data-pair="6">
+                <rect class="node-box" x="30" y="374" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="393" font-size="11.5" font-weight="700" fill="#312e81">Ch.6 AI 原型轉生產五道關卡</text>
+                <text x="44" y="409" font-size="10" fill="#475569">結構、邊界、安全、測試、文件與部署紀律</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c6" data-pair="6">
+                <rect class="node-box" x="540" y="374" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="393" font-size="11.5" font-weight="700" fill="#134e4a">Step 6 逐關加固並排雷機丙二 6 大實機翻車陷阱</text>
+                <text x="554" y="409" font-size="10" fill="#475569">10 項上線準備度檢核＋氣缸卡死／COS2 鎖定</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b7" data-pair="7">
+                <rect class="node-box" x="30" y="436" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="455" font-size="11.5" font-weight="700" fill="#312e81">Ch.7 契約對齊與全端整合（Aligning Contracts）</text>
+                <text x="44" y="471" font-size="10" fill="#475569">以清楚介面契約串接多層模組，解耦不互相污染</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c7" data-pair="7">
+                <rect class="node-box" x="540" y="436" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="455" font-size="11.5" font-weight="700" fill="#134e4a">Step 7 建立 IoPoints＋IIoDriver 契約與模擬操作台</text>
+                <text x="554" y="471" font-size="10" fill="#475569">離線抽換 FakeIoDriver、實機抽換 ModbusPlcDriver</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b8" data-pair="8">
+                <rect class="node-box" x="30" y="498" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="517" font-size="11.5" font-weight="700" fill="#312e81">Ch.8 安全、可維護性與可靠度防線</text>
+                <text x="44" y="533" font-size="10" fill="#475569">25%–33% AI 程式含潛在弱點，需三層防線審查</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c8" data-pair="8">
+                <rect class="node-box" x="540" y="498" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="517" font-size="11.5" font-weight="700" fill="#134e4a">Step 8 Roslyn 靜態掃描＋4 檔完整彩色 C# 實作</text>
+                <text x="554" y="533" font-size="10" fill="#475569">完整實作點位、狀態機、WinForms 與 xUnit 測試</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b9" data-pair="9">
+                <rect class="node-box" x="30" y="560" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="579" font-size="11.5" font-weight="700" fill="#312e81">Ch.9 倫理、歸責與信任三支柱</text>
+                <text x="44" y="595" font-size="10" fill="#475569">AI 不背鍋；熟悉度 × 信任度 × 控制權決定授權</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c9" data-pair="9">
+                <rect class="node-box" x="540" y="560" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="579" font-size="11.5" font-weight="700" fill="#134e4a">Step 9 建立機丙二現場綠／黃／紅信任紅綠燈權責</text>
+                <text x="554" y="595" font-size="10" fill="#475569">EMS 急停與氣缸互鎖列紅燈禁區，一律人類逐行簽核</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b10" data-pair="10">
+                <rect class="node-box" x="30" y="622" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="641" font-size="11.5" font-weight="700" fill="#312e81">Ch.10 自主背景編碼代理與多模型協作</text>
+                <text x="44" y="657" font-size="10" fill="#475569">人類架構師委派背景代理，多模型分工＋沙盒驗收</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c10" data-pair="10">
+                <rect class="node-box" x="540" y="622" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="641" font-size="11.5" font-weight="700" fill="#134e4a">Step 10 多模型寫互鎖與測試，沙盒自動跑 dotnet test</text>
+                <text x="554" y="657" font-size="10" fill="#475569">CI 全綠燈後由人類工程師做最後 PR 決審合併</text>
+              </g>
+              <g class="svg-node-master" data-mnode="b11" data-pair="11">
+                <rect class="node-box" x="30" y="684" width="410" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="44" y="703" font-size="11.5" font-weight="700" fill="#312e81">Ch.11 超越程式碼生成：長期工程護城河</text>
+                <text x="44" y="719" font-size="10" fill="#475569">模型會迭代，但系統架構與底層原理永不過時</text>
+              </g>
+              <g class="svg-node-master" data-mnode="c11" data-pair="11">
+                <rect class="node-box" x="540" y="684" width="410" height="46" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="554" y="703" font-size="11.5" font-weight="700" fill="#134e4a">Step 11 融合機電控制基本功與 AI 指揮力交付系統</text>
+                <text x="554" y="719" font-size="10" fill="#475569">完成從單機寫手到 AI 時代機電架構師的升級</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 點擊節點即時解說與快速跳轉條 -->
+        <div id="master-map-detail" class="mt-4 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="master-detail-badge" class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-bold text-white">Ch.1 / 11</span>
+              <strong id="master-detail-title" class="text-slate-900">AI 編碼光譜 ⇄ 機丙二風險定位與四大工位藍圖</strong>
+            </div>
+            <p id="master-detail-book" class="text-slate-700"></p>
+            <p id="master-detail-impl" class="font-medium text-teal-900"></p>
+          </div>
+          <a id="master-detail-jump" href="#sec-spectrum" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 transition-colors">前往本章實作 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.1：AI 編碼光譜 ==================== -->
+    <section id="sec-spectrum" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 01 · Introduction: What Is Vibe Coding?</span>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.1｜AI 編碼光譜：先定好位，再決定機丙二怎麼做</h2>
+        </div>
+        <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">先問：這支程式要活多久？會碰真實硬體嗎？</span>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.1）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「Vibe coding 不是低品質的藉口，它是解法的起點，而非終點。AI 輔助開發是一條光譜——左端是追求短期探索速度的 Prompt-First，右端是追求長期可靠性的 Plan-First 工程紀律。」
+          </blockquote>
+          <p class="mt-2 text-xs text-slate-400">— Addy Osmani（並引用 Andrej Karpathy 與 Simon Willison 的審查界線）</p>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙第二題（顏色辨別與姿勢調整）」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 1.1 盤點檢定台風險：</strong>檢定台有垂直氣壓缸、真空吸盤、翻轉馬達與急停 EMS，屬高安全性實體設備。</li>
+            <li><strong class="text-sky-300">Step 1.2 劃定光譜站位：</strong>若只做個人練題動畫可先用 Vibe Coding；一旦要接實體 PLC/IO 卡，立刻切換至右端 <strong>AI 輔助工程（Plan-First）</strong>。</li>
+            <li><strong class="text-sky-300">Step 1.3 建立工位藍圖：</strong>寫程式前先畫出四大工位與操作面板的 I/O 關係圖（見下方圖解 1）。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 左右並排 2 欄對比 -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">光譜左端</span>
+            <span class="text-xs font-medium text-slate-500">優化目標：短期探索速度</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-slate-900">Vibe Coding（對話即開發）</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li><strong class="text-amber-700">寫程式前：</strong>直接口語描述「幫我畫一個機丙二模擬畫面」。</li>
+            <li><strong class="text-amber-700">生成中：</strong>畫面能動就接受，不細看 Diff 與執行緒寫法。</li>
+            <li><strong class="text-rose-600">代價：</strong>缺乏急停與超時保護，像「蓋在沙上的房子」，絕不能直接接實體機台。</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-teal-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-teal-100 px-3 py-1 text-xs font-bold text-teal-900">光譜右端</span>
+            <span class="text-xs font-medium text-slate-500">優化目標：持續速度與可靠性</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-slate-900">AI 輔助工程（AI-Assisted Engineering）</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li><strong class="text-teal-700">寫程式前：</strong>先定義 X0–X10 輸入、Y 輸出、COS2 鎖定規則與三層架構。</li>
+            <li><strong class="text-teal-700">生成中：</strong>逐段審查 Diff、要求同步產出 xUnit 單元測試。</li>
+            <li><strong class="text-teal-700">長期價值：</strong>「要快，而且這支 C# 上位機程式能在考場與產線安全穩定活好幾年。」</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 互動元件：AI 編碼光譜定位診斷器 -->
+      <div class="rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">互動實驗：AI 編碼光譜定位診斷器</h3>
+            <p class="text-xs text-slate-500 sm:text-sm">拖曳下方三個專案條件滑桿，即時計算你的專案（或機丙二任務）該站在哪個位置。</p>
+          </div>
+          <span id="spectrum-badge" class="rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-800">混合模式</span>
+        </div>
+        <div class="mt-5 grid gap-5 md:grid-cols-3">
+          <div class="rounded-xl bg-slate-50 p-4">
+            <div class="flex items-center justify-between text-sm font-semibold text-slate-800">
+              <label for="slider-lifespan">1. 專案預計壽命</label>
+              <span id="label-lifespan" class="text-indigo-600">中期使用</span>
+            </div>
+            <input id="slider-lifespan" type="range" min="1" max="3" step="1" value="2" class="mt-3 w-full accent-indigo-600 cursor-pointer" />
+            <div class="mt-1 flex justify-between text-[11px] text-slate-500"><span>用完即丟</span><span>數週～數月</span><span>長期維運</span></div>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-4">
+            <div class="flex items-center justify-between text-sm font-semibold text-slate-800">
+              <label for="slider-audience">2. 誰會使用這個系統</label>
+              <span id="label-audience" class="text-indigo-600">內部團隊</span>
+            </div>
+            <input id="slider-audience" type="range" min="1" max="3" step="1" value="2" class="mt-3 w-full accent-indigo-600 cursor-pointer" />
+            <div class="mt-1 flex justify-between text-[11px] text-slate-500"><span>只有自己</span><span>團隊/同事</span><span>外部/實機</span></div>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-4">
+            <div class="flex items-center justify-between text-sm font-semibold text-slate-800">
+              <label for="slider-sensitivity">3. 資料與硬體風險</label>
+              <span id="label-sensitivity" class="text-indigo-600">一般業務資料</span>
+            </div>
+            <input id="slider-sensitivity" type="range" min="1" max="3" step="1" value="2" class="mt-3 w-full accent-indigo-600 cursor-pointer" />
+            <div class="mt-1 flex justify-between text-[11px] text-slate-500"><span>純模擬練習</span><span>一般資料</span><span>個資/實體機台</span></div>
+          </div>
+        </div>
+        <div class="mt-6">
+          <div class="flex justify-between text-xs font-bold text-slate-600">
+            <span class="text-amber-700">← 純 Vibe Coding</span>
+            <span class="text-indigo-700">混合加固區</span>
+            <span class="text-teal-700">嚴謹 AI 輔助工程 →</span>
+          </div>
+          <div class="relative mt-2 h-4 w-full rounded-full spectrum-gradient shadow-inner">
+            <div id="spectrum-marker" class="absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-slate-900 shadow-lg transition-all duration-200" style="left: 50%;"></div>
+          </div>
+        </div>
+        <div id="spectrum-result" class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700"></div>
+      </div>
+
+      <!-- 機丙二實戰圖解 1：檢定台機構與 I/O 配置示意圖 -->
+      <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4">
+          <div>
+            <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">機丙二 Ch.1 實戰藍圖</span>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">圖解 1｜機丙第二題「顏色辨別與姿勢調整」檢定台機構示意圖</h3>
+            <p class="text-xs text-slate-500 sm:text-sm">點擊任一工位檢視 I/O 點位、生活化比喻與實機故障；支援節點拖拉、畫布平移與滾輪縮放。</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" id="mech-mode-btn" class="rounded-lg bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-100">✋ 拖拉模式</button>
+            <button type="button" id="mech-zoom-in" aria-label="放大機構圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700 hover:bg-slate-100">＋</button>
+            <button type="button" id="mech-zoom-out" aria-label="縮小機構圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700 hover:bg-slate-100">－</button>
+            <button type="button" id="mech-reset" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600 hover:bg-slate-100">↺ 重設</button>
+          </div>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-12">
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50 lg:col-span-8">
+            <svg id="svg-cs-mech" viewBox="0 0 700 310" class="flow-interactive mode-drag w-full h-auto min-h-[260px]" role="img" aria-label="機丙第二題機構與感測器配置圖">
+              <defs>
+                <marker id="arrow-mech" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" /></marker>
+                <marker id="arrow-mech-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" /></marker>
+              </defs>
+              <rect x="12" y="12" width="676" height="286" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6 4" />
+              <text x="26" y="33" font-size="11" font-weight="700" fill="#475569">機電整合丙級檢定台 #2（顏色辨別與姿勢調整站 17000-100302）</text>
+              <line class="flow-edge" data-from="feed" data-to="arm" x1="170" y1="100" x2="210" y2="100" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-mech)" />
+              <line class="flow-edge" data-from="arm" data-to="flip" x1="390" y1="100" x2="430" y2="100" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-mech)" />
+              <line class="flow-edge" data-from="flip" data-to="chute" x1="550" y1="150" x2="550" y2="188" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-mech)" />
+              <line class="flow-edge" data-from="panel" data-to="arm" x1="210" y1="228" x2="290" y2="152" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-mech-amber)" />
+
+              <g class="svg-node svg-node-mech is-active" data-mech="feed" tabindex="0">
+                <rect class="node-box" x="26" y="54" width="154" height="94" rx="12" fill="#ffffff" stroke="#818cf8" stroke-width="1.5" />
+                <text x="40" y="77" font-size="12" font-weight="700" fill="#1e1b4b">工位 A｜進料與辨色</text>
+                <circle cx="52" cy="102" r="9" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+                <circle cx="76" cy="102" r="9" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+                <text x="93" y="106" font-size="10" fill="#475569">白料 / 黑料</text>
+                <text x="40" y="128" font-size="10" fill="#4338ca">感測器：X_Color 光電</text>
+              </g>
+              <g class="svg-node svg-node-mech" data-mech="arm" tabindex="0">
+                <rect class="node-box" x="212" y="54" width="184" height="94" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="226" y="77" font-size="12" font-weight="700" fill="#0f172a">工位 B｜升降取料模組</text>
+                <text x="226" y="98" font-size="10" fill="#475569">垂直缸：X1(a0下) / X2(a1上)</text>
+                <text x="226" y="116" font-size="10" fill="#475569">氣壓夾爪：X5(c0開) / X6(c1關)</text>
+                <text x="226" y="134" font-size="10" fill="#0284c7">真空吸盤：X7(d0 壓力確認)</text>
+              </g>
+              <g class="svg-node svg-node-mech" data-mech="flip" tabindex="0">
+                <rect class="node-box" x="430" y="54" width="238" height="94" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+                <text x="444" y="77" font-size="12" font-weight="700" fill="#312e81">工位 C｜姿勢調整翻轉站</text>
+                <text x="444" y="98" font-size="10" fill="#4338ca">⚫ 黑料：啟動迴轉馬達翻轉姿勢</text>
+                <text x="444" y="116" font-size="10" fill="#0f766e">⚪ 白料：姿勢已正確，直接略過</text>
+                <text x="444" y="134" font-size="10" fill="#475569">檢知點：X10(e0) 翻轉到位感測</text>
+              </g>
+              <g class="svg-node svg-node-mech" data-mech="chute" tabindex="0">
+                <rect class="node-box" x="430" y="186" width="238" height="94" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5" />
+                <text x="444" y="209" font-size="12" font-weight="700" fill="#115e59">工位 D｜迴轉缸與出料斜坡</text>
+                <text x="444" y="230" font-size="10" fill="#134e4a">迴轉缸：X4(b1進料) ↔ X3(b0出料)</text>
+                <text x="444" y="248" font-size="10" fill="#475569">出料區域：直徑 42±1 mm 斜坡座</text>
+                <text x="444" y="266" font-size="10" fill="#0f766e">釋放真空後復歸原點，完成循環</text>
+              </g>
+              <g class="svg-node svg-node-mech" data-mech="panel" tabindex="0">
+                <rect class="node-box" x="26" y="186" width="356" height="94" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" />
+                <text x="40" y="209" font-size="12" font-weight="700" fill="#92400e">操作面板與安全迴路（C# WinForms 對應）</text>
+                <text x="40" y="230" font-size="10" fill="#78350f">X0(ST/RST 啟動復歸) · COS1(工作模式) · COS2(單一/連續)</text>
+                <text x="40" y="248" font-size="10" fill="#9f1239">🛑 EMS 急停鈕：最高優先權，立即斷輸出、燈滅安全復歸</text>
+                <text x="40" y="266" font-size="10" fill="#065f46">燈號：GL(待機綠燈) / RL(運轉紅燈) — 動作中切換 COS2 無效</text>
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-col justify-between rounded-xl border border-indigo-200 bg-indigo-50/40 p-5 lg:col-span-4">
+            <div>
+              <span id="mech-tag" class="rounded-full bg-indigo-100 px-3 py-0.5 text-xs font-bold text-indigo-800">工位 A</span>
+              <h4 id="mech-title" class="mt-2.5 text-lg font-bold text-slate-900"></h4>
+              <p id="mech-desc" class="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm"></p>
+              <div class="mt-3 rounded-lg bg-white p-3 text-xs ring-1 ring-slate-200">
+                <strong class="block text-indigo-700">生活化比喻：</strong>
+                <span id="mech-analogy" class="text-slate-600"></span>
+              </div>
+              <div class="mt-2.5 rounded-lg bg-rose-50 p-3 text-xs ring-1 ring-rose-200">
+                <strong class="block text-rose-800">實機常見故障與 C# 防護：</strong>
+                <span id="mech-trap" class="text-rose-900"></span>
+              </div>
+            </div>
+            <div class="mt-4 border-t border-indigo-200/70 pt-3 text-[11px] text-slate-500">
+              對應 C#：<code id="mech-code-ref" class="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-indigo-700"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.2：提示詞藝術與上下文工程 ==================== -->
+    <section id="sec-prompting" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 02 · The Art of the Prompt</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.2｜提示詞與上下文工程：怎麼把機丙二規格精準交給 AI</h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.2）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「Context is Everything——AI 產出品質直接正比於你給的上下文精準度。Plan before you prompt：先寫目標、限制條件與預期行為，再要求 AI 先提出計畫才動手。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 2.1 寫出 I/O 與邊界規格：</strong>把 X0–X10、Y0–Y11、COS2 鎖定與 EMS 規則一次寫進規格 Prompt。</li>
+            <li><strong class="text-sky-300">Step 2.2 依任務選提示技巧：</strong>防彈跳用 Zero-Shot、統一 I/O 常數用 Few-Shot、防撞互鎖用 CoT、WinForms 執行緒安全用 Constraint-Based。</li>
+            <li><strong class="text-sky-300">Step 2.3 長對話上下文輪替：</strong>把定案的 <code class="font-mono text-amber-300">IoPoints.cs</code> 存入固定規格檔，寫測試時開新對話避免 AI 遺忘點位。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Poor vs Improved Prompt -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-rose-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-800">❌ 模糊 Prompt（只講症狀）</span>
+            <button type="button" class="copy-btn rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100" data-copy-target="prompt-bad">複製</button>
+          </div>
+          <pre class="mt-3 rounded-xl bg-rose-50/70 p-4 text-sm text-rose-950 whitespace-pre-wrap font-mono" id="prompt-bad">這個儲存按鈕按了沒反應，幫我修一下。</pre>
+        </div>
+        <div class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">✅ 結構化 Prompt（預期 + 錯誤 + 限制）</span>
+            <button type="button" class="copy-btn rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100" data-copy-target="prompt-good">複製</button>
+          </div>
+          <pre class="mt-3 rounded-xl bg-emerald-50/70 p-4 text-sm text-emerald-950 whitespace-pre-wrap font-mono" id="prompt-good">【預期行為】點擊「儲存」後送出 POST /api/profile 並導向 /dashboard。
+【實際現象】Console 出現 TypeError: Cannot read properties of undefined (reading 'email')。
+【限制條件】先列出修改計畫，不動既有 API 欄位名稱，補上空值防護測試。</pre>
+        </div>
+      </div>
+
+      <!-- 通用四大提示詞技巧 + 互動組合器 -->
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h3 class="text-base font-bold text-slate-900">書本通用 4 大提示技巧</h3>
+            <div class="flex flex-wrap gap-1" role="tablist">
+              <button type="button" class="prompt-tab rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white" data-tech="zero">Zero-Shot</button>
+              <button type="button" class="prompt-tab rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700" data-tech="few">Few-Shot</button>
+              <button type="button" class="prompt-tab rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700" data-tech="cot">CoT</button>
+              <button type="button" class="prompt-tab rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700" data-tech="constraint">Constraint</button>
+            </div>
+          </div>
+          <h4 id="tech-title" class="mt-3 text-sm font-bold text-indigo-700"></h4>
+          <p id="tech-when" class="mt-1 text-xs leading-relaxed text-slate-600"></p>
+          <div class="mt-3">
+            <div class="flex items-center justify-between rounded-t-xl bg-slate-800 px-3 py-1.5 text-xs text-slate-300">
+              <span id="tech-file-label">範本</span>
+              <button type="button" class="copy-btn rounded bg-slate-700 px-2 py-0.5 text-xs text-white hover:bg-indigo-600" data-copy-target="tech-template">複製</button>
+            </div>
+            <pre id="tech-template" class="rounded-b-xl bg-slate-900 p-3.5 text-xs leading-relaxed text-slate-100 whitespace-pre-wrap font-mono"></pre>
+          </div>
+        </div>
+
+        <!-- 互動 Prompt 組合器 -->
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm lg:col-span-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">互動工具：5 要素 Prompt 體檢組合器</h3>
+            <span id="builder-score" class="rounded-full bg-teal-600 px-2.5 py-0.5 text-xs font-bold text-white">5 / 5 滿分規格</span>
+          </div>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="builder-scenario" class="block text-xs font-bold text-slate-700">選擇開發情境</label>
+              <select id="builder-scenario" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800">
+                <option value="feature">新功能開發（Plan-First）</option>
+                <option value="debug">Bug 根因診斷與修復</option>
+                <option value="refactor">原型重構為模組化架構</option>
+              </select>
+              <div class="mt-2.5 space-y-1.5 text-xs text-slate-700">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="builder-check h-3.5 w-3.5 accent-indigo-600" value="goal" checked /><span>① 明確終點目標</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="builder-check h-3.5 w-3.5 accent-indigo-600" value="stack" checked /><span>② 技術棧限制</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="builder-check h-3.5 w-3.5 accent-indigo-600" value="io" checked /><span>③ 輸入輸出格式</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="builder-check h-3.5 w-3.5 accent-indigo-600" value="edge" checked /><span>④ 邊界與錯誤處理</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="builder-check h-3.5 w-3.5 accent-indigo-600" value="verify" checked /><span>⑤ 計畫確認與測試</span></label>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center justify-between rounded-t-xl bg-slate-800 px-3 py-1.5 text-xs text-slate-200">
+                <span>即時組裝結果</span>
+                <button type="button" class="copy-btn rounded bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white" data-copy-target="builder-output">複製</button>
+              </div>
+              <pre id="builder-output" class="flex-1 rounded-b-xl bg-slate-900 p-3 text-[11px] leading-relaxed text-emerald-200 whitespace-pre-wrap font-mono"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 機丙二專屬：總規格 Prompt + 4 大技巧切換 -->
+      <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">機丙二 Ch.2 實戰落地</span>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">機丙第二題專用：工控規格 Prompt 與 4 大技巧實例</h3>
+          </div>
+          <button type="button" class="copy-btn rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700" data-copy-target="cs-spec-prompt">複製主規格 Prompt</button>
+        </div>
+        <pre id="cs-spec-prompt" class="rounded-xl bg-slate-900 p-4 text-xs leading-relaxed text-sky-200 whitespace-pre-wrap font-mono">【目標】使用 C# (.NET 8) 開發「機電整合丙級第二題：顏色辨別與姿勢調整」控制與模擬核心。
+【硬體 I/O 規格】
+- 輸入：X0(ST/RST)、X1/X2(垂直缸下a0/上a1)、X3/X4(迴轉缸出料b0/進料b1)、X5/X6(夾爪開c0/關c1)、X7(真空壓力d0)、顏色感測器(白/黑料)、COS1(工作模式)、COS2(單一/連續)、EMS(急停)。
+- 輸出：垂直缸、迴轉缸、夾爪、真空吸盤電磁閥、姿勢調整馬達、待機燈(GL)、運轉燈(RL)。
+【架構限制】
+1. 嚴禁把控制邏輯寫在 WinForms 的 Button_Click 裡，必須拆出 IIoDriver 介面與獨立狀態機類別。
+2. 動作執行中切換 COS2（單一/連續）必須無效。
+3. 任何時刻觸發 EMS 急停，必須立即中斷流程、燈號全滅並安全復歸。
+【執行步驟】請先列出類別圖與狀態機轉移表等我確認，不要直接生成全部程式碼。</pre>
+
+        <div class="border-t border-slate-100 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+            <span class="text-sm font-bold text-slate-800">機丙二 4 種提示詞實戰切換：</span>
+            <div class="flex flex-wrap gap-1.5" role="tablist">
+              <button type="button" class="cs-pt-tab rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white" data-cspt="zero">Zero-Shot 防彈跳</button>
+              <button type="button" class="cs-pt-tab rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700" data-cspt="few">Few-Shot I/O 映射</button>
+              <button type="button" class="cs-pt-tab rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700" data-cspt="cot">CoT 防撞互鎖推理</button>
+              <button type="button" class="cs-pt-tab rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700" data-cspt="constraint">Constraint 執行緒規範</button>
+            </div>
+          </div>
+          <div class="grid gap-4 lg:grid-cols-12">
+            <div class="rounded-xl bg-slate-50 p-4 lg:col-span-5">
+              <div id="cs-pt-title" class="text-sm font-bold text-indigo-700"></div>
+              <p id="cs-pt-why" class="mt-1.5 text-xs leading-relaxed text-slate-600"></p>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="flex items-center justify-between rounded-t-xl bg-slate-800 px-3 py-1.5 text-xs text-slate-200">
+                <span id="cs-pt-label">Prompt</span>
+                <button type="button" class="copy-btn rounded bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white" data-copy-target="cs-pt-text">複製</button>
+              </div>
+              <pre id="cs-pt-text" class="rounded-b-xl bg-slate-900 p-3.5 font-mono text-xs leading-relaxed text-emerald-200 whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.3：70% 困境 ==================== -->
+    <section id="sec-70problem" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 03 · The 70% Problem</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.3｜70% 困境：為什麼機丙二「最後 30%」最容易卡死翻車？</h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.3）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「LLM 能在幾分鐘內完成約 70% 的可用應用，但最後 30%（邊界條件、安全、效能、整合）無法靠盲目多下幾次 Prompt 補齊，反而會掉入修好 A 卻弄壞 B 的『退兩步效應（Two Steps Back）』。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 3.1 享受前 70%（Bootstrapper）：</strong>快速生成「啟動 → 辨色 → 搬運 → 出料」的晴天劇本骨架。</li>
+            <li><strong class="text-sky-300">Step 3.2 識破工控最後 30%：</strong>立刻揪出 AI 預設的 <code class="font-mono text-rose-300">while(!Read("X1"))</code> 卡缸死鎖，與 <code class="font-mono text-rose-300">Thread.Sleep</code> 凍結 WinForms 視窗。</li>
+            <li><strong class="text-sky-300">Step 3.3 轉為 Iterator 模式：</strong>停止無止盡對話，切入小步重構與單點測試（逐個步進點驗證）。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 雙向聯動可拖拉 SVG + 右側解說 -->
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">互動流程圖：70% 困境與工程跨越（可拖拉縮放）</h3>
+              <p class="text-[11px] text-slate-500">拖曳節點可調整位置（箭頭自動跟隨），點擊節點檢視各階段對策</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button type="button" id="flow70-mode-btn" class="rounded-lg bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-100">✋ 拖拉模式</button>
+              <button type="button" id="flow70-zoom-in" aria-label="放大流程圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700 hover:bg-slate-100">＋</button>
+              <button type="button" id="flow70-zoom-out" aria-label="縮小流程圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700 hover:bg-slate-100">－</button>
+              <button type="button" id="flow70-reset" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600 hover:bg-slate-100">↺ 重設</button>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-xl border border-slate-100 bg-slate-50/40">
+            <svg id="svg-70-flow" viewBox="0 0 620 340" class="flow-interactive mode-drag w-full h-auto min-h-[300px]" role="img" aria-label="70% 困境與工程跨越流程圖">
+              <defs>
+                <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1" /></marker>
+                <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" /></marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" /></marker>
+              </defs>
+              <rect x="10" y="10" width="290" height="320" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-dasharray="5 4" />
+              <text x="24" y="34" font-size="12" font-weight="700" fill="#b45309">前 70%：AI 高速衝刺區（晴天劇本）</text>
+              <rect x="315" y="10" width="295" height="320" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-dasharray="5 4" />
+              <text x="330" y="34" font-size="12" font-weight="700" fill="#0f766e">最後 30%：工程深水區（生產級品質）</text>
+              <line class="flow-edge" data-from="idea" data-to="sprint70" x1="155" y1="114" x2="155" y2="148" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arrow-indigo)" />
+              <line class="flow-edge" data-from="sprint70" data-to="wall" x1="270" y1="185" x2="342" y2="120" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow-rose)" />
+              <line class="flow-edge" data-from="wall" data-to="rigor30" x1="462" y1="138" x2="462" y2="170" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+              <line class="flow-edge" data-from="rigor30" data-to="prod" x1="462" y1="234" x2="462" y2="258" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+              <g class="svg-node is-active" data-node="idea" tabindex="0">
+                <rect class="node-box" x="40" y="54" width="230" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="56" y="79" font-size="13" font-weight="700" fill="#0f172a">① 意圖與快速起手 (0% → 30%)</text>
+                <text x="56" y="98" font-size="11" fill="#475569">自然語言描述需求、快速產生腳手架</text>
+              </g>
+              <g class="svg-node" data-node="sprint70" tabindex="0">
+                <rect class="node-box" x="40" y="152" width="230" height="66" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="56" y="177" font-size="13" font-weight="700" fill="#0f172a">② 70% Demo 成形 (30% → 70%)</text>
+                <text x="56" y="196" font-size="11" fill="#475569">介面好看、晴天流程可跑，信心爆棚</text>
+              </g>
+              <g class="svg-node" data-node="wall" tabindex="0">
+                <rect class="node-box" x="346" y="64" width="232" height="72" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" />
+                <text x="362" y="89" font-size="13" font-weight="700" fill="#9f1239">③ 撞牆期：退兩步迴圈</text>
+                <text x="362" y="108" font-size="11" fill="#881337">修 A 壞 B、卡缸死鎖、UI 跨執行緒</text>
+                <text x="362" y="124" font-size="11" fill="#881337">盲目繼續 Prompt 反而越改越亂</text>
+              </g>
+              <g class="svg-node" data-node="rigor30" tabindex="0">
+                <rect class="node-box" x="346" y="174" width="232" height="60" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="362" y="198" font-size="13" font-weight="700" fill="#0f172a">④ 切換 AI 輔助工程模式</text>
+                <text x="362" y="218" font-size="11" fill="#475569">拆模組、補 Timeout 與測試、人類審查</text>
+              </g>
+              <g class="svg-node" data-node="prod" tabindex="0">
+                <rect class="node-box" x="346" y="262" width="232" height="54" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.5" />
+                <text x="362" y="286" font-size="13" font-weight="700" fill="#115e59">⑤ 100% 實機生產級上線</text>
+                <text x="362" y="304" font-size="11" fill="#134e4a">可維運、可急停、經得起真實考驗</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm lg:col-span-5">
+          <div>
+            <span id="node-detail-tag" class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">階段 1 / 5</span>
+            <h3 id="node-detail-title" class="mt-3 text-xl font-bold text-slate-900"></h3>
+            <p id="node-detail-desc" class="mt-2.5 text-sm leading-relaxed text-slate-600"></p>
+            <div class="mt-4 rounded-xl bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">
+              <strong class="block text-amber-950">生活化比喻：</strong><span id="node-detail-analogy"></span>
+            </div>
+            <div class="mt-3 rounded-xl bg-teal-50 p-3.5 text-xs leading-relaxed text-teal-900">
+              <strong class="block text-teal-950">機丙二 C# 實戰對策：</strong><span id="node-detail-action"></span>
+            </div>
+          </div>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+            <button id="btn-prev-node" type="button" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">← 上一階段</button>
+            <button id="btn-next-node" type="button" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">下一階段 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart.js + Bootstrappers vs Iterators -->
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">概念曲線對比：無紀律 Vibe Coding vs. Plan-First 工程</h3>
+              <p class="text-xs text-slate-500">依據書中 70% Problem 概念繪製之示意曲線</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+              <button id="chart-mode-progress" type="button" class="rounded-md bg-white px-3 py-1 text-indigo-700 shadow-sm">完成度曲線</button>
+              <button id="chart-mode-debt" type="button" class="rounded-md px-3 py-1 text-slate-600 hover:text-slate-900">除錯與風險累積</button>
+            </div>
+          </div>
+          <div class="relative mt-4 h-72 w-full"><canvas id="seventyChart"></canvas></div>
+        </div>
+        <div class="space-y-4 lg:col-span-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <span class="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">工作流 A：Bootstrappers</span>
+            <h3 class="mt-2 text-base font-bold text-slate-900">從零起手型（MVP 快速原型）</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">用 AI 快速產出機丙二操作面板與初始專案架構，驗證動作順序與燈號回饋。</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <span class="rounded-md bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700">工作流 B：Iterators</span>
+            <h3 class="mt-2 text-base font-bold text-slate-900">日常迭代型（IDE 精細工程）</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">在 Visual Studio / Cursor 中逐段重構 <code class="font-mono">ColorSortStateMachine</code>、補齊 Timeout、急停與 xUnit 測試。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.4：超越 70%（三階工程師） ==================== -->
+    <section id="sec-ch4-human" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 04 · Beyond the 70%: Maximizing Human Contribution</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.4｜超越 70%：三階工程師如何在機丙二專案發揮價值？</h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.4）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「資深工程師是架構師與總編輯；中階工程師應跨足產品與 UX 並管理 AI 流程；初階開發者絕不可跳過『為什麼（Why）』，必須定期在沒有 AI 安全網的情況下練習除錯。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 4.1 初階練習：</strong>刻意把某個假感測器改成 false，關掉 AI 自己設 Visual Studio 中斷點追蹤卡在哪一關。</li>
+            <li><strong class="text-sky-300">Step 4.2 中階升級：</strong>打磨 WinForms 操作面板防誤觸 UX，並接上真實 Modbus TCP / 三菱 PLC 驅動。</li>
+            <li><strong class="text-sky-300">Step 4.3 資深把關：</strong>拍板 <code class="font-mono text-amber-300">IIoDriver</code> 邊界與急停安全標準，帶領團隊審查每一份 PR Diff。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h3 class="text-base font-bold text-slate-900">書本通用：三階工程師升級指南</h3>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+              <button type="button" class="career-tab rounded-lg bg-white px-3 py-1 text-indigo-700 shadow-sm" data-tier="senior">Senior</button>
+              <button type="button" class="career-tab rounded-lg px-3 py-1 text-slate-600" data-tier="mid">Mid-Level</button>
+              <button type="button" class="career-tab rounded-lg px-3 py-1 text-slate-600" data-tier="junior">Junior</button>
+            </div>
+          </div>
+          <div id="career-content" class="mt-4 grid gap-3 sm:grid-cols-3"></div>
+        </div>
+
+        <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm lg:col-span-5">
+          <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">機丙二 Ch.4 實戰分工</span>
+          <h3 class="mt-1 text-base font-bold text-slate-900">機丙二 C# 專案中的角色任務切換</h3>
+          <div class="mt-3 flex gap-1.5" role="tablist">
+            <button type="button" class="cs-role-tab rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white" data-csrole="junior">初階 Junior</button>
+            <button type="button" class="cs-role-tab rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700" data-csrole="mid">中階 Mid-Level</button>
+            <button type="button" class="cs-role-tab rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700" data-csrole="senior">資深 Senior</button>
+          </div>
+          <div id="cs-role-box" class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.5：理解、審查與擁有程式碼（Majority Problem） ==================== -->
+    <section id="sec-ch5-own" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 05 · Understanding Generated Code: Review, Refine, Own</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.5｜審查、重構與破解「Majority Problem 多數陷阱」</h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.5）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「『多數問題（The Majority Problem）』：網路語料中最常見的寫法，往往不是最適合你系統的寫法。永遠不要合併你無法向別人解釋的 AI 程式碼——透過審查與重構，把 AI 的程式真正變成『你的程式』。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 5.1 識破多數陷阱：</strong>AI 學了大量簡易教學，預設把 <code class="font-mono text-rose-300">while + Thread.Sleep</code> 全塞進 <code class="font-mono text-rose-300">btnStart_Click</code>。</li>
+            <li><strong class="text-sky-300">Step 5.2 重構非同步狀態機：</strong>改用 <code class="font-mono text-emerald-300">async/await</code> + <code class="font-mono text-emerald-300">CancellationToken</code> + <code class="font-mono text-emerald-300">IProgress&lt;string&gt;</code>，UI 永不凍結。</li>
+            <li><strong class="text-sky-300">Step 5.3 逐行解說驗收：</strong>確認自己能清楚說明每個 <code class="font-mono text-amber-300">await</code> 遇到急停時會跳進哪一個 <code class="font-mono text-amber-300">catch</code> 區塊。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 左右 2 欄彩色 C# 程式碼對照 -->
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-2xl border border-rose-300 bg-slate-900 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-700 bg-rose-950/80 px-4 py-2.5 text-xs font-bold text-rose-200">
+            <span>❌ Vibe 原型（Majority Problem：全塞 Button_Click）</span>
+            <button type="button" class="copy-btn rounded bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-rose-700" data-copy-target="code-cs-vibe">複製</button>
+          </div>
+          <pre class="language-csharp"><code id="code-cs-vibe" class="language-csharp">// ❌ [Ch.5 多數陷阱] AI 學了大量網路簡易範例，把所有控制邏輯直接塞進按鈕事件
+// 看似 15 行就能動，但接上機丙二實體機台一定會發生 4 大工控翻車事故：
+private void btnStart_Click(object sender, EventArgs e)
+{
+    // [陷阱 1：魔術字串] 直接寫死 "Y_VerticalDown"，拼錯字編譯器完全抓不到
+    plc.Write("Y_VerticalDown", true);
+
+    // [陷阱 2：同步阻塞 UI 執行緒]
+    // WinForms 的按鈕事件跑在主畫面執行緒（UI Thread）上！
+    // 在這裡寫 while + Thread.Sleep 會讓整個視窗「無回應」，連 EMS 急停按鈕都點不下去！
+    while (!plc.Read("X1_a0"))
+    {
+        Thread.Sleep(50); // 死鎖畫面：無法重繪燈號、無法收鍵盤滑鼠事件
+    }
+
+    // 開啟真空產生器電磁閥，準備吸取料件
+    plc.Write("Y_VacuumOn", true);
+
+    // [陷阱 3：無窮空轉 + 缺乏 Timeout 逾時保護]
+    // 若現場空壓機氣源不足、吸盤漏氣或料件歪斜，X7_d0 永遠為 false，CPU 飆到 100% 且永久卡死
+    while (!plc.Read("X7_d0")) { }
+
+    // [陷阱 4：跨執行緒存取例外]
+    // 一旦工程師想用 Task.Run 把上面迴圈丟到背景，這行會立刻拋出 InvalidOperationException
+    lblStatus.Text = "單一循環完成";
+}</code></pre>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-emerald-300 bg-slate-900 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-700 bg-emerald-950/80 px-4 py-2.5 text-xs font-bold text-emerald-200">
+            <span>✅ AI 輔助工程重構版（async/await + 急停 Token）</span>
+            <button type="button" class="copy-btn rounded bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-emerald-700" data-copy-target="code-cs-eng">複製</button>
+          </div>
+          <pre class="language-csharp"><code id="code-cs-eng" class="language-csharp">// ✅ [Ch.5 Review, Refine, Own] 重構為薄 UI + 非同步狀態機
+// UI 層只負責接收操作與顯示狀態，完全不碰底層 I/O 點位與迴圈
+private async void btnStart_Click(object sender, EventArgs e)
+{
+    // 1. 釋放上一次循環留下的 CancellationTokenSource，避免長期運轉記憶體洩漏
+    _emsCts?.Dispose();
+    // 建立本次循環專屬的「急停中斷權杖」，只要按下 EMS 就會觸發 Cancel()
+    _emsCts = new CancellationTokenSource();
+
+    // 2. 利用 Progress&lt;T&gt; 自動封送（Marshal）回 WinForms 主執行緒
+    // 徹底根治背景執行緒直接修改 TextBox/Label 造成的跨執行緒例外
+    var progress = new Progress&lt;string&gt;(msg =&gt; AppendLog(msg));
+
+    try
+    {
+        // 3. 非同步交由核心狀態機執行單一循環，期間 UI 保持流暢、急停按鈕隨時可按
+        await _machine.RunSingleCycleAsync(_emsCts.Token, progress);
+        lblStatus.Text = "單一循環完成（Idle，GL 待機綠燈亮）";
+    }
+    catch (OperationCanceledException)
+    {
+        // 4. EMS 急停專屬通道：狀態機已呼叫 AllSafeStop() 切斷氣源與馬達
+        lblStatus.Text = "🛑 已由 EMS 急停安全中止，請確認機構清空後再復歸";
+    }
+    catch (TimeoutException ex)
+    {
+        // 5. 機構卡缸／真空超時保護：轉為清楚的現場警報橫幅，絕不讓程式閃退當機
+        ShowAlarmBanner($"氣缸逾時保護：{ex.Message}");
+    }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.6：原型轉生產五道關卡 ==================== -->
+    <section id="sec-gates" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 06 · AI-Driven Prototyping to Production</span>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.6｜從「能動」到「能給別人用」的五道關卡與機丙 6 大陷阱</h2>
+        </div>
+        <button id="btn-reset-checklist" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">重設檢核清單</button>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.6）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「原型的價值是『證明這條路可行』，不是程式碼本身。轉入生產時，AI 的角色必須從『快速噴功能』切換為『輔助提質』——逐一通過結構、邊界、安全、測試與文件五道關卡。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 6.1 逐關勾選上線檢核表：</strong>依序拆三層 → 補 5 秒 Timeout 與 Debounce → 掃描 EMS 與設定檔 → 跑 xUnit 測試 → 清除 Mock 假資料。</li>
+            <li><strong class="text-sky-300">Step 6.2 實機 6 大陷阱排查：</strong>對照下方機丙二專屬陷阱卡片，用精準 Prompt 一次補齊防彈跳、互鎖與吸盤穩定延遲。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 上線準備度進度條 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-sm font-bold text-slate-900">互動式上線準備度（Production Readiness）</span>
+            <span id="readiness-badge" class="rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-800">原型階段（0%）</span>
+          </div>
+          <span id="readiness-count" class="text-xs font-semibold text-slate-500">已完成 0 / 10 項檢核</span>
+        </div>
+        <div class="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+          <div id="readiness-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-teal-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- 單線垂直時間軸：五道關卡 -->
+      <div class="relative space-y-5 pl-10 sm:pl-12">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <article class="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="absolute -left-10 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white shadow ring-4 ring-slate-50 sm:-left-12">1</div>
+          <h3 class="text-base font-bold text-slate-900">關卡一：結構重整（Refactoring & Modularization）</h3>
+          <div class="mt-3 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700"><span>實戰提示詞</span><button type="button" class="copy-btn text-indigo-600 hover:underline" data-copy-target="gate1-prompt">複製</button></div>
+              <p id="gate1-prompt" class="mt-1.5 font-mono text-xs text-slate-700">請在不改變功能的前提下，將機丙二單檔原型拆分為「IIoDriver 硬體層、ColorSortStateMachine 狀態機層、MainForm UI 層」，先給我目錄結構與重構計畫。</p>
+            </div>
+            <div class="space-y-2 rounded-xl border border-slate-200 p-3.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g1-1" /><span>已拆分硬體驅動、狀態機與 UI，消除單檔義大利麵程式</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g1-2" /><span>已檢查並清理 AI 自動安裝的過舊或無用 NuGet 套件</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="absolute -left-10 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white shadow ring-4 ring-slate-50 sm:-left-12">2</div>
+          <h3 class="text-base font-bold text-slate-900">關卡二：錯誤處理與邊界情況（Error Handling & Edge Cases）</h3>
+          <div class="mt-3 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700"><span>實戰提示詞</span><button type="button" class="copy-btn text-indigo-600 hover:underline" data-copy-target="gate2-prompt">複製</button></div>
+              <p id="gate2-prompt" class="mt-1.5 font-mono text-xs text-slate-700">請以工控 QA 角度列出機丙二 8 種邊界異常（含氣源不足卡缸、感測器抖動、運轉中誤切 COS2、PLC 斷線），並補上優雅降級與超時保護。</p>
+            </div>
+            <div class="space-y-2 rounded-xl border border-slate-200 p-3.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g2-1" /><span>所有感測器等待皆具備 5 秒 Timeout 與防彈跳 Debounce</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g2-2" /><span>動作中鎖定模式切換，異常時介面顯示清楚警報不閃退</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="relative rounded-2xl border border-rose-200 bg-white p-5 shadow-sm">
+          <div class="absolute -left-10 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-rose-600 text-sm font-bold text-white shadow ring-4 ring-slate-50 sm:-left-12">3</div>
+          <h3 class="text-base font-bold text-slate-900">關卡三：安全體檢（Security & Safety Audit）</h3>
+          <div class="mt-3 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700"><span>開新對話當獨立審查員</span><button type="button" class="copy-btn text-indigo-600 hover:underline" data-copy-target="gate3-prompt">複製</button></div>
+              <p id="gate3-prompt" class="mt-1.5 font-mono text-xs text-slate-700">請扮演資安與工安稽核員，檢查這份 C# 機丙二程式：有無硬編碼 PLC IP/密碼、EMS 急停是否保證切斷所有電磁閥、以及有無撞機互鎖漏洞。</p>
+            </div>
+            <div class="space-y-2 rounded-xl border border-slate-200 p-3.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g3-1" /><span>零硬編碼 IP/金鑰（全面改由 appsettings.json 或環境變數注入）</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g3-2" /><span>EMS 具備最高優先權斷電與軟體防撞互鎖（Interlock）</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="absolute -left-10 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow ring-4 ring-slate-50 sm:-left-12">4</div>
+          <h3 class="text-base font-bold text-slate-900">關卡四：測試與真人試用（Testing & Human Verification）</h3>
+          <div class="mt-3 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700"><span>實戰提示詞</span><button type="button" class="copy-btn text-indigo-600 hover:underline" data-copy-target="gate4-prompt">複製</button></div>
+              <p id="gate4-prompt" class="mt-1.5 font-mono text-xs text-slate-700">請為 ColorSortStateMachine 撰寫 xUnit 測試，涵蓋：白料免翻轉、黑料翻轉、垂直缸卡死超時、運轉中按 EMS 急停四種情境。</p>
+            </div>
+            <div class="space-y-2 rounded-xl border border-slate-200 p-3.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g4-1" /><span>核心狀態機與安全規則皆已通過 xUnit 自動化單元測試</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g4-2" /><span>已請真人實測面板亂按（連按啟動、中途急停、切開關）</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="absolute -left-10 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow ring-4 ring-slate-50 sm:-left-12">5</div>
+          <h3 class="text-base font-bold text-slate-900">關卡五：文件、待辦清單與部署紀律（Docs & Deployment Rigor）</h3>
+          <div class="mt-3 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700"><span>實戰提示詞</span><button type="button" class="copy-btn text-indigo-600 hover:underline" data-copy-target="gate5-prompt">複製</button></div>
+              <p id="gate5-prompt" class="mt-1.5 font-mono text-xs text-slate-700">請掃描整個 C# 方案，列出所有 FakeIoDriver、TODO 與暫時寫死的延遲時間，產出實機切換核對清單與異常步進點 Log 規範。</p>
+            </div>
+            <div class="space-y-2 rounded-xl border border-slate-200 p-3.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g5-1" /><span>已盤點並切換所有原型階段的 Mock 假資料與硬編碼延遲</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="gate-check mt-0.5 h-4 w-4 accent-teal-600" data-gate-id="g5-2" /><span>已建立 Git 版控、異常步進點 Log 與快速回滾方案</span></label>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 機丙二 6 大實機陷阱 -->
+      <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
+        <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">機丙二 Ch.6 實戰除錯庫</span>
+        <h3 class="mt-1 text-lg font-bold text-slate-900">機丙第二題實機 6 大常見翻車陷阱與精準修復 Prompt</h3>
+        <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3 text-xs">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="font-bold text-rose-700">1. 光電感測器抖動誤判顏色</div><p class="mt-1 text-slate-600">訊號閃爍導致白料多翻轉一次。</p><div class="mt-2 rounded bg-white p-2 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">Prompt：在 ReadColorSensor 加入 3 次連續取樣（30ms）Debounce。</div></div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="font-bold text-rose-700">2. 動作中誤切 COS2 模式</div><p class="mt-1 text-slate-600">規範要求運轉中切換單一/連續無效。</p><div class="mt-2 rounded bg-white p-2 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">Prompt：在 RunCycle 進入點快照鎖定 COS2，直到回 Idle 才解鎖。</div></div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="font-bold text-rose-700">3. 垂直缸未上升就迴轉撞機</div><p class="mt-1 text-slate-600">缺乏互鎖會直接撞斷吸盤機構。</p><div class="mt-2 rounded bg-white p-2 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">Prompt：在 WriteOutput 加互鎖：若 X2(a1) 未到位拒絕驅動迴轉缸。</div></div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="font-bold text-rose-700">4. 急停解除後機台暴衝</div><p class="mt-1 text-slate-600">沒清除殘留狀態旗標從半路續跑。</p><div class="mt-2 rounded bg-white p-2 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">Prompt：規定 EmergencyStop 須經 ResetToHomeAsync() 確認原點才回 Idle。</div></div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="font-bold text-rose-700">5. 真空吸盤未吸緊就上升</div><p class="mt-1 text-slate-600">壓力開關剛亮瞬間真空不足掉料。</p><div class="mt-2 rounded bg-white p-2 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">Prompt：在 X7(d0) 亮起後額外 await Task.Delay(150, emsToken)。</div></div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="font-bold text-rose-700">6. PLC IP/Port 寫死在程式</div><p class="mt-1 text-slate-600">換考場電腦就要重新編譯專案。</p><div class="mt-2 rounded bg-white p-2 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">Prompt：將 PLC IP、Port、Timeout 抽離至 appsettings.json 並驗證必填。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.7：系統整合、契約對齊與機丙二模擬操作台 ==================== -->
+    <section id="sec-csharp-case" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Chapter 07 · Building Applications & Aligning Contracts</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.7｜系統整合與契約對齊：C# 三層架構與機丙二互動模擬台</h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.7）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「全端與多層整合最常出錯的不是單一函式，而是『層與層之間的契約（Contracts）』沒對齊。先定清楚介面契約，AI 才能安全地分層實作與替換。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 7.1 訂立強型別契約：</strong>用 <code class="font-mono text-amber-300">IoPoints.cs</code> 與 <code class="font-mono text-amber-300">IIoDriver</code> 統一所有輸入輸出點位，杜絕魔術字串。</li>
+            <li><strong class="text-sky-300">Step 7.2 抽換模擬與實機：</strong>離線練題注入 <code class="font-mono text-emerald-300">FakeIoDriver</code>，接實體機台直接換成 <code class="font-mono text-emerald-300">ModbusPlcDriver</code>，狀態機零修改。</li>
+            <li><strong class="text-sky-300">Step 7.3 實際操作驗證：</strong>使用下方模擬操作台實測白／黑料分支、氣缸卡死與 EMS 急停！</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 圖解 2：可拖拉 SVG 三層契約解耦架構圖 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">圖解 2｜機丙二 C# 三層契約解耦架構圖（可拖拉縮放）</h3>
+            <p class="text-xs text-slate-500">UI 層、核心狀態機層與硬體驅動層透過 <code class="font-mono">IIoDriver</code> 契約對齊</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" id="arch-mode-btn" class="rounded-lg bg-teal-50 px-2.5 py-1 font-semibold text-teal-700 ring-1 ring-teal-200">✋ 拖拉模式</button>
+            <button type="button" id="arch-zoom-in" aria-label="放大三層架構圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">＋</button>
+            <button type="button" id="arch-zoom-out" aria-label="縮小三層架構圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">－</button>
+            <button type="button" id="arch-reset" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600">↺ 重設</button>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50">
+          <svg id="svg-cs-arch" viewBox="0 0 760 215" class="flow-interactive mode-drag w-full h-auto min-h-[200px]" role="img" aria-label="機丙二 C# 三層解耦與契約對齊架構圖">
+            <defs>
+              <marker id="arrow-arch-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" /></marker>
+              <marker id="arrow-arch-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" /></marker>
+            </defs>
+            <line class="flow-edge" data-from="uiLayer" data-to="fsmLayer" x1="205" y1="108" x2="255" y2="108" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arrow-arch-indigo)" />
+            <line class="flow-edge" data-from="fsmLayer" data-to="plcDriver" x1="475" y1="88" x2="535" y2="62" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrow-arch-teal)" />
+            <line class="flow-edge" data-from="fsmLayer" data-to="mockDriver" x1="475" y1="128" x2="535" y2="154" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arrow-arch-teal)" />
+            <g class="svg-node svg-node-arch is-active" data-arch="uiLayer" tabindex="0">
+              <rect class="node-box" x="18" y="48" width="190" height="120" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" />
+              <text x="113" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b">表現層｜MainForm.cs</text>
+              <text x="113" y="96" text-anchor="middle" font-size="10" fill="#4338ca">按鈕 / 燈號 GL・RL / Log</text>
+              <text x="113" y="116" text-anchor="middle" font-size="10" fill="#475569">不寫任何硬體 while 邏輯</text>
+              <text x="113" y="136" text-anchor="middle" font-size="10" fill="#0f766e">僅傳遞 emsToken 與訂閱事件</text>
+            </g>
+            <g class="svg-node svg-node-arch" data-arch="fsmLayer" tabindex="0">
+              <rect class="node-box" x="256" y="38" width="222" height="140" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="1.8" />
+              <text x="367" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">核心層｜ColorSortStateMachine</text>
+              <text x="367" y="86" text-anchor="middle" font-size="10" fill="#0f766e">純 C# 狀態機（零 WinForms 相依）</text>
+              <text x="367" y="106" text-anchor="middle" font-size="10" fill="#475569">內建 5 秒 Timeout + 防撞互鎖</text>
+              <text x="367" y="126" text-anchor="middle" font-size="10" fill="#475569">依賴契約：IIoDriver + IoPoints</text>
+              <text x="367" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">★ 對應 Ch.7：介面契約對齊</text>
+            </g>
+            <g class="svg-node svg-node-arch" data-arch="plcDriver" tabindex="0">
+              <rect class="node-box" x="536" y="20" width="206" height="78" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.5" />
+              <text x="639" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">實機層｜ModbusPlcDriver</text>
+              <text x="639" y="64" text-anchor="middle" font-size="10" fill="#134e4a">讀寫實體三菱/台達 PLC 點位</text>
+              <text x="639" y="82" text-anchor="middle" font-size="10" fill="#475569">IP/Port 讀自 appsettings.json</text>
+            </g>
+            <g class="svg-node svg-node-arch" data-arch="mockDriver" tabindex="0">
+              <rect class="node-box" x="536" y="116" width="206" height="78" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5" />
+              <text x="639" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">測試層｜FakeIoDriver</text>
+              <text x="639" y="160" text-anchor="middle" font-size="10" fill="#78350f">離線秒測白/黑料、卡缸、急停</text>
+              <text x="639" y="178" text-anchor="middle" font-size="10" fill="#475569">供 xUnit CI/CD 自動回歸驗證</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- I/O 點位對照表 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900">機丙第二題 I/O 契約對照表（PLC ↔ C# 強型別常數）</h3>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                <th class="px-3 py-2 font-bold">PLC 點位</th>
+                <th class="px-3 py-2 font-bold">硬體元件名稱</th>
+                <th class="px-3 py-2 font-bold">C# 常數命名</th>
+                <th class="px-3 py-2 font-bold">工程防護重點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="px-3 py-2 font-mono font-bold text-indigo-700">X0 / EMS</td><td class="px-3 py-2">ST/RST 啟動鈕 & 急停開關</td><td class="px-3 py-2 font-mono text-xs">IoPoints.StartBtn / Ems</td><td class="px-3 py-2 text-xs">EMS 綁定 CancellationToken，20ms 內中斷</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold text-indigo-700">X1 / X2</td><td class="px-3 py-2">垂直氣缸下端(a0) / 上端(a1)</td><td class="px-3 py-2 font-mono text-xs">IoPoints.VertDown / VertUp</td><td class="px-3 py-2 text-xs">強制 5 秒 TimeoutException 防卡缸死鎖</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold text-indigo-700">X3 / X4</td><td class="px-3 py-2">迴轉缸出料端(b0) / 進料端(b1)</td><td class="px-3 py-2 font-mono text-xs">IoPoints.RotOut / RotIn</td><td class="px-3 py-2 text-xs">確認 VertUp(a1) 到位才允許迴轉防撞機</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold text-indigo-700">X5 / X6 / X7</td><td class="px-3 py-2">夾爪開(c0)關(c1) / 真空壓力(d0)</td><td class="px-3 py-2 font-mono text-xs">IoPoints.ClampOpen / VacuumOk</td><td class="px-3 py-2 text-xs">d0=ON 後延遲 150ms 確保吸穩再上升</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold text-indigo-700">X_Color / X10</td><td class="px-3 py-2">顏色感測器 / 姿勢翻轉檢知(e0)</td><td class="px-3 py-2 font-mono text-xs">IoPoints.ColorSensor / FlipDone</td><td class="px-3 py-2 text-xs">辨色訊號 3 次取樣 Debounce 防光線干擾</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 互動模擬操作台 + 可拖拉狀態機 SVG -->
+      <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">互動模擬器：機丙第二題 C# 狀態機操作台（含急停與卡缸故障注入）</h3>
+            <p class="text-xs text-slate-500 sm:text-sm">實測白料／黑料分支、勾選氣缸卡死觸發 Timeout，或運轉中隨時按下 EMS 急停鈕。</p>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white">
+            <span class="flex items-center gap-1.5"><span id="lamp-gl" class="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>GL 待機</span>
+            <span class="flex items-center gap-1.5"><span id="lamp-rl" class="h-3 w-3 rounded-full bg-slate-600"></span>RL 運轉</span>
+            <span class="flex items-center gap-1.5"><span id="lamp-alm" class="h-3 w-3 rounded-full bg-slate-600"></span>ALM 異常</span>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs ring-1 ring-slate-200">
+            <span class="font-bold text-slate-700">進料顏色：</span>
+            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="cs-part-color" value="white" class="accent-sky-600" checked /><span>⚪ 白料</span></label>
+            <label class="flex items-center gap-1 cursor-pointer ml-2"><input type="radio" name="cs-part-color" value="black" class="accent-sky-600" /><span>⚫ 黑料（翻轉）</span></label>
+          </div>
+          <label class="flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 ring-1 ring-amber-200 cursor-pointer">
+            <input type="checkbox" id="cs-inject-stuck" class="h-4 w-4 rounded accent-amber-600" /><span>注入故障：垂直缸卡死（Timeout）</span>
+          </label>
+          <div class="flex flex-wrap items-center gap-2 ml-auto">
+            <button type="button" id="cs-btn-start" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">▶ ST/RST 啟動</button>
+            <button type="button" id="cs-btn-ems" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700">🛑 EMS 急停</button>
+            <button type="button" id="cs-btn-reset" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">↺ 復歸待機</button>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-5 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+              <span class="text-xs font-bold text-slate-700">可拖拉狀態機流程圖（即時亮燈追蹤步進點）</span>
+              <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" id="csflow-mode-btn" class="rounded-lg bg-sky-50 px-2.5 py-1 font-semibold text-sky-700 ring-1 ring-sky-200">✋ 拖拉模式</button>
+                <button type="button" id="csflow-zoom-in" aria-label="放大狀態機圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">＋</button>
+                <button type="button" id="csflow-zoom-out" aria-label="縮小狀態機圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">－</button>
+                <button type="button" id="csflow-reset" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600">↺ 重設</button>
+              </div>
+            </div>
+            <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50">
+              <svg id="svg-cs-fsm" viewBox="0 0 680 250" class="flow-interactive mode-drag w-full h-auto min-h-[240px]" role="img" aria-label="機丙第二題 C# 狀態機流程圖">
+                <defs>
+                  <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" /></marker>
+                  <marker id="arrow-cs-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" /></marker>
+                </defs>
+                <line class="flow-edge" data-from="idle" data-to="sense" x1="130" y1="62" x2="170" y2="62" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-sky)" />
+                <line class="flow-edge" data-from="sense" data-to="pick" x1="300" y1="62" x2="340" y2="62" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-sky)" />
+                <line class="flow-edge" data-from="pick" data-to="posture" x1="470" y1="62" x2="510" y2="62" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-sky)" />
+                <line class="flow-edge" data-from="posture" data-to="out" x1="585" y1="92" x2="585" y2="155" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-sky)" />
+                <line class="flow-edge" data-from="pick" data-to="safe" x1="405" y1="92" x2="235" y2="155" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-cs-rose)" />
+                <g class="svg-node svg-node-cs is-done" data-csnode="idle" tabindex="0"><rect class="node-box" x="15" y="32" width="125" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" /><text x="77" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0. Idle 待機</text><text x="77" y="76" text-anchor="middle" font-size="10" fill="#475569">GL 亮 / 等 X0 啟動</text></g>
+                <g class="svg-node svg-node-cs" data-csnode="sense" tabindex="0"><rect class="node-box" x="172" y="32" width="132" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" /><text x="238" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1. 顏色辨別</text><text x="238" y="76" text-anchor="middle" font-size="10" fill="#475569">讀 X_ColorSensor</text></g>
+                <g class="svg-node svg-node-cs" data-csnode="pick" tabindex="0"><rect class="node-box" x="336" y="32" width="142" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" /><text x="407" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2. 垂直缸+真空取料</text><text x="407" y="76" text-anchor="middle" font-size="10" fill="#475569">等 X1(a0)→X7(d0)→X2(a1)</text></g>
+                <g class="svg-node svg-node-cs" data-csnode="posture" tabindex="0"><rect class="node-box" x="510" y="32" width="150" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" /><text x="585" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3. 姿勢調整分支</text><text x="585" y="76" text-anchor="middle" font-size="10" fill="#475569">黑料翻轉 X10 / 白料略過</text></g>
+                <g class="svg-node svg-node-cs" data-csnode="out" tabindex="0"><rect class="node-box" x="510" y="158" width="150" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" /><text x="585" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4. 迴轉出料完成</text><text x="585" y="202" text-anchor="middle" font-size="10" fill="#475569">等 X3(b0) 放料回待機</text></g>
+                <g class="svg-node svg-node-cs" data-csnode="safe" tabindex="0"><rect class="node-box" x="150" y="158" width="215" height="62" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" /><text x="257" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">EMS 急停 / Timeout 保護</text><text x="257" y="202" text-anchor="middle" font-size="10" fill="#881337">觸發 AllSafeStop() 切斷輸出並記錄 Log</text></g>
+              </svg>
+            </div>
+          </div>
+          <div class="flex flex-col lg:col-span-4">
+            <div class="flex items-center justify-between pb-2">
+              <span class="text-xs font-bold text-slate-700">即時執行日誌（Live Log）</span>
+              <span id="cs-state-pill" class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">Idle 待機中</span>
+            </div>
+            <div id="cs-sim-log" class="h-[240px] overflow-y-auto rounded-xl bg-slate-900 p-3.5 font-mono text-[11px] leading-relaxed text-slate-200 space-y-1">
+              <div class="text-emerald-400">[系統就緒] GL_Standby=ON，等待按下 ST/RST 啟動單一循環...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.8：安全、可靠與可維護性 ==================== -->
+    <section id="sec-security" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Chapter 08 · Security, Maintainability, and Reliability</span>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.8｜安全與可靠度：三層防線 ＋ 機丙二 4 檔彩色 C# 完整實作</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="tablist">
+          <button type="button" class="sec-tab rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white" data-sec="sql">SQL 注入防護</button>
+          <button type="button" class="sec-tab rounded-lg bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700" data-sec="secrets">密鑰管理</button>
+          <button type="button" class="sec-tab rounded-lg bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700" data-sec="errors">錯誤訊息過濾</button>
+        </div>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.8）</div>
+          <blockquote class="mt-2 border-l-2 border-rose-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「依語言不同，約 25%–33% 的 AI 生成程式碼含潛在安全弱點。必須建立三層防線：自動化掃描器 ＋ 獨立 AI 審查員 ＋ 人類安全清單與安全單元測試。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 8.1 自動化掃描：</strong>在 .NET 專案啟用 Roslyn Analyzers 抓未處理例外、未釋放的 <code class="font-mono text-amber-300">CancellationTokenSource</code>。</li>
+            <li><strong class="text-sky-300">Step 8.2 獨立 AI 審查：</strong>開新對話請 AI 專查硬編碼 PLC IP、急停斷電與互鎖漏洞。</li>
+            <li><strong class="text-sky-300">Step 8.3 補齊安全單元測試：</strong>撰寫下方 4 個完整彩色 C# 檔案（含 xUnit 急停與超時驗證）。</li>
+          </ol>
+        </div>
+      </div>
+
+      <p id="sec-explain" class="text-sm leading-relaxed text-slate-600"></p>
+
+      <!-- 通用安全弱點彩色 Python 對照 -->
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-2xl border border-rose-300 bg-slate-900 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-700 bg-rose-950/60 px-4 py-2.5">
+            <span class="text-xs font-bold text-rose-200">⚠️ AI 常見脆弱寫法（Vibe 原型風險）</span>
+            <button type="button" class="copy-btn rounded bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-rose-700" data-copy-target="code-vuln">複製</button>
+          </div>
+          <pre class="language-python"><code id="code-vuln" class="language-python"></code></pre>
+        </div>
+        <div class="overflow-hidden rounded-2xl border border-emerald-300 bg-slate-900 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-700 bg-emerald-950/60 px-4 py-2.5">
+            <span class="text-xs font-bold text-emerald-200">🛡️ 工程加固版（Production-Ready）</span>
+            <button type="button" class="copy-btn rounded bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-emerald-700" data-copy-target="code-safe">複製</button>
+          </div>
+          <pre class="language-python"><code id="code-safe" class="language-python"></code></pre>
+        </div>
+      </div>
+
+      <!-- 機丙二 4 檔完整彩色 C# 程式碼分頁 -->
+      <div class="overflow-hidden rounded-2xl border border-sky-300 bg-slate-900 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 bg-slate-800 px-4 py-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+            <span class="mr-1 rounded bg-sky-500/20 px-2 py-0.5 text-[11px] font-bold text-sky-300">機丙二完整 C#</span>
+            <button type="button" class="cs-code-tab rounded-lg bg-slate-700 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-600" data-cstab="io">1. IoPoints.cs</button>
+            <button type="button" class="cs-code-tab rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white" data-cstab="fsm">2. ColorSortStateMachine.cs</button>
+            <button type="button" class="cs-code-tab rounded-lg bg-slate-700 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-600" data-cstab="ui">3. MainForm.cs</button>
+            <button type="button" class="cs-code-tab rounded-lg bg-slate-700 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-600" data-cstab="test">4. xUnit 測試</button>
+          </div>
+          <button type="button" class="copy-btn rounded bg-sky-600 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-500" data-copy-target="cs-code-display">複製 C# 程式碼</button>
+        </div>
+        <pre class="language-csharp"><code id="cs-code-display" class="language-csharp"></code></pre>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.9：倫理、歸責與信任三支柱 ==================== -->
+    <section id="sec-ch9-ethics" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 09 · Ethics & The Three Pillars of Trust</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.9｜倫理歸責與信任三支柱：機丙二工安「信任紅綠燈」</h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.9）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「AI 永遠不會承擔責任——合併 AI 程式碼的工程師才是唯一擁有者。信任建立在三大支柱：熟悉度（Familiarity）、信任度（Trust）與依風險調整的控制權（Control）。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 9.1 劃分權責紅綠燈：</strong>把常數定義與測試樣板列為綠燈交給 AI；把 EMS 急停與防撞互鎖列為紅燈由人類死守。</li>
+            <li><strong class="text-sky-300">Step 9.2 透明歸責紀錄：</strong>在 Git Commit 與 PR 中註明哪些測試由 AI 協助生成、哪些實體急停測試由人類現場簽核。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="text-xs font-bold text-indigo-600">信任三支柱 1 / 3</div><h3 class="mt-1 text-base font-bold text-slate-900">熟悉度（Familiarity）</h3><p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">了解 AI 在 C# 語法很強、但在實體機電互鎖缺乏物理直覺，才能設定正確期待。</p></div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="text-xs font-bold text-teal-600">信任三支柱 2 / 3</div><h3 class="mt-1 text-base font-bold text-slate-900">信任度（Trust）</h3><p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">透過可重複驗證的 xUnit 測試與實機空跑逐步建立，絕不預設盲信。</p></div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="text-xs font-bold text-amber-600">信任三支柱 3 / 3</div><h3 class="mt-1 text-base font-bold text-slate-900">控制權（Control）</h3><p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">依工安風險動態調整控制強度：低風險樣板放手、高風險急停緊密把關。</p></div>
+      </div>
+
+      <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
+        <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">機丙二 Ch.9 現場權責表</span>
+        <h3 class="mt-1 text-base font-bold text-slate-900">機丙二開發「信任紅綠燈」分級控制</h3>
+        <div class="mt-3 grid gap-3 md:grid-cols-3 text-xs">
+          <div class="rounded-xl bg-emerald-50 p-4 ring-1 ring-emerald-200"><div class="font-bold text-emerald-800">🟢 高度授權給 AI</div><p class="mt-1.5 text-emerald-950">生成 <code class="font-mono">IoPoints.cs</code> 常數檔、XML 文件註解、批量產出 xUnit 邊界測試樣板。</p></div>
+          <div class="rounded-xl bg-amber-50 p-4 ring-1 ring-amber-200"><div class="font-bold text-amber-800">🟡 人機共同審查</div><p class="mt-1.5 text-amber-950">白／黑料狀態機分支、Debounce 防彈跳秒數、Modbus/PLC 斷線重連機制。</p></div>
+          <div class="rounded-xl bg-rose-50 p-4 ring-1 ring-rose-200"><div class="font-bold text-rose-800">🔴 人類絕對死守</div><p class="mt-1.5 text-rose-950">EMS 急停硬/軟體斷電迴路、垂直缸與迴轉缸防撞互鎖、實體機台通電驗收。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.10：自主背景編碼代理 ==================== -->
+    <section id="sec-future" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 10 · Autonomous Background Coding Agents</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.10｜自主背景編碼代理：多模型自動跑 <code class="font-mono text-indigo-700">dotnet test</code></h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.10）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「開發模式正從 IDE 內即時補全（Copilot）演進為自主背景編碼代理：依任務類型編排多個模型分工執行、在沙盒跑測試，再將完整 PR 交給人類決審。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 對應到「機丙二 C#」的實作步驟</div>
+          <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <li><strong class="text-sky-300">Step 10.1 任務分工：</strong>指派深度推理模型設計狀態機防撞互鎖；指派高速模型批量補齊 15 個 xUnit 邊界測試。</li>
+            <li><strong class="text-sky-300">Step 10.2 背景自動驗證：</strong>背景代理在隔離沙盒自動執行 <code class="font-mono text-emerald-300">dotnet test</code> 與 Roslyn 掃描，全數綠燈才發 PR。</li>
+            <li><strong class="text-sky-300">Step 10.3 人類 PR 決審：</strong>工程師專注審查急停與互鎖 Diff，簽核後再上實體機台驗證。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 通用背景代理雙向聯動可拖拉 SVG -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">通用架構：自主背景編碼代理 5 階段協作（可拖拉・點擊聯動）</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" id="agent-mode-btn" class="rounded-lg bg-teal-50 px-2.5 py-1 font-semibold text-teal-700 ring-1 ring-teal-200">✋ 拖拉模式</button>
+            <button type="button" id="agent-zoom-in" aria-label="放大架構圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">＋</button>
+            <button type="button" id="agent-zoom-out" aria-label="縮小架構圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">－</button>
+            <button type="button" id="agent-reset" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600">↺ 重設</button>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-100 bg-slate-50/40">
+          <svg id="svg-agent-arch" viewBox="0 0 840 165" class="flow-interactive mode-drag w-full h-auto min-h-[155px]" role="img" aria-label="自主背景編碼代理多模型協作架構圖">
+            <defs><marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" /></marker></defs>
+            <line class="flow-edge" data-from="human" data-to="orch" x1="154" y1="82" x2="178" y2="82" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-slate)" />
+            <line class="flow-edge" data-from="orch" data-to="models" x1="322" y1="82" x2="346" y2="82" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-slate)" />
+            <line class="flow-edge" data-from="models" data-to="verify" x1="490" y1="82" x2="514" y2="82" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-slate)" />
+            <line class="flow-edge" data-from="verify" data-to="pr" x1="658" y1="82" x2="682" y2="82" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-slate)" />
+            <g class="svg-node svg-node-agent is-active" data-agent="human" tabindex="0"><rect class="node-box" x="10" y="34" width="144" height="96" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" /><text x="82" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">1. 人類架構師</text><text x="82" y="86" text-anchor="middle" font-size="11" fill="#4338ca">定義規格與邊界</text><text x="82" y="104" text-anchor="middle" font-size="11" fill="#4338ca">指派背景任務</text></g>
+            <g class="svg-node svg-node-agent" data-agent="orch" tabindex="0"><rect class="node-box" x="182" y="34" width="140" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" /><text x="252" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. 任務編排層</text><text x="252" y="86" text-anchor="middle" font-size="11" fill="#475569">拆解子任務</text><text x="252" y="104" text-anchor="middle" font-size="11" fill="#475569">依題型路由模型</text></g>
+            <g class="svg-node svg-node-agent" data-agent="models" tabindex="0"><rect class="node-box" x="350" y="34" width="140" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" /><text x="420" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. 多模型分工</text><text x="420" y="86" text-anchor="middle" font-size="11" fill="#475569">推理模型寫架構</text><text x="420" y="104" text-anchor="middle" font-size="11" fill="#475569">高速模型補測試</text></g>
+            <g class="svg-node svg-node-agent" data-agent="verify" tabindex="0"><rect class="node-box" x="518" y="34" width="140" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" /><text x="588" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">4. 沙盒自動驗證</text><text x="588" y="86" text-anchor="middle" font-size="11" fill="#475569">執行單元測試</text><text x="588" y="104" text-anchor="middle" font-size="11" fill="#475569">獨立 AI 安全審查</text></g>
+            <g class="svg-node svg-node-agent" data-agent="pr" tabindex="0"><rect class="node-box" x="686" y="34" width="144" height="96" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.5" /><text x="758" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">5. 人類 PR 決審</text><text x="758" y="86" text-anchor="middle" font-size="11" fill="#0f766e">審查 Diff 與倫理</text><text x="758" y="104" text-anchor="middle" font-size="11" fill="#0f766e">簽核合併上線</text></g>
+          </svg>
+        </div>
+        <div id="agent-detail-box" class="mt-4 rounded-xl border border-teal-200 bg-teal-50/50 p-4 text-sm text-slate-700"></div>
+      </div>
+
+      <!-- 圖解 3：機丙二多模型背景代理管線 -->
+      <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+          <div>
+            <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">機丙二 Ch.10 實戰管線</span>
+            <h3 class="mt-1 text-base font-bold text-slate-900">圖解 3｜機丙二 C# 多模型背景代理自動化驗證管線（可拖拉縮放）</h3>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" id="csagent-mode-btn" class="rounded-lg bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-200">✋ 拖拉模式</button>
+            <button type="button" id="csagent-zoom-in" aria-label="放大代理管線圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">＋</button>
+            <button type="button" id="csagent-zoom-out" aria-label="縮小代理管線圖" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">－</button>
+            <button type="button" id="csagent-reset" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600">↺ 重設</button>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50">
+          <svg id="svg-cs-agent" viewBox="0 0 820 135" class="flow-interactive mode-drag w-full h-auto min-h-[130px]" role="img" aria-label="機丙二多模型背景代理協作管線圖">
+            <defs><marker id="arrow-cs-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" /></marker></defs>
+            <line class="flow-edge" data-from="ag1" data-to="ag2" x1="186" y1="68" x2="218" y2="68" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-cs-ag)" />
+            <line class="flow-edge" data-from="ag2" data-to="ag3" x1="392" y1="68" x2="424" y2="68" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-cs-ag)" />
+            <line class="flow-edge" data-from="ag3" data-to="ag4" x1="598" y1="68" x2="630" y2="68" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-cs-ag)" />
+            <g class="svg-node svg-node-csag" data-csag="ag1" tabindex="0"><rect class="node-box" x="14" y="24" width="172" height="88" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" /><text x="100" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b4b">① 推理模型（架構師代理）</text><text x="100" y="68" text-anchor="middle" font-size="10" fill="#4338ca">設計狀態機轉移與互鎖規則</text><text x="100" y="86" text-anchor="middle" font-size="10" fill="#475569">產出 IIoDriver 契約規格</text></g>
+            <g class="svg-node svg-node-csag" data-csag="ag2" tabindex="0"><rect class="node-box" x="220" y="24" width="172" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" /><text x="306" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">② 高速模型（實作代理）</text><text x="306" y="68" text-anchor="middle" font-size="10" fill="#475569">批次生成 IoPoints 常數</text><text x="306" y="86" text-anchor="middle" font-size="10" fill="#475569">與 15 個 xUnit 邊界測試</text></g>
+            <g class="svg-node svg-node-csag" data-csag="ag3" tabindex="0"><rect class="node-box" x="426" y="24" width="172" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" /><text x="512" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">③ 沙盒自動驗證</text><text x="512" y="68" text-anchor="middle" font-size="10" fill="#0f766e">背景自動執行 dotnet test</text><text x="512" y="86" text-anchor="middle" font-size="10" fill="#475569">+ Roslyn 靜態安全掃描</text></g>
+            <g class="svg-node svg-node-csag" data-csag="ag4" tabindex="0"><rect class="node-box" x="632" y="24" width="174" height="88" rx="10" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.5" /><text x="719" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">④ 人類工程師 PR 決審</text><text x="719" y="68" text-anchor="middle" font-size="10" fill="#0f766e">逐行審核 EMS 與互鎖 Diff</text><text x="719" y="86" text-anchor="middle" font-size="10" fill="#134e4a">實機通電測試後簽核合併</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Ch.11：超越程式碼生成與全書 11 章 1-to-1 總覽 ==================== -->
+    <section id="sec-ch11-summary" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 11 · Beyond Code Generation: The Future</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Ch.11｜超越程式碼生成：全書 11 章 × 機丙二總覽檢索</h2>
+      </div>
+
+      <!-- 原書精華摘錄 + 機丙二對應實作步驟 -->
+      <div class="grid gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 p-5 text-white shadow-sm lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 原書精華摘錄（Ch.11）</div>
+          <blockquote class="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-100">
+            「即使進入自然語言主導的開發時代，電腦與系統底層運作原理依然至關重要。未來的強大開發者，是同時精通傳統工程基本功與 AI 協作指揮權的 Power User。」
+          </blockquote>
+        </div>
+        <div class="lg:col-span-7 lg:pl-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">➡️ 機丙二給機電整合開發者的長期啟發</div>
+          <p class="mt-2 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            AI 可以幫你寫出 C# 狀態機、WinForms 與 xUnit 測試，但它永遠取代不了你對<strong>氣壓迴路、感測器物理特性、安全互鎖與現場異常排查</strong>的深刻理解。結合「機電基本功 × AI 輔助工程紀律」，你就能從單純寫程式，升級為能獨立交付完整上位機與自動化驗證系統的 AI 時代開發者。
+          </p>
+        </div>
+      </div>
+
+      <!-- 全書 11 章互動檢索矩陣 -->
+      <div class="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-sky-50/70 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4">
+          <div>
+            <span class="rounded-full bg-indigo-100 px-3 py-0.5 text-[11px] font-bold text-indigo-800">Full-Book 11-Chapter Matrix</span>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">全書 11 章 × 機丙第二題快速複習卡</h3>
+          </div>
+          <span id="cs-ch-badge" class="rounded-full bg-slate-900 px-3 py-1 text-xs font-bold text-white">Ch. 1 / 11</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="書本章節對應">
+          <button type="button" class="cs-ch-pill rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white" data-ch="ch1">Ch.1 編碼光譜</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch2">Ch.2 提示工程</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch3">Ch.3 70% 困境</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch4">Ch.4 三階工程師</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch5">Ch.5 多數陷阱</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch6">Ch.6 五道關卡</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch7">Ch.7 契約整合</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch8">Ch.8 安全防線</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch9">Ch.9 倫理信任</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch10">Ch.10 背景代理</button>
+          <button type="button" class="cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200" data-ch="ch11">Ch.11 未來演進</button>
+        </div>
+        <div class="mt-4 grid gap-4 rounded-xl border border-indigo-100 bg-white p-5 md:grid-cols-3">
+          <div><div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">書本核心觀點</div><h4 id="cs-ch-book-title" class="mt-1 text-sm font-bold text-slate-900"></h4><p id="cs-ch-book-desc" class="mt-1.5 text-xs leading-relaxed text-slate-600"></p></div>
+          <div class="rounded-xl bg-sky-50/70 p-3.5 ring-1 ring-sky-100"><div class="text-[11px] font-bold uppercase tracking-wider text-sky-700">機丙二 C# 具體落地</div><p id="cs-ch-apply" class="mt-1.5 text-xs leading-relaxed text-slate-800"></p></div>
+          <div class="rounded-xl bg-teal-50/70 p-3.5 ring-1 ring-teal-100"><div class="text-[11px] font-bold uppercase tracking-wider text-teal-700">驗收標準</div><p id="cs-ch-check" class="mt-1.5 text-xs leading-relaxed text-slate-800"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-slate-200 pt-6 pb-10 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>核心架構整理自 Addy Osmani《Beyond Vibe Coding: From Coder to AI-Era Developer》（O'Reilly Media, 2025, ISBN 979-8-341-63475-6），並結合機電整合丙級術科第二題（17000-100302）C# 實戰案例。</div>
+        <a href="#top" class="font-semibold text-indigo-600 hover:underline">回到頂部 ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ===== 雙保險彩色語法高亮函式（優先使用 Prism.js，離線或未載入時自動啟用內建彩色高亮） =====
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fallbackColorize(code, lang) {
+      const tokens = [];
+      let regex;
+      if (lang === 'python') {
+        regex = /(#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(def|return|if|not|in|raise|import|from|try|except|as|True|False|None)\b|\b(ValueError|RuntimeError|Exception|HTTPException)\b|\b(\d+)\b/g;
+      } else {
+        regex = /(\/\/[^\n]*)|(\$?"(?:\\.|[^"\\])*")|\b(using|public|private|sealed|static|readonly|interface|class|enum|async|await|void|bool|string|int|var|if|while|try|catch|finally|return|new|throw|true|false|null)\b|\b(Task|TimeSpan|CancellationToken|CancellationTokenSource|DateTime|TimeoutException|InvalidOperationException|IIoDriver|IoPoints|MachineState|ColorSortStateMachine|FakeIoDriver|MainForm|Form|EventArgs|Progress|Assert|Fact)\b|\b(\d+)\b/g;
+      }
+      let last = 0;
+      let m;
+      while ((m = regex.exec(code)) !== null) {
+        if (m.index > last) tokens.push(escapeHtml(code.slice(last, m.index)));
+        if (m[1]) tokens.push('<span class="tok-comment">' + escapeHtml(m[1]) + '</span>');
+        else if (m[2]) tokens.push('<span class="tok-string">' + escapeHtml(m[2]) + '</span>');
+        else if (m[3]) tokens.push('<span class="tok-keyword">' + escapeHtml(m[3]) + '</span>');
+        else if (m[4]) tokens.push('<span class="tok-type">' + escapeHtml(m[4]) + '</span>');
+        else if (m[5]) tokens.push('<span class="tok-num">' + escapeHtml(m[5]) + '</span>');
+        last = regex.lastIndex;
+      }
+      if (last < code.length) tokens.push(escapeHtml(code.slice(last)));
+      return tokens.join('');
+    }
+
+    function colorizeElement(el, lang) {
+      if (!el) return;
+      const raw = el.textContent;
+      if (window.Prism && window.Prism.languages && window.Prism.languages[lang]) {
+        el.innerHTML = window.Prism.highlight(raw, window.Prism.languages[lang], lang);
+      } else {
+        el.innerHTML = fallbackColorize(raw, lang);
+      }
+    }
+
+    function colorizeAllStaticCode() {
+      document.querySelectorAll('code.language-csharp').forEach((el) => colorizeElement(el, 'csharp'));
+      document.querySelectorAll('code.language-python').forEach((el) => colorizeElement(el, 'python'));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== Toast 與剪貼簿 =====
+      let toastTimer = null;
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        const text = document.getElementById('toast-text');
+        if (!banner || !text) return;
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { banner.classList.add('hidden'); banner.classList.remove('flex'); }, 2200);
+      }
+
+      function fallbackCopy(str) {
+        const ta = document.createElement('textarea');
+        ta.value = str; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('已複製到剪貼簿'); } catch (e) { showToast('請手動選取複製'); }
+        document.body.removeChild(ta);
+      }
+      function copyTextSafe(str) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(() => showToast('已複製到剪貼簿')).catch(() => fallbackCopy(str));
+        } else { fallbackCopy(str); }
+      }
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (el) copyTextSafe(el.textContent.trim());
+        });
+      });
+
+      // 行動版導覽選單
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // ===== 通用 SVG 可拖拉節點 + 畫布平移縮放引擎 =====
+      function initDraggableFlowchart(opts) {
+        const svg = document.getElementById(opts.svgId);
+        if (!svg) return;
+        const modeBtn = document.getElementById(opts.modeBtnId);
+        const zoomInBtn = document.getElementById(opts.zoomInId);
+        const zoomOutBtn = document.getElementById(opts.zoomOutId);
+        const resetBtn = document.getElementById(opts.resetId);
+        const initVB = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+        const state = { mode: 'drag', vb: { x: initVB[0], y: initVB[1], w: initVB[2], h: initVB[3] }, offsets: {}, activeDrag: null };
+        const nodes = Array.from(svg.querySelectorAll(opts.nodeSelector));
+        const edges = Array.from(svg.querySelectorAll('.flow-edge'));
+        nodes.forEach((n) => { state.offsets[n.getAttribute(opts.nodeAttr)] = { dx: 0, dy: 0 }; });
+
+        function applyViewBox() { svg.setAttribute('viewBox', `${state.vb.x.toFixed(1)} ${state.vb.y.toFixed(1)} ${state.vb.w.toFixed(1)} ${state.vb.h.toFixed(1)}`); }
+        function getNodeRect(key) {
+          const el = nodes.find((n) => n.getAttribute(opts.nodeAttr) === key);
+          if (!el) return null;
+          const box = el.querySelector('rect.node-box');
+          const x = parseFloat(box.getAttribute('x')) + state.offsets[key].dx;
+          const y = parseFloat(box.getAttribute('y')) + state.offsets[key].dy;
+          const w = parseFloat(box.getAttribute('width'));
+          const h = parseFloat(box.getAttribute('height'));
+          return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 };
+        }
+        function intersectRectEdge(rect, tx, ty, pad) {
+          const dx = tx - rect.cx, dy = ty - rect.cy;
+          if (dx === 0 && dy === 0) return { x: rect.cx, y: rect.cy };
+          const scale = Math.min(dx !== 0 ? Math.abs((rect.w / 2 + pad) / dx) : Infinity, dy !== 0 ? Math.abs((rect.h / 2 + pad) / dy) : Infinity);
+          return { x: rect.cx + dx * scale, y: rect.cy + dy * scale };
+        }
+        function updateEdges() {
+          edges.forEach((edge) => {
+            const r1 = getNodeRect(edge.getAttribute('data-from')), r2 = getNodeRect(edge.getAttribute('data-to'));
+            if (!r1 || !r2) return;
+            const p1 = intersectRectEdge(r1, r2.cx, r2.cy, 2), p2 = intersectRectEdge(r2, r1.cx, r1.cy, 5);
+            edge.setAttribute('x1', p1.x.toFixed(1)); edge.setAttribute('y1', p1.y.toFixed(1));
+            edge.setAttribute('x2', p2.x.toFixed(1)); edge.setAttribute('y2', p2.y.toFixed(1));
+          });
+        }
+        function clientDeltaToSvg(dxPx, dyPx) {
+          const r = svg.getBoundingClientRect();
+          if (!r.width || !r.height) return { dx: 0, dy: 0 };
+          return { dx: (dxPx / r.width) * state.vb.w, dy: (dyPx / r.height) * state.vb.h };
+        }
+        function zoomBy(factor) {
+          const newW = Math.min(initVB[2] * 2.2, Math.max(initVB[2] * 0.45, state.vb.w * factor));
+          const newH = (newW / initVB[2]) * initVB[3];
+          const cx = state.vb.x + state.vb.w / 2, cy = state.vb.y + state.vb.h / 2;
+          state.vb.w = newW; state.vb.h = newH; state.vb.x = cx - newW / 2; state.vb.y = cy - newH / 2;
+          applyViewBox();
+        }
+
+        svg.addEventListener('pointerdown', (e) => {
+          if (state.mode !== 'drag') return;
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          const nodeEl = e.target.closest(opts.nodeSelector);
+          if (nodeEl) {
+            const key = nodeEl.getAttribute(opts.nodeAttr);
+            state.activeDrag = { type: 'node', nodeEl, nodeKey: key, startClientX: e.clientX, startClientY: e.clientY, startDx: state.offsets[key].dx, startDy: state.offsets[key].dy, moved: false };
+            nodeEl.classList.add('is-dragging');
+          } else {
+            state.activeDrag = { type: 'pan', startClientX: e.clientX, startClientY: e.clientY, startVbX: state.vb.x, startVbY: state.vb.y, moved: false };
+          }
+          try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        svg.addEventListener('pointermove', (e) => {
+          const d = state.activeDrag;
+          if (!d) return;
+          const dxPx = e.clientX - d.startClientX, dyPx = e.clientY - d.startClientY;
+          if (Math.hypot(dxPx, dyPx) > 4) d.moved = true;
+          if (!d.moved) return;
+          const delta = clientDeltaToSvg(dxPx, dyPx);
+          if (d.type === 'node') {
+            state.offsets[d.nodeKey].dx = d.startDx + delta.dx;
+            state.offsets[d.nodeKey].dy = d.startDy + delta.dy;
+            d.nodeEl.setAttribute('transform', `translate(${state.offsets[d.nodeKey].dx.toFixed(1)}, ${state.offsets[d.nodeKey].dy.toFixed(1)})`);
+            updateEdges();
+          } else {
+            state.vb.x = d.startVbX - delta.dx; state.vb.y = d.startVbY - delta.dy; applyViewBox();
+          }
+        });
+        function finishDrag(e) {
+          const d = state.activeDrag;
+          if (!d) return;
+          if (d.type === 'node' && d.nodeEl) {
+            d.nodeEl.classList.remove('is-dragging');
+            if (d.moved) { d.nodeEl.dataset.justDragged = '1'; setTimeout(() => { delete d.nodeEl.dataset.justDragged; }, 80); }
+          }
+          state.activeDrag = null;
+          try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        svg.addEventListener('pointerup', finishDrag);
+        svg.addEventListener('pointercancel', finishDrag);
+        nodes.forEach((n) => n.addEventListener('click', (e) => { if (n.dataset.justDragged === '1') e.stopImmediatePropagation(); }, true));
+        svg.addEventListener('wheel', (e) => { if (state.mode !== 'drag') return; e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.12 : 0.88); }, { passive: false });
+
+        if (modeBtn) modeBtn.addEventListener('click', () => {
+          state.mode = state.mode === 'drag' ? 'select' : 'drag';
+          svg.classList.toggle('mode-drag', state.mode === 'drag');
+          svg.classList.toggle('mode-select', state.mode === 'select');
+          modeBtn.textContent = state.mode === 'drag' ? '✋ 拖拉模式' : '🔤 選取文字模式';
+          showToast(state.mode === 'drag' ? '已切換為「拖拉模式」' : '已切換為「選取文字模式」：可反白複製文字');
+        });
+        if (zoomInBtn) zoomInBtn.addEventListener('click', () => zoomBy(0.84));
+        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => zoomBy(1.18));
+        if (resetBtn) resetBtn.addEventListener('click', () => {
+          state.vb = { x: initVB[0], y: initVB[1], w: initVB[2], h: initVB[3] }; applyViewBox();
+          nodes.forEach((n) => { state.offsets[n.getAttribute(opts.nodeAttr)] = { dx: 0, dy: 0 }; n.removeAttribute('transform'); });
+          updateEdges(); showToast('已重設流程圖版面與縮放');
+        });
+        updateEdges();
+      }
+
+      // ===== Ch.1 光譜定位器 + 機丙機構圖 =====
+      const sLife = document.getElementById('slider-lifespan'), sAud = document.getElementById('slider-audience'), sSens = document.getElementById('slider-sensitivity');
+      const lMap = { 1: '用完即丟', 2: '中期使用', 3: '長期維運' }, aMap = { 1: '只有自己', 2: '內部團隊', 3: '外部/實機' }, snMap = { 1: '純模擬練習', 2: '一般資料', 3: '個資/實體機台' };
+      function updateSpectrum() {
+        const v1 = +sLife.value, v2 = +sAud.value, v3 = +sSens.value, score = v1 + v2 + v3;
+        document.getElementById('label-lifespan').textContent = lMap[v1];
+        document.getElementById('label-audience').textContent = aMap[v2];
+        document.getElementById('label-sensitivity').textContent = snMap[v3];
+        document.getElementById('spectrum-marker').style.left = Math.round(((score - 3) / 6) * 100) + '%';
+        const badge = document.getElementById('spectrum-badge'), box = document.getElementById('spectrum-result');
+        if (score <= 4) {
+          badge.className = 'rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold text-amber-800'; badge.textContent = `純 Vibe Coding 探索區（${score}/9）`;
+          box.innerHTML = '<strong class="text-amber-900">建議模式：Prompt-First 加速探索</strong><p class="mt-1">適合個人練題模擬與想法驗證；若日後要接實體 PLC，請立即切至右端工程模式。</p>';
+        } else if (score <= 6) {
+          badge.className = 'rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-800'; badge.textContent = `混合模式：Vibe 起頭 + 加固（${score}/9）`;
+          box.innerHTML = '<strong class="text-indigo-900">建議模式：先做原型再補關鍵關卡</strong><p class="mt-1">至少必須補上<strong>錯誤處理（Timeout）與安全體檢</strong>，並補核心邏輯單元測試。</p>';
+        } else {
+          badge.className = 'rounded-full bg-teal-100 px-3.5 py-1 text-xs font-bold text-teal-800'; badge.textContent = `嚴謹 AI 輔助工程（${score}/9）`;
+          box.innerHTML = '<strong class="text-teal-900">建議模式：Plan-First 規格先行，五道關卡一道都不能跳</strong><p class="mt-1">涉及實體機台、急停安全或長期維運：先定 IIoDriver 契約、逐行審查 Diff，落實安全測試與部署紀律。</p>';
+        }
+      }
+      [sLife, sAud, sSens].forEach((el) => el.addEventListener('input', updateSpectrum)); updateSpectrum();
+
+      const mechDetails = {
+        feed: { tag: '工位 A｜進料與辨色', title: '人工進料座與顏色感測器', desc: '料件放入進料位置後，由光電/顏色感測器判別為「⚪ 白料」或「⚫ 黑料」，決定後續是否需要進入姿勢調整分支。', analogy: '像產線入口的海關掃描門，先看顏色決定走直達道還是翻轉道。', trap: '光線反光或微震動易造成閃爍；C# 端應連續取樣 3 次（Debounce）確認一致。', codeRef: 'IoPoints.X_ColorSensor' },
+        arm: { tag: '工位 B｜升降取料模組', title: '垂直氣壓缸、真空吸盤與夾爪', desc: '垂直缸下降至下端點 X1(a0) → 開啟真空並等壓力開關 X7(d0) → 上升回上端點 X2(a1)。', analogy: '像夾娃娃機：先降到底、確認吸穩了才能上升移動。', trap: '氣源不足易卡缸；C# 禁寫無窮 while，必須加 5 秒 TimeoutException。', codeRef: 'WaitForSensorAsync("X1_a0")' },
+        flip: { tag: '工位 C｜姿勢調整翻轉站', title: '依顏色分支執行姿勢翻轉', desc: '⚫ 黑料啟動姿勢調整機構翻轉並確認 X10(e0) 到位；⚪ 白料直接略過節省週期。', analogy: '像分揀機把貼反標籤的包裹轉正 180 度，貼對的直接放行。', trap: '分支寫反或忘記重置旗標會連累下一顆白料；須靠 xUnit 雙分支測試把關。', codeRef: 'if (!isWhitePart) Y_PostureAdjust' },
+        chute: { tag: '工位 D｜迴轉缸與出料斜坡', title: '迴轉搬運至出料區域（42±1 mm）', desc: '確認垂直缸已在安全上端點 X2(a1) 後，驅動迴轉缸移至出料端 X3(b0) 放料並復歸。', analogy: '把裝好盤的菜端到出餐口放下再收回手臂。', trap: '未確認垂直缸上升就迴轉會撞機；WriteOutput 應內建安全互鎖檢查。', codeRef: 'IoPoints.X3_b0 / Y_RotaryToOut' },
+        panel: { tag: '控制箱｜人機操作面板', title: 'ST/RST、COS1/COS2 與 EMS 急停', desc: '管理工作模式、單一/連續循環、待機燈 GL / 運轉燈 RL 與最高優先權 EMS 急停。', analogy: '像汽車排檔桿與緊急煞車：行駛中不准亂換檔，踩急煞立刻斷動力。', trap: '動作中切換 COS2 必須無效；急停解除後須經原點復歸才准再啟動。', codeRef: 'CancellationToken emsToken' }
+      };
+      function selectMechNode(key) {
+        const d = mechDetails[key]; if (!d) return;
+        document.querySelectorAll('#svg-cs-mech .svg-node-mech').forEach((g) => g.classList.toggle('is-active', g.getAttribute('data-mech') === key));
+        document.getElementById('mech-tag').textContent = d.tag; document.getElementById('mech-title').textContent = d.title;
+        document.getElementById('mech-desc').textContent = d.desc; document.getElementById('mech-analogy').textContent = d.analogy;
+        document.getElementById('mech-trap').textContent = d.trap; document.getElementById('mech-code-ref').textContent = d.codeRef;
+      }
+      document.querySelectorAll('#svg-cs-mech .svg-node-mech').forEach((g) => g.addEventListener('click', () => { if (window.getSelection && window.getSelection().toString().trim()) return; selectMechNode(g.getAttribute('data-mech')); }));
+      selectMechNode('feed');
+
+      // ===== Ch.2 提示詞切換與組合器 =====
+      const promptTechs = {
+        zero: { title: 'Zero-Shot 零樣本提示', when: '適合明確標準任務，不需額外範例。', label: 'Zero-Shot', template: '請用 Python 寫 validate_tw_phone(phone: str) -> bool，附上 docstring 與 4 個邊界測試案例。' },
+        few: { title: 'Few-Shot 少樣本提示（2–5 範例）', when: '適合固定格式或團隊專屬命名慣例。', label: 'Few-Shot', template: '範例 1："找不到使用者" -> {"code":"USER_NOT_FOUND","http":404}\n範例 2："資料庫逾時" -> {"code":"DB_TIMEOUT","http":503}\n請轉換："API 超限" ->' },
+        cot: { title: 'Chain-of-Thought 思維鏈提示', when: '適合複雜效能分析或除錯，要求先推理再寫碼。', label: 'CoT', template: '請分步驟最佳化查詢：\n1. 找出全表掃描瓶頸\n2. 建議複合索引\n3. 改寫 JOIN 並說明取捨' },
+        constraint: { title: 'Constraint-Based 限制條件提示', when: '正式專案必用，劃定技術棧與安全邊界。', label: 'Constraint', template: '限制：\n- 僅用 Vanilla JS，無外部套件\n- 流暢處理 10,000 筆資料（200ms debounce）\n- 禁止 innerHTML 拼接防 XSS' }
+      };
+      function selectTech(k) {
+        const t = promptTechs[k];
+        document.getElementById('tech-title').textContent = t.title; document.getElementById('tech-when').textContent = t.when;
+        document.getElementById('tech-file-label').textContent = t.label; document.getElementById('tech-template').textContent = t.template;
+        document.querySelectorAll('.prompt-tab').forEach((b) => { b.className = b.getAttribute('data-tech') === k ? 'prompt-tab rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white' : 'prompt-tab rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700'; });
+      }
+      document.querySelectorAll('.prompt-tab').forEach((b) => b.addEventListener('click', () => selectTech(b.getAttribute('data-tech')))); selectTech('zero');
+
+      const scSnippets = {
+        feature: { goal: '【目標】實作訂單匯出 CSV 功能。', stack: '【限制】FastAPI + Pydantic v2，嚴格型別註解。', io: '【格式】GET /api/orders/export 回傳 UTF-8 BOM CSV。', edge: '【邊界】日期錯誤回 400、超過 90 天拒絕查詢。', verify: '【驗證】先出實作計畫等確認，再補 pytest 測試。' },
+        debug: { goal: '【預期】上傳 5MB 內圖片縮圖成功，目前報 500。', stack: '【限制】僅修圖片服務模組，不動 Schema。', io: '【錯誤】OSError: cannot write mode RGBA as JPEG。', edge: '【邊界】相容透明 PNG、WebP 與損毀檔。', verify: '【驗證】先根因分析，再給最小 Diff 與回歸測試。' },
+        refactor: { goal: '【目標】將 600 行單檔原型重構為分層模組。', stack: '【限制】API 100% 相容，密鑰改讀環境變數。', io: '【結構】拆分 routes / services / repositories。', edge: '【邊界】補全域錯誤攔截器不洩漏 Stack Trace。', verify: '【驗證】分階段重構，每階段跑測試驗證。' }
+      };
+      const scEl = document.getElementById('builder-scenario'), cbEls = document.querySelectorAll('.builder-check');
+      function updateBuilder() {
+        const sc = scSnippets[scEl.value], parts = []; let c = 0;
+        cbEls.forEach((cb) => { if (cb.checked) { c++; parts.push(sc[cb.value]); } });
+        const sEl = document.getElementById('builder-score');
+        sEl.textContent = c === 5 ? '5 / 5 滿分規格' : `${c} / 5 建議補齊`;
+        sEl.className = c === 5 ? 'rounded-full bg-teal-600 px-2.5 py-0.5 text-xs font-bold text-white' : 'rounded-full bg-amber-600 px-2.5 py-0.5 text-xs font-bold text-white';
+        document.getElementById('builder-output').textContent = parts.length ? parts.join('\n') : '（請至少勾選一項）';
+      }
+      scEl.addEventListener('change', updateBuilder); cbEls.forEach((cb) => cb.addEventListener('change', updateBuilder)); updateBuilder();
+
+      const csPromptToolbox = {
+        zero: { title: 'Zero-Shot：撰寫感測器防彈跳（Debounce）函式', why: '標準演算法需求明確，直接描述參數與取樣條件即可一次完成。', label: 'Zero-Shot 機丙二 Prompt', text: `請用 C# 寫一個非同步方法 ReadStableInputAsync(IIoDriver io, string point, int samples = 3, int intervalMs = 30, CancellationToken ct = default)，\n連續讀取感測器 3 次皆為 true 才回傳 true，避免顏色感測器因震動或反光誤判。` },
+        few: { title: 'Few-Shot：統一全站 PLC I/O 點位常數風格', why: '給 2 組範例讓 AI 嚴格遵守 X/Y 前綴與繁中註解格式。', label: 'Few-Shot 機丙二 Prompt', text: `請依照以下範例補齊機丙第二題 IoPoints 常數類別：\n範例 1：public const string X1_VertDown = "X1"; // a0 垂直氣缸下端點\n範例 2：public const string Y_VacuumOn  = "Y1"; // 真空產生器電磁閥\n請依同樣格式補齊 X2(a1)、X3(b0)、X4(b1)、X7(d0)、X10(e0) 與輸出電磁閥。` },
+        cot: { title: 'Chain-of-Thought：分步驟推理防撞互鎖（Interlock）', why: '要求 AI 先分析物理撞機風險、列前置條件表，再寫保護程式。', label: 'CoT 機丙二 Prompt', text: `請分步驟設計機丙第二題軟體安全互鎖：\n1. 分析垂直缸（X1/X2）與迴轉缸（X3/X4）同時動作的碰撞風險\n2. 列出各電磁閥允許開啟的前置安全條件表\n3. 在 SafeIoDriverWrapper.WriteOutput 實作檢查並拋出 InvalidOperationException\n4. 補 3 個防撞機單元測試。` },
+        constraint: { title: 'Constraint-Based：嚴格限定 WinForms 執行緒與急停架構', why: '直接把「禁 Thread.Sleep、可單測、禁硬編碼 IP」設為硬性邊界。', label: 'Constraint 機丙二 Prompt', text: `請撰寫機丙第二題 MainForm.cs，嚴格遵守限制：\n- 技術棧：.NET 8 WinForms，不引入第三方 UI 套件\n- 執行緒安全：禁止 Thread.Sleep，所有非同步等待傳遞 CancellationToken\n- 規範鎖定：RunSingleCycleAsync 執行期間鎖定 COS2 切換\n- 設定抽離：PLC IP 與 Timeout 秒數讀自 appsettings.json。` }
+      };
+      function selectCsPt(k) {
+        const it = csPromptToolbox[k];
+        document.getElementById('cs-pt-title').textContent = it.title; document.getElementById('cs-pt-why').textContent = it.why;
+        document.getElementById('cs-pt-label').textContent = it.label; document.getElementById('cs-pt-text').textContent = it.text;
+        document.querySelectorAll('.cs-pt-tab').forEach((b) => { b.className = b.getAttribute('data-cspt') === k ? 'cs-pt-tab rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white' : 'cs-pt-tab rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700'; });
+      }
+      document.querySelectorAll('.cs-pt-tab').forEach((b) => b.addEventListener('click', () => selectCsPt(b.getAttribute('data-cspt')))); selectCsPt('zero');
+
+      // ===== Ch.3 70% 困境 SVG + Chart.js =====
+      const nodeOrder = ['idea', 'sprint70', 'wall', 'rigor30', 'prod'];
+      const nodeDetails = {
+        idea: { tag: '階段 1 / 5', title: '① 意圖與快速起手（0% → 30%）', desc: '自然語言迅速搭出專案與按鈕畫面，壓縮從想法到原型的距離。', analogy: '建築師用紙板做草模讓業主確認方向。', action: '先寫下 5 行 I/O 規格與技術棧限制再讓 AI 動工。' },
+        sprint70: { tag: '階段 2 / 5', title: '② 70% Demo 成形（30% → 70%）', desc: '晴天劇本跑得非常順，容易讓人誤以為快完工。', analogy: '樣品屋裝潢漂亮，但水電防漏根本還沒接通。', action: '停下來做決策：接實體機台前必須停止盲目加功能。' },
+        wall: { tag: '階段 3 / 5', title: '③ 撞牆期：退兩步迴圈', desc: '遇到真實邊界與併發問題，盲目叫 AI 修反而修 A 壞 B。', analogy: '沒看水電藍圖亂敲牆，補好漏水結果浴室跳電。', action: '強制煞車！拆出 IIoDriver、改 async/await 解決卡缸與 UI 凍結。' },
+        rigor30: { tag: '階段 4 / 5', title: '④ 切換 AI 輔助工程模式', desc: '人類主導拆模組、補 Timeout、獨立審查安全與寫單元測試。', analogy: '結構技師進場驗收承重與消防安全。', action: '走完 Ch.6 五道關卡，確認自己能解釋每一行 Diff。' },
+        prod: { tag: '階段 5 / 5', title: '⑤ 100% 實機生產級上線', desc: '具備急停斷電、防撞互鎖、異常 Log 與 CI 自動測試。', analogy: '大樓取得使用執照並裝設地震與消防警報系統。', action: '上線後定期維護相依套件與回歸測試。' }
+      };
+      let currentNodeIdx = 0;
+      function select70Node(key) {
+        currentNodeIdx = Math.max(0, nodeOrder.indexOf(key));
+        const d = nodeDetails[nodeOrder[currentNodeIdx]];
+        document.querySelectorAll('#svg-70-flow .svg-node').forEach((g) => g.classList.toggle('is-active', g.getAttribute('data-node') === key));
+        document.getElementById('node-detail-tag').textContent = d.tag; document.getElementById('node-detail-title').textContent = d.title;
+        document.getElementById('node-detail-desc').textContent = d.desc; document.getElementById('node-detail-analogy').textContent = d.analogy;
+        document.getElementById('node-detail-action').textContent = d.action;
+      }
+      document.querySelectorAll('#svg-70-flow .svg-node').forEach((g) => g.addEventListener('click', () => { if (window.getSelection && window.getSelection().toString().trim()) return; select70Node(g.getAttribute('data-node')); }));
+      document.getElementById('btn-prev-node').addEventListener('click', () => select70Node(nodeOrder[(currentNodeIdx - 1 + nodeOrder.length) % nodeOrder.length]));
+      document.getElementById('btn-next-node').addEventListener('click', () => select70Node(nodeOrder[(currentNodeIdx + 1) % nodeOrder.length]));
+      select70Node('idea');
+
+      const ctx70 = document.getElementById('seventyChart').getContext('2d');
+      const cfgProg = { labels: ['起點', '1hr', '3hr', '1天', '3天', '1週', '上線'], datasets: [{ label: '無紀律 Vibe Coding', data: [0, 45, 70, 74, 68, 75, 78], borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.12)', tension: 0.35, fill: true, borderWidth: 2.5 }, { label: 'Plan-First AI 輔助工程', data: [0, 25, 50, 72, 85, 94, 100], borderColor: '#0d9488', backgroundColor: 'rgba(13,148,136,0.12)', tension: 0.35, fill: true, borderWidth: 2.5 }], yLabel: '生產可用完成度（%）' };
+      const cfgDebt = { labels: ['起點', '1hr', '3hr', '1天', '3天', '1週', '上線'], datasets: [{ label: '無紀律 Vibe（技術債與風險）', data: [5, 20, 42, 65, 82, 92, 96], borderColor: '#e11d48', backgroundColor: 'rgba(225,29,72,0.12)', tension: 0.35, fill: true, borderWidth: 2.5 }, { label: 'Plan-First（受控風險）', data: [5, 12, 18, 22, 20, 16, 12], borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.12)', tension: 0.35, fill: true, borderWidth: 2.5 }], yLabel: '累積除錯與風險指數' };
+      const seventyChart = new Chart(ctx70, { type: 'line', data: { labels: cfgProg.labels, datasets: cfgProg.datasets }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }, scales: { y: { min: 0, max: 105, title: { display: true, text: cfgProg.yLabel, font: { size: 11 } } } } } });
+      const bP = document.getElementById('chart-mode-progress'), bD = document.getElementById('chart-mode-debt');
+      function switchChart(m) {
+        const c = m === 'progress' ? cfgProg : cfgDebt;
+        seventyChart.data.datasets = c.datasets; seventyChart.options.scales.y.title.text = c.yLabel; seventyChart.update();
+        bP.className = m === 'progress' ? 'rounded-md bg-white px-3 py-1 text-indigo-700 shadow-sm' : 'rounded-md px-3 py-1 text-slate-600';
+        bD.className = m === 'debt' ? 'rounded-md bg-white px-3 py-1 text-rose-700 shadow-sm' : 'rounded-md px-3 py-1 text-slate-600';
+      }
+      bP.addEventListener('click', () => switchChart('progress')); bD.addEventListener('click', () => switchChart('debt'));
+
+      // ===== Ch.4 三階工程師（通用 + 機丙二） =====
+      const careerTiers = {
+        senior: [{ badge: '定位', title: '架構師與總編輯', desc: '委派重複實作，聚焦系統邊界、技術債與安全審查。' }, { badge: '槓桿', title: '訂立標準與指導', desc: '建立團隊提示詞規範、安全清單與架構護欄。' }, { badge: '護城河', title: '領域洞察與領導', desc: '結合商業與現場知識做前瞻決策。' }],
+        mid: [{ badge: '定位', title: '跨域流程管理者', desc: '拆解模組並管理 AI 協作與審查節奏。' }, { badge: '延伸', title: '跨足 UI/UX 與產品', desc: '將省下的時間投入操作體驗與真實痛點打磨。' }, { badge: '護城河', title: '深化專業領域', desc: '在工控通訊、資安或效能調校建立不可替代性。' }],
+        junior: [{ badge: '鐵則', title: '絕不跳過「Why」', desc: '把 AI 當隨身導師而非代寫槍手，徹底弄懂原理。' }, { badge: '練習', title: '無 AI 安全網除錯', desc: '定期關閉 AI 自己設中斷點讀錯誤訊息。' }, { badge: '加分', title: '專注測試與維護', desc: '寫紮實測試並主動尋求資深工程師 Code Review。' }]
+      };
+      function selectCareer(t) {
+        document.getElementById('career-content').innerHTML = careerTiers[t].map((c) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5"><span class="inline-block rounded bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800">${c.badge}</span><h4 class="mt-1.5 text-sm font-bold text-slate-900">${c.title}</h4><p class="mt-1 text-xs leading-relaxed text-slate-600">${c.desc}</p></div>`).join('');
+        document.querySelectorAll('.career-tab').forEach((b) => { b.className = b.getAttribute('data-tier') === t ? 'career-tab rounded-lg bg-white px-3 py-1 text-indigo-700 shadow-sm' : 'career-tab rounded-lg px-3 py-1 text-slate-600'; });
+      }
+      document.querySelectorAll('.career-tab').forEach((b) => b.addEventListener('click', () => selectCareer(b.getAttribute('data-tier')))); selectCareer('senior');
+
+      const csRoleMap = {
+        junior: '<strong>初階 Junior 在機丙二：</strong><ul class="mt-2 list-disc space-y-1 pl-4"><li>問懂為何 <code class="font-mono">CancellationToken</code> 比 <code class="font-mono">Thread.Abort</code> 安全。</li><li>關掉 AI 把假感測器改成 false，自己設中斷點抓卡缸點。</li><li>補齊每個工位的 xUnit 單元測試。</li></ul>',
+        mid: '<strong>中階 Mid 在機丙二：</strong><ul class="mt-2 list-disc space-y-1 pl-4"><li>拆分 UI、狀態機、PLC 驅動三層分批 Review Diff。</li><li>打磨 WinForms GL/RL/ALM 燈號與防誤觸操作介面。</li><li>實作真實 Modbus TCP / 三菱 PLC 斷線重連驅動。</li></ul>',
+        senior: '<strong>資深 Senior 在機丙二：</strong><ul class="mt-2 list-disc space-y-1 pl-4"><li>拍板 <code class="font-mono">IIoDriver</code> 契約邊界，拒絕把邏輯塞進 UI。</li><li>訂立急停審查清單、防撞互鎖規範與 CI 測試門檻。</li><li>帶團隊辨識 AI 產出的隱性併發與卡缸風險。</li></ul>'
+      };
+      function selectCsRole(k) {
+        document.getElementById('cs-role-box').innerHTML = csRoleMap[k];
+        document.querySelectorAll('.cs-role-tab').forEach((b) => { b.className = b.getAttribute('data-csrole') === k ? 'cs-role-tab rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white' : 'cs-role-tab rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700'; });
+      }
+      document.querySelectorAll('.cs-role-tab').forEach((b) => b.addEventListener('click', () => selectCsRole(b.getAttribute('data-csrole')))); selectCsRole('junior');
+
+      // ===== Ch.6 上線檢核清單 =====
+      const gateChecks = document.querySelectorAll('.gate-check'), STORAGE_KEY = 'bvc_readiness_checks_v1';
+      try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); gateChecks.forEach((cb) => { cb.checked = saved.includes(cb.getAttribute('data-gate-id')); }); } catch (e) {}
+      function updateReadiness() {
+        let done = 0; const ids = [];
+        gateChecks.forEach((cb) => { if (cb.checked) { done++; ids.push(cb.getAttribute('data-gate-id')); } });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch (e) {}
+        const pct = gateChecks.length ? Math.round((done / gateChecks.length) * 100) : 0;
+        document.getElementById('readiness-bar').style.width = pct + '%';
+        document.getElementById('readiness-count').textContent = `已完成 ${done} / ${gateChecks.length} 項檢核`;
+        const b = document.getElementById('readiness-badge');
+        if (pct === 100) { b.className = 'rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800'; b.textContent = '生產就緒（100%）'; }
+        else if (pct >= 50) { b.className = 'rounded-full bg-indigo-100 px-3 py-0.5 text-xs font-bold text-indigo-800'; b.textContent = `工程加固中（${pct}%）`; }
+        else { b.className = 'rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-800'; b.textContent = `原型階段（${pct}%）`; }
+      }
+      gateChecks.forEach((cb) => cb.addEventListener('change', updateReadiness)); updateReadiness();
+      document.getElementById('btn-reset-checklist').addEventListener('click', () => { gateChecks.forEach((cb) => { cb.checked = false; }); updateReadiness(); showToast('已重設檢核項目'); });
+
+      // ===== Ch.7 機丙二互動模擬操作台 =====
+      let simTimers = [], simState = 'Idle';
+      const logBox = document.getElementById('cs-sim-log'), statePill = document.getElementById('cs-state-pill');
+      const lampGL = document.getElementById('lamp-gl'), lampRL = document.getElementById('lamp-rl'), lampALM = document.getElementById('lamp-alm');
+      function clearSimTimers() { simTimers.forEach((id) => clearTimeout(id)); simTimers = []; }
+      function appendSimLog(msg, cls) {
+        const div = document.createElement('div'); div.className = cls || 'text-slate-200';
+        div.textContent = `[${new Date().toTimeString().slice(0, 8)}] ${msg}`;
+        logBox.appendChild(div); logBox.scrollTop = logBox.scrollHeight;
+      }
+      function setLamps(gl, rl, alm) {
+        lampGL.className = gl ? 'h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'h-3 w-3 rounded-full bg-slate-600';
+        lampRL.className = rl ? 'h-3 w-3 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]' : 'h-3 w-3 rounded-full bg-slate-600';
+        lampALM.className = alm ? 'h-3 w-3 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]' : 'h-3 w-3 rounded-full bg-slate-600';
+      }
+      function highlightCsNode(k, cls) {
+        document.querySelectorAll('#svg-cs-fsm .svg-node-cs').forEach((g) => {
+          g.classList.remove('is-running', 'is-fault', 'is-done');
+          if (g.getAttribute('data-csnode') === k && cls) g.classList.add(cls);
+        });
+      }
+      function setPill(t, c) { statePill.textContent = t; statePill.className = 'rounded-full px-2.5 py-0.5 text-[11px] font-bold ' + c; }
+
+      document.getElementById('cs-btn-start').addEventListener('click', () => {
+        if (simState !== 'Idle') { showToast('請先等待完成或按「復歸待機」'); return; }
+        clearSimTimers(); simState = 'Running';
+        const isWhite = (document.querySelector('input[name="cs-part-color"]:checked')?.value || 'white') === 'white';
+        const stuck = document.getElementById('cs-inject-stuck').checked;
+        setLamps(false, true, false); setPill('Running 運轉中', 'bg-sky-100 text-sky-800');
+        appendSimLog('ST/RST 觸發 → GL=OFF, RL=ON（鎖定模式切換）', 'text-sky-300'); highlightCsNode('sense', 'is-running');
+        simTimers.push(setTimeout(() => {
+          appendSimLog(isWhite ? '感測器判定：⚪ 白料（免姿勢調整）' : '感測器判定：⚫ 黑料（需執行姿勢調整）', 'text-amber-300');
+          highlightCsNode('pick', 'is-running'); appendSimLog('Y_VerticalDown=ON，等待 X1(a0)...', 'text-slate-200');
+        }, 650));
+        if (stuck) {
+          simTimers.push(setTimeout(() => {
+            simState = 'Fault'; setLamps(false, false, true); setPill('Fault 逾時異常', 'bg-rose-100 text-rose-800');
+            highlightCsNode('safe', 'is-fault'); appendSimLog('⚠️ TimeoutException：X1(a0) 逾時未到位 → AllSafeStop()！', 'text-rose-400');
+            showToast('已觸發氣缸卡死 Timeout 保護');
+          }, 1700));
+          return;
+        }
+        simTimers.push(setTimeout(() => {
+          appendSimLog('X1(a0)=ON → 真空吸取 X7(d0)=ON → 上升 X2(a1)=ON', 'text-slate-200');
+          highlightCsNode('posture', 'is-running');
+          appendSimLog(isWhite ? '白料路徑：略過姿勢調整' : '黑料路徑：Y_PostureAdjust=ON → 等 X10(e0) 翻轉完成', 'text-indigo-300');
+        }, 1550));
+        simTimers.push(setTimeout(() => {
+          highlightCsNode('out', 'is-running'); appendSimLog('Y_RotaryToOut=ON → X3(b0)=ON → 釋放真空出料', 'text-teal-300');
+        }, 2500));
+        simTimers.push(setTimeout(() => {
+          simState = 'Idle'; setLamps(true, false, false); setPill('Idle 待機中', 'bg-emerald-100 text-emerald-800');
+          highlightCsNode('idle', 'is-done'); appendSimLog('✅ 單一循環完成！RL=OFF, GL=ON 回待機。', 'text-emerald-400');
+          showToast('機丙二單一循環模擬完成');
+        }, 3400));
+      });
+      document.getElementById('cs-btn-ems').addEventListener('click', () => {
+        clearSimTimers(); simState = 'EMS'; setLamps(false, false, true); setPill('EmergencyStop 急停', 'bg-rose-100 text-rose-800');
+        highlightCsNode('safe', 'is-fault'); appendSimLog('🛑 EMS 急停觸發（CancellationToken）→ AllSafeStop() 立即斷電！', 'text-rose-400');
+        showToast('已觸發 EMS 急停安全保護');
+      });
+      document.getElementById('cs-btn-reset').addEventListener('click', () => {
+        clearSimTimers(); simState = 'Idle'; setLamps(true, false, false); setPill('Idle 待機中', 'bg-emerald-100 text-emerald-800');
+        highlightCsNode('idle', 'is-done'); appendSimLog('↺ 已安全復歸原點：GL_Standby=ON。', 'text-emerald-400');
+        showToast('狀態機已復歸原點');
+      });
+
+      // ===== Ch.8 通用安全對照（彩色 Python）+ 機丙二 4 檔彩色 C# =====
+      const securityCases = {
+        sql: {
+          explain: 'AI 常直接字串拼接 SQL 造成 SQL Injection，務必改用參數化查詢與輸入驗證。',
+          vuln: `# ❌ [Ch.8 危險範例] 直接用 f-string 拼接外部輸入到 SQL 語句
+# 攻擊者只要傳入 "' OR '1'='1' --"，就能繞過驗證撈出整張資料表！
+def get_user_by_email(conn, email):
+    # 漏洞根源：SQL 指令結構與使用者資料混在一起，資料庫無法區分邊界
+    query = f"SELECT id, name FROM users WHERE email = '{email}'"
+    return conn.execute(query).fetchone()`,
+          safe: `# ✅ [Ch.8 安全加固] 輸入白名單驗證 + 參數化查詢（Parameterized Query）
+def get_user_by_email(conn, email: str):
+    # Step 1：先在入口層做格式檢查，擋掉空值或明顯非法字串
+    if not email or "@" not in email:
+        raise ValueError("無效的電子郵件格式")
+    # Step 2：使用佔位符 "?"，讓資料庫驅動把參數嚴格當作「純文字資料」而非指令
+    query = "SELECT id, name FROM users WHERE email = ?"
+    # Step 3：統一去除前後空白並轉小寫，避免大小寫繞過或比對異常
+    return conn.execute(query, (email.strip().lower(),)).fetchone()`
+        },
+        secrets: {
+          explain: 'Vibe Coding 常把金鑰寫死在程式碼中，正式環境一律改用環境變數並於啟動時 Fail-Fast 檢查。',
+          vuln: `# ❌ [Ch.8 危險範例] 將金鑰與資料庫密碼硬編碼（Hardcoded Secrets）
+# 一旦 git push 到 GitHub，幾秒內就會被自動化掃描機器人盜刷 API 與入侵資料庫！
+OPENAI_API_KEY = "sk-live-9876543210secretkey"
+DB_URL = "postgresql://admin:P@ssw0rd@prod-db:5432/app"`,
+          safe: `# ✅ [Ch.8 安全加固] 改由環境變數注入，搭配 Fail-Fast 啟動期檢查
+import os
+
+def get_required_env(key: str) -> str:
+    # Step 1：從作業系統環境變數或容器 Secret 讀取，程式碼庫不留任何機敏明文
+    val = os.environ.get(key)
+    # Step 2：啟動時立刻檢查，若漏設就馬上報錯停止，避免上線後半夜才炸開
+    if not val:
+        raise RuntimeError(f"缺少必要環境變數：{key}")
+    return val`
+        },
+        errors: {
+          explain: '避免把內部 Stack Trace 直接回傳給前端，應寫入內部 Log 並只回傳 8 碼追蹤碼。',
+          vuln: `# ❌ [Ch.8 危險範例] 將原始例外訊息直接回傳給前端使用者
+# 會意外洩漏內部檔案路徑、SQL 語法與資料表名稱，等同幫攻擊者畫偵察地圖
+def get_order(order_id):
+    try:
+        return repo.fetch(order_id)
+    except Exception as e:
+        return {"error": str(e)}`,
+          safe: `# ✅ [Ch.8 安全加固] 內部留存完整堆疊 Log，對外只回傳可對應的追蹤碼
+import logging, uuid
+
+def get_order(order_id):
+    try:
+        return repo.fetch(order_id)
+    except Exception:
+        # Step 1：產生 8 碼短追蹤碼（Correlation ID），方便客服與工程師對查
+        err_id = str(uuid.uuid4())[:8]
+        # Step 2：完整例外堆疊只寫進伺服器內部安全日誌
+        logging.exception("Order failed [%s]", err_id)
+        # Step 3：對外回傳統一、友善且不洩漏內部細節的 500 錯誤訊息
+        raise HTTPException(500, detail=f"系統忙碌，請提供追蹤碼：{err_id}")`
+        }
+      };
+      function selectSecurityCase(k) {
+        const it = securityCases[k];
+        document.getElementById('sec-explain').textContent = it.explain;
+        const vEl = document.getElementById('code-vuln'), sEl = document.getElementById('code-safe');
+        vEl.textContent = it.vuln; sEl.textContent = it.safe;
+        colorizeElement(vEl, 'python'); colorizeElement(sEl, 'python');
+        document.querySelectorAll('.sec-tab').forEach((b) => { b.className = b.getAttribute('data-sec') === k ? 'sec-tab rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white' : 'sec-tab rounded-lg bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700'; });
+      }
+      document.querySelectorAll('.sec-tab').forEach((b) => b.addEventListener('click', () => selectSecurityCase(b.getAttribute('data-sec')))); selectSecurityCase('sql');
+
+      const csCodeSnippets = {
+        io: `// =========================================================================
+// [Ch.6 關卡一：結構重整] & [Ch.7 契約對齊 Aligning Contracts]
+// 集中定義機電整合丙級第二題（17000-100302）所有硬體 I/O 點位常數
+// 目的：杜絕散落全專案的魔術字串，編譯期就能防呆，更換 PLC 腳位只需改這裡！
+// =========================================================================
+public static class IoPoints
+{
+    // --- 數位輸入點位 (DI: 按鈕、磁簧開關、壓力開關、色彩感測器) ---
+    public const string X0_StartReset   = "X0";  // ST/RST：啟動按鈕／系統原點復歸
+    public const string X1_VertDown     = "X1";  // a0：垂直氣缸「下端點」磁簧開關（吸料位）
+    public const string X2_VertUp       = "X2";  // a1：垂直氣缸「上端點」磁簧開關（安全高位）
+    public const string X3_RotOut       = "X3";  // b0：迴轉缸「出料端點」磁簧開關（42±1mm 落料區）
+    public const string X4_RotIn        = "X4";  // b1：迴轉缸「進料端點」磁簧開關（取料區）
+    public const string X7_VacuumOk     = "X7";  // d0：真空吸盤壓力開關（true = 確認已吸牢料件）
+    public const string X10_FlipDone    = "X10"; // e0：姿勢調整翻轉馬達「翻轉到位」檢知器
+    public const string X_ColorSensor   = "X11"; // 光電色彩感測器（true = 白料不翻轉, false = 黑料需翻轉）
+
+    // --- 數位輸出點位 (DO: 電磁閥、馬達、面板狀態指示燈) ---
+    public const string Y_VerticalDown  = "Y0";  // 垂直氣缸下降電磁閥（false 時自動回升至 a1）
+    public const string Y_VacuumOn      = "Y1";  // 真空產生器電磁閥（吸料 ON / 放料 OFF）
+    public const string Y_PostureAdjust = "Y2";  // 姿勢調整翻轉馬達（僅黑料分支觸發）
+    public const string Y_RotaryToOut   = "Y3";  // 迴轉缸轉往出料座電磁閥（false 時回進料端 b1）
+    public const string Y_LampGL        = "Y10"; // 面板綠色待機燈 (GL)：Idle 亮、運轉與急停滅
+    public const string Y_LampRL        = "Y11"; // 面板紅色運轉燈 (RL)：Running 亮、待機與急停滅
+}
+
+// =========================================================================
+// [Ch.7 核心介面契約] 抽象硬體驅動層（Dependency Inversion 依賴反轉）
+// - 離線開發／xUnit 單元測試：注入 FakeIoDriver（不需實體 PLC 即可秒測）
+// - 考場實機連線：抽換為 ModbusPlcDriver，核心狀態機程式碼一行都不用改！
+// =========================================================================
+public interface IIoDriver
+{
+    /// 讀取指定輸入點位（X0~X11）的即時數位狀態
+    bool ReadInput(string point);
+
+    /// 寫入指定輸出點位（Y0~Y11）控制電磁閥、馬達或指示燈
+    void WriteOutput(string point, bool state);
+
+    /// [Ch.6 關卡三 & Ch.9 紅燈安全核心]
+    /// 急停（EMS）或機構逾時時，一次性切斷所有致動器輸出，防止撞機或夾傷
+    void AllSafeStop();
+}`,
+        fsm: `using System;
+using System.Threading;
+using System.Threading.Tasks;
+
+// 明確列舉機台 4 種互斥狀態，取代容易打架的布林旗標（isRunning, isError...）
+public enum MachineState { Idle, Running, EmergencyStop, Fault }
+
+// =========================================================================
+// [Ch.5 核心重構] 機丙二核心非同步狀態機（純商業／控制邏輯）
+// 特點：零 WinForms 相依、零 Thread.Sleep、支援毫秒級 EMS 中斷與 xUnit 離線測試
+// =========================================================================
+public sealed class ColorSortStateMachine
+{
+    private readonly IIoDriver _io; // 透過建構子注入硬體契約，實機與模擬無縫切換
+    // [Ch.3 克服最後 30%] 所有氣缸與感測器共用 5 秒逾時上限，杜絕無窮等待死鎖
+    private readonly TimeSpan _actuatorTimeout = TimeSpan.FromSeconds(5);
+
+    // 外部唯讀目前狀態，確保只有狀態機內部能依規則轉移狀態
+    public MachineState State { get; private set; } = MachineState.Idle;
+
+    public ColorSortStateMachine(IIoDriver io) => _io = io;
+
+    /// 執行機丙二「顏色辨別與姿勢調整」完整單一循環
+    public async Task RunSingleCycleAsync(CancellationToken emsToken)
+    {
+        // 防呆重入鎖：非待機狀態（例如運轉中或未復歸急停）直接忽略重複啟動訊號
+        if (State != MachineState.Idle) return;
+
+        // 切換狀態並依試題規定切換燈號：關待機綠燈 (GL)、亮運轉紅燈 (RL)
+        State = MachineState.Running;
+        _io.WriteOutput(IoPoints.Y_LampGL, false);
+        _io.WriteOutput(IoPoints.Y_LampRL, true);
+
+        try
+        {
+            // 【Step A：進料辨別料件顏色】
+            // 讀取光電感測器：true 代表白料（直接出料），false 代表黑料（需姿勢翻轉）
+            bool isWhitePart = _io.ReadInput(IoPoints.X_ColorSensor);
+
+            // 【Step B：垂直氣缸下降至取料位】
+            // 啟動下降電磁閥後，非同步等待下端點磁簧開關 X1(a0) 到位（含 5 秒超時＋EMS 監聽）
+            _io.WriteOutput(IoPoints.Y_VerticalDown, true);
+            await WaitForSensorAsync(IoPoints.X1_VertDown, emsToken);
+
+            // 【Step C：真空吸盤吸取料件並安全上升回原點】
+            _io.WriteOutput(IoPoints.Y_VacuumOn, true);
+            await WaitForSensorAsync(IoPoints.X7_VacuumOk, emsToken); // 確認 d0 負壓達標
+            await Task.Delay(150, emsToken); // 150ms 壓力穩定延遲，避免太快拉起造成掉料
+
+            // 必須先升回上端點 X2(a1) 才能迴轉，否則機械臂會直接撞毀治具！
+            _io.WriteOutput(IoPoints.Y_VerticalDown, false);
+            await WaitForSensorAsync(IoPoints.X2_VertUp, emsToken);
+
+            // 【Step C2：黑料專屬分支 — 執行姿勢調整翻轉】
+            if (!isWhitePart)
+            {
+                _io.WriteOutput(IoPoints.Y_PostureAdjust, true);        // 啟動翻轉馬達
+                await WaitForSensorAsync(IoPoints.X10_FlipDone, emsToken); // 等 e0 翻轉到位
+                _io.WriteOutput(IoPoints.Y_PostureAdjust, false);       // 停止馬達
+            }
+
+            // 【Step D：迴轉至出料座並放料】
+            // 旋轉至出料端點 X3(b0)，使料件準確落入出料區域（直徑 42±1 mm 範圍內）
+            _io.WriteOutput(IoPoints.Y_RotaryToOut, true);
+            await WaitForSensorAsync(IoPoints.X3_RotOut, emsToken);
+            _io.WriteOutput(IoPoints.Y_VacuumOn, false); // 關閉真空破真空放料
+
+            // 【循環完成】熄滅運轉紅燈、點亮待機綠燈，安全回到 Idle 待機狀態
+            _io.WriteOutput(IoPoints.Y_LampRL, false);
+            _io.WriteOutput(IoPoints.Y_LampGL, true);
+            State = MachineState.Idle;
+        }
+        catch (OperationCanceledException)
+        {
+            // [Ch.6 關卡三 & Ch.9 紅燈安全] EMS 急停擁有最高優先權！
+            // 立即呼叫 AllSafeStop() 切斷所有輸出，且依題意讓 GL 與 RL 指示燈全滅
+            _io.AllSafeStop();
+            _io.WriteOutput(IoPoints.Y_LampRL, false);
+            _io.WriteOutput(IoPoints.Y_LampGL, false);
+            State = MachineState.EmergencyStop;
+        }
+        catch (TimeoutException)
+        {
+            // [Ch.6 關卡二：邊界保護] 任一氣缸或真空感測器超過 5 秒未到位
+            // 先強制安全停機並切入 Fault 狀態，再向上拋出讓 UI 顯示明確異常點位
+            _io.AllSafeStop();
+            State = MachineState.Fault;
+            throw;
+        }
+    }
+
+    /// 通用感測器輪詢等候器：每 20ms 檢查一次，同時監聽 EMS 急停與 5 秒逾時
+    private async Task WaitForSensorAsync(string point, CancellationToken emsToken)
+    {
+        // 使用 UtcNow 計算截止時間，避免系統校時或日光節約影響逾時判斷
+        var deadline = DateTime.UtcNow + _actuatorTimeout;
+        while (!_io.ReadInput(point))
+        {
+            // 毫秒級檢查 EMS 急停：一旦取消立刻拋出 OperationCanceledException
+            emsToken.ThrowIfCancellationRequested();
+
+            // 逾時防護：超過 5 秒仍未收到到位訊號，立刻中斷避免永久卡死
+            if (DateTime.UtcNow > deadline)
+                throw new TimeoutException($"感測器 {point} 超過 5 秒逾時未到位，請檢查氣源或磁簧開關");
+
+            // 非同步讓出執行緒 20ms（不阻塞 UI，且可被 emsToken 即時喚醒中斷）
+            await Task.Delay(20, emsToken);
+        }
+    }
+}`,
+        ui: `using System;
+using System.Threading;
+using System.Windows.Forms;
+
+// =========================================================================
+// [Ch.5 & Ch.7 薄 UI 層] WinForms 上位機操作面板
+// 原則：UI 層只負責「按鈕互動、模式鎖定與狀態顯示」，絕不寫任何氣缸控制邏輯
+// =========================================================================
+public partial class MainForm : Form
+{
+    private readonly ColorSortStateMachine _machine; // 持有核心狀態機
+    private CancellationTokenSource? _emsCts;        // 控制 EMS 急停的中斷權杖來源
+
+    // 透過建構子注入 IIoDriver，讓表單完全不知道底層是真實 PLC 還是模擬器
+    public MainForm(IIoDriver ioDriver)
+    {
+        InitializeComponent();
+        _machine = new ColorSortStateMachine(ioDriver);
+    }
+
+    /// 按下「啟動（ST）」按鈕：觸發非同步循環並鎖定模式切換
+    private async void btnStart_Click(object sender, EventArgs e)
+    {
+        // 雙重保險：非待機狀態不可再次啟動
+        if (_machine.State != MachineState.Idle) return;
+
+        // [機丙二試題硬規則] 動作執行期間切換 COS2（單一／連續循環）必須無效！
+        ToggleModeControls(false);
+
+        // 釋放舊權杖並建立本次運轉專屬的急停權杖
+        _emsCts?.Dispose();
+        _emsCts = new CancellationTokenSource();
+
+        try
+        {
+            // 非同步等待狀態機完成，期間 WinForms 畫面完全流暢不卡頓
+            await _machine.RunSingleCycleAsync(_emsCts.Token);
+            lblStatus.Text = "單一循環完成（Idle，待機綠燈 GL 亮）";
+        }
+        catch (TimeoutException ex)
+        {
+            // 顯示清楚的點位故障訊息，方便操作員快速排查氣源或卡料
+            lblStatus.Text = $"⚠️ 機構逾時警報：{ex.Message}";
+        }
+        finally
+        {
+            // 無論正常完成、超時或急停，都在 finally 確保介面狀態一致：
+            // 唯有安全回到 Idle 時才重新開放 COS2 切換開關
+            ToggleModeControls(_machine.State == MachineState.Idle);
+        }
+    }
+
+    /// 按下「EMS 急停」按鈕：即時取消 Token，20ms 內切斷所有致動器
+    private void btnEms_Click(object sender, EventArgs e)
+    {
+        // 發送取消訊號 → 狀態機內部的 WaitForSensorAsync 與 Task.Delay 立刻中斷
+        _emsCts?.Cancel();
+        lblStatus.Text = "🛑 EMS 急停已觸發！所有氣缸與馬達已安全斷電，請排除異常後復歸。";
+    }
+}`,
+        test: `using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Xunit;
+
+// =========================================================================
+// [Ch.6 關卡四 & Ch.10 背景代理自動驗收] xUnit 離線單元測試套件
+// 價值：不必接實體機台、不怕撞壞氣缸，每次改完程式碼跑 \`dotnet test\` 秒級驗證！
+// =========================================================================
+public sealed class ColorSortStateMachineTests
+{
+    /// 測試 1（邊界情境）：模擬垂直缸卡死或氣源不足（感測器永遠 false）
+    /// 預期結果：必須拋出 TimeoutException、轉入 Fault 狀態，且一定要呼叫 AllSafeStop()
+    [Fact]
+    public async Task RunSingleCycle_WhenCylinderStuck_EntersFaultAndSafeStops()
+    {
+        // Arrange（準備）：注入模擬驅動，設定所有感測器皆不觸發（模擬卡缸）
+        var mockIo = new FakeIoDriver(sensorAlwaysFalse: true);
+        var machine = new ColorSortStateMachine(mockIo);
+
+        // Act & Assert（執行並驗證）：確認 5 秒後確實拋出逾時例外而非永久死鎖
+        await Assert.ThrowsAsync<TimeoutException>(
+            () => machine.RunSingleCycleAsync(CancellationToken.None));
+
+        // 確認機台已安全鎖定在 Fault 故障態，且致動器已全部斷電
+        Assert.Equal(MachineState.Fault, machine.State);
+        Assert.True(mockIo.SafeStopCalled);
+    }
+
+    /// 測試 2（最高安全紅線）：模擬機構運轉中（100ms 後）突然按下 EMS 急停鈕
+    /// 預期結果：必須瞬間中止循環、切入 EmergencyStop 狀態並呼叫 AllSafeStop()
+    [Fact]
+    public async Task RunSingleCycle_WhenEmsPressed_ImmediatelySafeStops()
+    {
+        // Arrange（準備）：建立狀態機並排程 100ms 後自動觸發 EMS 急停訊號
+        var mockIo = new FakeIoDriver(sensorAlwaysFalse: true);
+        var machine = new ColorSortStateMachine(mockIo);
+        using var cts = new CancellationTokenSource();
+        cts.CancelAfter(100);
+
+        // Act（執行）：啟動循環，期間會被 100ms 的急停中斷
+        await machine.RunSingleCycleAsync(cts.Token);
+
+        // Assert（驗證）：確認進入急停狀態且安全斷電函式確實被呼叫
+        Assert.Equal(MachineState.EmergencyStop, machine.State);
+        Assert.True(mockIo.SafeStopCalled);
+    }
+}`
+      };
+      function selectCsCodeTab(k) {
+        const el = document.getElementById('cs-code-display');
+        el.textContent = csCodeSnippets[k];
+        colorizeElement(el, 'csharp');
+        document.querySelectorAll('.cs-code-tab').forEach((b) => { b.className = b.getAttribute('data-cstab') === k ? 'cs-code-tab rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white' : 'cs-code-tab rounded-lg bg-slate-700 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-600'; });
+      }
+      document.querySelectorAll('.cs-code-tab').forEach((b) => b.addEventListener('click', () => selectCsCodeTab(b.getAttribute('data-cstab')))); selectCsCodeTab('fsm');
+
+      // ===== Ch.10 背景代理詳細解說 =====
+      const agentDetails = {
+        human: '<strong>1. 人類架構師：</strong>挑選適合背景代理執行的明確任務（補齊測試、升級套件、依規格寫驅動），提供清楚驗收條件。',
+        orch: '<strong>2. 任務編排層：</strong>將大型需求拆解為子任務，管理分支與上下文，避免單一對話失憶。',
+        models: '<strong>3. 多模型分工：</strong>推理模型負責架構與互鎖規則，高速模型批量產出樣板與測試。',
+        verify: '<strong>4. 沙盒自動驗證：</strong>自動跑編譯、dotnet test 與靜態安全掃描，失敗自動修復再重跑。',
+        pr: '<strong>5. 人類 PR 決審：</strong>審查架構一致性、急停安全與倫理風險，確認無誤才合併。'
+      };
+      function selectAgentNode(k) {
+        document.querySelectorAll('#svg-agent-arch .svg-node-agent').forEach((g) => g.classList.toggle('is-active', g.getAttribute('data-agent') === k));
+        document.getElementById('agent-detail-box').innerHTML = agentDetails[k];
+      }
+      document.querySelectorAll('#svg-agent-arch .svg-node-agent').forEach((g) => g.addEventListener('click', () => { if (window.getSelection && window.getSelection().toString().trim()) return; selectAgentNode(g.getAttribute('data-agent')); }));
+      selectAgentNode('human');
+
+      // ===== Ch.11 全書 11 章 1-to-1 總覽矩陣 =====
+      const csChapterMap = {
+        ch1: { badge: 'Ch. 1 / 11', bookTitle: 'AI 編碼光譜', bookDesc: '依壽命、使用者與風險決定站位。', apply: '接實體 PLC/急停系統必須切至 Plan-First AI 輔助工程。', check: '完成四大工位與面板 I/O 藍圖。' },
+        ch2: { badge: 'Ch. 2 / 11', bookTitle: '提示詞與上下文工程', bookDesc: 'Context is Everything，先計畫再寫碼。', apply: '寫出機丙二 I/O 規格 Prompt 與 4 種提示技巧。', check: 'AI 先回覆類別與狀態轉移表再動工。' },
+        ch3: { badge: 'Ch. 3 / 11', bookTitle: '70% 困境', bookDesc: '前 70% 快、最後 30% 易陷入退兩步迴圈。', apply: '解決無窮 while 卡缸死鎖與 WinForms 跨執行緒例外。', check: '改用 async/await + Timeout。' },
+        ch4: { badge: 'Ch. 4 / 11', bookTitle: '三階工程師價值', bookDesc: 'Senior 總編輯、Mid 管流程 UX、Junior 不跳過 Why。', apply: '初階練中斷點、中階做面板與 PLC 驅動、資深審安全邊界。', check: '每人都能解釋自己合併的每一行程式。' },
+        ch5: { badge: 'Ch. 5 / 11', bookTitle: '審查與多數陷阱', bookDesc: '最常見寫法不等於最適合寫法（Majority Problem）。', apply: '拒絕把邏輯全塞 Button_Click，重構為純狀態機。', check: 'MainForm 零業務邏輯、零 Thread.Sleep。' },
+        ch6: { badge: 'Ch. 6 / 11', bookTitle: '原型轉生產五關卡', bookDesc: '結構、邊界、安全、測試、文件部署五關缺一不可。', apply: '逐關加固並解決機丙二 6 大實機翻車陷阱。', check: '10 項上線準備度檢核全數達標。' },
+        ch7: { badge: 'Ch. 7 / 11', bookTitle: '契約對齊與整合', bookDesc: '多層架構靠清楚介面契約無縫整合。', apply: '以 IoPoints + IIoDriver 解耦 UI、狀態機、PLC 與 Mock。', check: '抽換模擬與實機驅動，狀態機零修改。' },
+        ch8: { badge: 'Ch. 8 / 11', bookTitle: '安全與可靠度', bookDesc: '25%–33% AI 弱點率；三層防線把關。', apply: 'Roslyn 掃描 + 獨立 AI 審查 + xUnit 急停/超時測試。', check: '零硬編碼 IP，急停 20ms 內安全斷電。' },
+        ch9: { badge: 'Ch. 9 / 11', bookTitle: '倫理與信任三支柱', bookDesc: 'AI 不背鍋；熟悉度 × 信任度 × 控制權。', apply: '建立機丙二現場綠／黃／紅信任紅綠燈權責表。', check: '急停與互鎖皆由人類逐行簽核驗收。' },
+        ch10: { badge: 'Ch. 10 / 11', bookTitle: '自主背景編碼代理', bookDesc: '多模型依任務分工並在沙盒自動驗證。', apply: '推理模型設計互鎖、高速模型補測試、沙盒跑 dotnet test。', check: 'CI 全綠燈後交人類工程師 PR 決審。' },
+        ch11: { badge: 'Ch. 11 / 11', bookTitle: '超越程式碼生成', bookDesc: '底層原理與工程基本功是 AI 時代長期護城河。', apply: '結合機電控制基本功與 AI 指揮力，交付完整自動化系統。', check: '從單機寫手升級為 AI 時代機電整合架構師。' }
+      };
+      function selectCsChapter(k) {
+        const d = csChapterMap[k]; if (!d) return;
+        document.getElementById('cs-ch-badge').textContent = d.badge; document.getElementById('cs-ch-book-title').textContent = d.bookTitle;
+        document.getElementById('cs-ch-book-desc').textContent = d.bookDesc; document.getElementById('cs-ch-apply').textContent = d.apply;
+        document.getElementById('cs-ch-check').textContent = d.check;
+        document.querySelectorAll('.cs-ch-pill').forEach((b) => { b.className = b.getAttribute('data-ch') === k ? 'cs-ch-pill rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white' : 'cs-ch-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200'; });
+      }
+      document.querySelectorAll('.cs-ch-pill').forEach((b) => b.addEventListener('click', () => selectCsChapter(b.getAttribute('data-ch')))); selectCsChapter('ch1');
+
+      // ===== 開篇全書 11 章對應總流程圖互動邏輯 =====
+      const masterPairData = {
+        '1': { badge: 'Ch.1 / 11', title: 'AI 編碼光譜 ⇄ 機丙二風險定位與四大工位藍圖', book: '📖 原書精華：Vibe Coding 適合低風險草模；接實體設備、多人維護或具安全風險的系統必須切到 AI 輔助工程。', impl: '⚙️ 機丙二實作：機丙二有實體氣缸、真空吸盤與 EMS 急停，採 Plan-First 輔助工程並先釐清進料／辨色／翻轉／出料四大工位。', href: '#sec-spectrum' },
+        '2': { badge: 'Ch.2 / 11', title: '提示詞與上下文工程 ⇄ 撰寫機丙二 I/O 規格 Prompt', book: '📖 原書精華：Context is Everything，Plan before you prompt——先把邊界、規則與資料契約寫清楚再請 AI 動工。', impl: '⚙️ 機丙二實作：提供 X0~X10／Y0~Y11 點位表與 COS2／EMS 規格，要求 AI 先輸出類別架構與狀態轉移表。', href: '#sec-prompting' },
+        '3': { badge: 'Ch.3 / 11', title: '70% 困境 ⇄ 識破無窮 while 卡缸死鎖與跨執行緒例外', book: '📖 原書精華：AI 飛快寫完前 70% 晴天劇本，最後 30% 邊界與除錯常讓新手陷入「修 A 壞 B」的退兩步迴圈。', impl: '⚙️ 機丙二實作：抓出 AI 預設的同步 while + Thread.Sleep 阻塞陷阱，改用 async/await 與 5 秒 Timeout 防護。', href: '#sec-70problem' },
+        '4': { badge: 'Ch.4 / 11', title: '三階工程師人類價值 ⇄ 機丙二團隊分工與中斷點除錯', book: '📖 原書精華：資深當總編輯管架構、中階管流程與介面體驗、初階把 AI 當導師而非代打，絕不跳過 Why。', impl: '⚙️ 機丙二實作：初階用中斷點追 CancellationToken、中階串接 WinForms 與 PLC 驅動、資深把關急停與互鎖邊界。', href: '#sec-ch4-human' },
+        '5': { badge: 'Ch.5 / 11', title: '審查與多數陷阱 ⇄ 拒絕把邏輯全塞 Button_Click', book: '📖 原書精華：Review, Refine, Own；AI 偏好網路最常見寫法（Majority Problem），不代表最適合你的工控專案。', impl: '⚙️ 機丙二實作：把主畫面按鈕事件重構為薄 UI + 純狀態機，做到 MainForm 零業務邏輯、零 Thread.Sleep。', href: '#sec-ch5-own' },
+        '6': { badge: 'Ch.6 / 11', title: '原型轉生產五道關卡 ⇄ 逐關排雷 6 大實機翻車陷阱', book: '📖 原書精華：從原型到正式系統須通過「結構重整、邊界保護、安全體檢、真人測試、文件部署」五道關卡。', impl: '⚙️ 機丙二實作：逐關解決卡缸死鎖、動作中切 COS2 無效、急停未滅燈等 6 大考場與實機常見地雷。', href: '#sec-gates' },
+        '7': { badge: 'Ch.7 / 11', title: '契約對齊與全端整合 ⇄ IoPoints + IIoDriver 契約與模擬台', book: '📖 原書精華：多層系統靠清楚的介面契約（Aligning Contracts）對齊，讓模組彼此解耦、可獨立驗證。', impl: '⚙️ 機丙二實作：以 IoPoints 與 IIoDriver 解耦 UI、狀態機與硬體層，離線注入 FakeIoDriver、實機抽換 ModbusPlcDriver。', href: '#sec-csharp-case' },
+        '8': { badge: 'Ch.8 / 11', title: '安全、可維護性與可靠度 ⇄ Roslyn 掃描＋4 檔完整彩色 C#', book: '📖 原書精華：約 25%–33% AI 程式碼含潛在安全弱點，必須靠靜態掃描、獨立 AI 審查與人類清單三層防線把關。', impl: '⚙️ 機丙二實作：啟用 Roslyn Analyzers 並完整交付 IoPoints、狀態機、WinForms 與 xUnit 急停／超時測試。', href: '#sec-security' },
+        '9': { badge: 'Ch.9 / 11', title: '倫理、歸責與信任三支柱 ⇄ 機丙二現場綠／黃／紅權責表', book: '📖 原書精華：AI 不會為事故背鍋，必須以「熟悉度 × 信任度 × 控制權」劃定 AI 的授權邊界。', impl: '⚙️ 機丙二實作：UI 日誌列綠燈交 AI，急停中斷與氣缸互鎖列紅燈禁區，一律由人類工程師逐行簽核驗收。', href: '#sec-ch9-ethics' },
+        '10': { badge: 'Ch.10 / 11', title: '自主背景編碼代理 ⇄ 多模型協作與沙盒自動跑 dotnet test', book: '📖 原書精華：人類架構師拆解任務並交給多模型背景代理，於隔離沙盒自動編譯、測試與修復，再交人類決審 PR。', impl: '⚙️ 機丙二實作：推理模型審互鎖規則、高速模型補齊 xUnit 邊界測試，沙盒跑通 dotnet test 全綠燈才合併。', href: '#sec-future' },
+        '11': { badge: 'Ch.11 / 11', title: '超越程式碼生成 ⇄ 融合機電控制基本功與 AI 指揮力', book: '📖 原書精華：模型會持續演進，但系統設計、邊界思維與底層工程原理才是 AI 時代不可取代的護城河。', impl: '⚙️ 機丙二實作：結合機電整合實務與 11 章 AI 協作心法，從單機寫手升級為能指揮 AI 團隊的自動化架構師。', href: '#sec-ch11-summary' }
+      };
+      function selectMasterPair(pairId) {
+        const d = masterPairData[pairId]; if (!d) return;
+        document.querySelectorAll('#svg-master-map .svg-node-master').forEach((g) => {
+          g.classList.toggle('is-active', g.getAttribute('data-pair') === pairId);
+        });
+        document.getElementById('master-detail-badge').textContent = d.badge;
+        document.getElementById('master-detail-title').textContent = d.title;
+        document.getElementById('master-detail-book').textContent = d.book;
+        document.getElementById('master-detail-impl').textContent = d.impl;
+        document.getElementById('master-detail-jump').setAttribute('href', d.href);
+      }
+      document.querySelectorAll('#svg-master-map .svg-node-master').forEach((g) => {
+        g.addEventListener('click', () => {
+          if (window.getSelection && window.getSelection().toString().trim()) return;
+          selectMasterPair(g.getAttribute('data-pair'));
+        });
+      });
+      selectMasterPair('1');
+
+      // ===== 初始化全部 7 張可拖拉 SVG 流程圖 =====
+      initDraggableFlowchart({ svgId: 'svg-master-map', nodeSelector: '.svg-node-master', nodeAttr: 'data-mnode', modeBtnId: 'master-mode-btn', zoomInId: 'master-zoom-in', zoomOutId: 'master-zoom-out', resetId: 'master-reset' });
+      initDraggableFlowchart({ svgId: 'svg-cs-mech', nodeSelector: '.svg-node-mech', nodeAttr: 'data-mech', modeBtnId: 'mech-mode-btn', zoomInId: 'mech-zoom-in', zoomOutId: 'mech-zoom-out', resetId: 'mech-reset' });
+      initDraggableFlowchart({ svgId: 'svg-70-flow', nodeSelector: '.svg-node', nodeAttr: 'data-node', modeBtnId: 'flow70-mode-btn', zoomInId: 'flow70-zoom-in', zoomOutId: 'flow70-zoom-out', resetId: 'flow70-reset' });
+      initDraggableFlowchart({ svgId: 'svg-cs-arch', nodeSelector: '.svg-node-arch', nodeAttr: 'data-arch', modeBtnId: 'arch-mode-btn', zoomInId: 'arch-zoom-in', zoomOutId: 'arch-zoom-out', resetId: 'arch-reset' });
+      initDraggableFlowchart({ svgId: 'svg-cs-fsm', nodeSelector: '.svg-node-cs', nodeAttr: 'data-csnode', modeBtnId: 'csflow-mode-btn', zoomInId: 'csflow-zoom-in', zoomOutId: 'csflow-zoom-out', resetId: 'csflow-reset' });
+      initDraggableFlowchart({ svgId: 'svg-agent-arch', nodeSelector: '.svg-node-agent', nodeAttr: 'data-agent', modeBtnId: 'agent-mode-btn', zoomInId: 'agent-zoom-in', zoomOutId: 'agent-zoom-out', resetId: 'agent-reset' });
+      initDraggableFlowchart({ svgId: 'svg-cs-agent', nodeSelector: '.svg-node-csag', nodeAttr: 'data-csag', modeBtnId: 'csagent-mode-btn', zoomInId: 'csagent-zoom-in', zoomOutId: 'csagent-zoom-out', resetId: 'csagent-reset' });
+
+      // 執行靜態程式碼區塊彩色語法高亮
+      colorizeAllStaticCode();
+    });
+
+    window.addEventListener('load', colorizeAllStaticCode);
+  </script>
+</body>
+</html>

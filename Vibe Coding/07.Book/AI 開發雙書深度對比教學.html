@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 開發雙書深度對比教學：機丙二 C# (.NET 8) × FX3U PLC 實戰</title>
+  <style>
+    /* ================= 基礎設計系統與色票 ================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-slate: #e2e8f0;
+
+      /* 書 A (藍) 與 書 B (紫) 主題色 */
+      --a-bg: #eff6ff;
+      --a-border: #93c5fd;
+      --a-text: #1d4ed8;
+      --b-bg: #f5f3ff;
+      --b-border: #c4b5fd;
+      --b-text: #6d28d9;
+
+      /* 區塊 0 同異主題色 */
+      --same-bg: #ecfdf5;
+      --same-border: #6ee7b7;
+      --same-text: #047857;
+      --diff-bg: #fff1f2;
+      --diff-border: #fda4af;
+      --diff-text: #be123c;
+
+      /* 區塊 1 垂直總圖 4 階段粉彩分色 */
+      --st1-bg: #eff6ff; --st1-bd: #93c5fd; --st1-tx: #1e40af;
+      --st2-bg: #ecfdf5; --st2-bd: #6ee7b7; --st2-tx: #065f46;
+      --st3-bg: #fefce8; --st3-bd: #fde047; --st3-tx: #854d0e;
+      --st4-bg: #fff1f2; --st4-bd: #fda4af; --st4-tx: #9f1239;
+
+      /* One Dark Pro 程式碼主題 */
+      --code-bg: #1e2127;
+      --code-top: #282c34;
+      --code-text: #abb2bf;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* ================= 頂部固定導覽列 ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #334155;
+      color: #f8fafc;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      transition: all 0.16s ease;
+    }
+    .nav-link:hover { background: #1e293b; color: #fff; }
+    .nav-link.hl-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .nav-link.hl-indigo { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; }
+    .mobile-menu-btn {
+      display: none;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 16px;
+    }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 18px 14px;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+    }
+    .mobile-nav.open { display: flex; }
+
+    /* ================= 主容器與頁首 Hero ================= */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hero-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      max-width: 960px;
+    }
+
+    /* ================= 通用區塊標題與按鈕 ================= */
+    .section-block {
+      margin-bottom: 48px;
+      scroll-margin-top: 72px;
+    }
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+    }
+    .sec-title { font-size: 21px; font-weight: 900; color: var(--text-main); }
+    .sec-desc { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border-slate);
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { background: #f1f5f9; border-color: #94a3b8; color: var(--text-main); }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* ================= 區塊 0：同異全景速覽 ================= */
+    .sd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .sd-grid.single-col { grid-template-columns: 1fr; }
+    .sd-panel {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid var(--border-slate);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .sd-panel.same { border-color: var(--same-border); background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 110px); }
+    .sd-panel.diff { border-color: var(--diff-border); background: linear-gradient(180deg, #fff1f2 0%, #ffffff 110px); }
+    .sd-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .sd-panel-title { font-size: 17px; font-weight: 900; }
+    .sd-card {
+      background: #fff;
+      border: 1.5px solid var(--border-slate);
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+    .sd-card:last-child { margin-bottom: 0; }
+    .sd-card-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sd-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sd-box {
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      border: 1px solid;
+    }
+    .sd-box.a { background: var(--a-bg); border-color: var(--a-border); }
+    .sd-box.b { background: var(--b-bg); border-color: var(--b-border); }
+    .sd-box-ch { font-weight: 900; font-size: 12px; margin-bottom: 4px; }
+    .sd-box.a .sd-box-ch { color: var(--a-text); }
+    .sd-box.b .sd-box-ch { color: var(--b-text); }
+    .sd-plc-line {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.15);
+      color: #334155;
+      font-size: 12px;
+    }
+    .sd-plc-line strong { color: #b45309; }
+
+    .strategy-box {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .strategy-btn {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      white-space: nowrap;
+    }
+
+    /* ================= 區塊 1：垂直卡片對應總圖 ================= */
+    .map-shell {
+      background: #fff;
+      border: 2px solid var(--border-slate);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .map-header-row {
+      display: grid;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .map-header-row.tri { grid-template-columns: 1fr 28px 1.15fr 28px 1fr; }
+    .map-header-row.bi { grid-template-columns: 1fr 34px 1.1fr; }
+    .cap-title {
+      background: #1e293b;
+      color: #fff;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 13.5px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+    }
+    .cap-title.mid { background: linear-gradient(135deg, #312e81, #4338ca); }
+    .cap-title.b { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
+    .map-row {
+      display: grid;
+      gap: 12px;
+      align-items: center;
+      padding: 6px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .map-row.tri { grid-template-columns: 1fr 28px 1.15fr 28px 1fr; }
+    .map-row.bi { grid-template-columns: 1fr 34px 1.1fr; }
+    .map-row:hover { background: #f1f5f9; }
+    .map-row.selected { background: #e0e7ff; outline: 2px solid #4f46e5; }
+
+    .mcard {
+      border-radius: 12px;
+      padding: 10px 13px;
+      border: 2px solid;
+      background: #fff;
+    }
+    .mcard-t { font-size: 13px; font-weight: 900; margin-bottom: 2px; }
+    .mcard-s { font-size: 12px; color: #334155; }
+
+    .st1 .mcard { background: var(--st1-bg); border-color: var(--st1-bd); }
+    .st1 .mcard-t { color: var(--st1-tx); }
+    .st2 .mcard { background: var(--st2-bg); border-color: var(--st2-bd); }
+    .st2 .mcard-t { color: var(--st2-tx); }
+    .st3 .mcard { background: var(--st3-bg); border-color: var(--st3-bd); }
+    .st3 .mcard-t { color: var(--st3-tx); }
+    .st4 .mcard { background: var(--st4-bg); border-color: var(--st4-bd); }
+    .st4 .mcard-t { color: var(--st4-tx); }
+
+    .arrow-h { text-align: center; font-weight: 900; color: #3b82f6; font-size: 18px; user-select: none; }
+    .arrow-v { text-align: center; color: #94a3b8; font-size: 13px; font-weight: 900; margin: 2px 0; user-select: none; }
+
+    .wall-70 {
+      margin: 12px 0;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #fef2f2, #fee2e2, #fef2f2);
+      border: 2px dashed #ef4444;
+      color: #b91c1c;
+      font-weight: 900;
+      font-size: 13px;
+      text-align: center;
+    }
+    .map-detail-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #eef2ff;
+      border: 2px solid #a5b4fc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .comp-table th, .comp-table td {
+      border: 1px solid var(--border-slate);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .comp-table th { background: #1e293b; color: #fff; font-weight: 800; }
+    .comp-table tr:nth-child(even) { background: #f8fafc; }
+
+    /* ================= 區塊 2：11 組逐章深度對照 ================= */
+    .chapter-card {
+      background: #fff;
+      border: 2px solid var(--border-slate);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .chapter-head {
+      padding: 14px 18px;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .chapter-head:hover { background: #f1f5f9; }
+    .group-badge {
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .chapter-diff-pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .chapter-body {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border-slate);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .book-matrix {
+      border-radius: 12px;
+      padding: 13px;
+      border: 2px solid;
+      font-size: 12.5px;
+    }
+    .book-matrix.a { background: var(--a-bg); border-color: var(--a-border); }
+    .book-matrix.b { background: var(--b-bg); border-color: var(--b-border); }
+    .book-matrix-head { font-weight: 900; font-size: 13.5px; margin-bottom: 8px; }
+    .plc-drawer {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #78350f;
+    }
+
+    /* ================= 區塊 3：機丙二動態互動模擬器 ================= */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+    .sim-card {
+      background: #fff;
+      border: 2px solid var(--border-slate);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .sim-svg-wrap {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sim-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 2px solid var(--border-slate);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .sim-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .sim-btn.run { background: #10b981; color: #fff; border-color: #059669; }
+    .sim-btn.ems { background: #ef4444; color: #fff; border-color: #b91c1c; }
+    .packet-bar {
+      background: #1e2127;
+      color: #56b6c2;
+      font-family: "Consolas", "Fira Code", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .io-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .io-led {
+      border: 1.5px solid var(--border-slate);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+    }
+    .led-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .io-led.on-x { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+    .io-led.on-x .led-dot { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .io-led.on-y { background: #eff6ff; border-color: #60a5fa; color: #1e40af; }
+    .io-led.on-y .led-dot { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+    .io-led.on-err { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+    .io-led.on-err .led-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+    /* ================= 區塊 4：全 11 組程式碼對決實驗室 ================= */
+    .lab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .lab-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #fff;
+      color: var(--text-muted);
+      border: 2px solid var(--border-slate);
+    }
+    .lab-pill.active {
+      background: linear-gradient(135deg, #0f172a, #4f46e5);
+      color: #fff;
+      border-color: #4f46e5;
+    }
+    .lab-card {
+      background: #fff;
+      border: 2px solid var(--border-slate);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .lab-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .lab-quote {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      border: 2px solid;
+    }
+    .lab-quote.a { background: var(--a-bg); border-color: var(--a-border); }
+    .lab-quote.b { background: var(--b-bg); border-color: var(--b-border); }
+    .lab-quote ul { margin-top: 5px; padding-left: 18px; }
+    .lab-verdict {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* One Dark Pro 程式碼編輯器視窗 */
+    .code-win {
+      background: var(--code-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+    .code-top {
+      background: var(--code-top);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #3e4451;
+    }
+    .code-dots { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+    .code-fname {
+      color: #cbd5e1;
+      font-family: "Consolas", monospace;
+      font-size: 12px;
+      margin-left: 6px;
+    }
+    .copy-btn {
+      background: #3e4451;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .copy-btn:hover { background: #4b5563; }
+    .code-pre {
+      padding: 13px 14px;
+      margin: 0;
+      overflow-x: auto;
+      font-family: "Consolas", "Fira Code", monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--code-text);
+      white-space: pre;
+    }
+    /* One Dark Pro 語法色彩 */
+    .tok-kw { color: #c678dd; font-weight: 700; }
+    .tok-type { color: #e5c07b; }
+    .tok-fn { color: #61afef; }
+    .tok-str { color: #98c379; }
+    .tok-num { color: #d19a66; }
+    .tok-io { color: #56b6c2; font-weight: 700; }
+    .tok-cmt { color: #7f848e; font-style: italic; }
+    .tok-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-style: normal;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    /* ================= 區塊 5：實戰流派測驗 ================= */
+    .quiz-card {
+      background: #fff;
+      border: 2px solid var(--border-slate);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 2px solid var(--border-slate);
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .quiz-opt:hover { background: #eef2ff; border-color: #818cf8; }
+    .quiz-opt.picked-a { background: var(--a-bg); border-color: var(--a-text); color: var(--a-text); }
+    .quiz-opt.picked-b { background: var(--b-bg); border-color: var(--b-text); color: var(--b-text); }
+    .quiz-exp {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .diag-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 18px;
+    }
+    .bar-track {
+      height: 16px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0;
+    }
+    .bar-a { background: #3b82f6; height: 100%; transition: width 0.35s ease; }
+    .bar-b { background: #a855f7; height: 100%; transition: width 0.35s ease; }
+
+    /* ================= 響應式斷點 ================= */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .sd-grid, .sd-subgrid, .matrix-grid, .sim-grid, .lab-grid { grid-template-columns: 1fr; }
+      .map-header-row.tri, .map-row.tri, .map-header-row.bi, .map-row.bi { grid-template-columns: 1fr; }
+      .arrow-h { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 頂部固定導覽列 ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../../vibecoding.html?id=vibe-book-dual-comparison"
+           style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:8px; background:rgba(245,158,11,0.18); color:#fcd34d; border:1px solid rgba(251,191,36,0.4); font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap;">
+          <span>← 返回 Vibe Coding</span>
+        </a>
+        <span class="brand-badge">O'Reilly 雙書對決</span>
+        <span>AI 開發雙書 × 機丙二實戰</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#sec-diff" class="nav-link hl-green">0. 同異與章節摘要</a>
+        <a href="#sec-map" class="nav-link hl-indigo">1. 垂直對應總圖</a>
+        <a href="#sec-chapters" class="nav-link">2. 11組逐章對照</a>
+        <a href="#sec-sim" class="nav-link">3. 機丙二模擬器</a>
+        <a href="#sec-lab" class="nav-link">4. 全11組程式碼對決</a>
+        <a href="#sec-quiz" class="nav-link">5. 實戰流派測驗</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobile-btn" aria-label="切換選單">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#sec-diff" class="nav-link hl-green" onclick="toggleMobile(false)">0. 同異與章節摘要</a>
+      <a href="#sec-map" class="nav-link hl-indigo" onclick="toggleMobile(false)">1. 垂直對應總圖</a>
+      <a href="#sec-chapters" class="nav-link" onclick="toggleMobile(false)">2. 11組逐章對照</a>
+      <a href="#sec-sim" class="nav-link" onclick="toggleMobile(false)">3. 機丙二模擬器</a>
+      <a href="#sec-lab" class="nav-link" onclick="toggleMobile(false)">4. 全11組程式碼對決</a>
+      <a href="#sec-quiz" class="nav-link" onclick="toggleMobile(false)">5. 實戰流派測驗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 頁首總覽橫幅 -->
+    <section class="hero">
+      <div class="hero-tags">
+        <span class="hero-tag">📘 書 A：AI 輔助程式開發（Tom Taulli, Ch 01–10）</span>
+        <span class="hero-tag">🟣 書 B：超越 Vibe Coding（Addy Osmani, Ch 01–11）</span>
+        <span class="hero-tag">🏭 貫穿實戰：機電整合丙級第二題（C# .NET 8 + 三菱 FX3U PLC）</span>
+      </div>
+      <h1>AI 開發雙書深度對比教學：從章節精華到機丙二實機落地</h1>
+      <p>
+        本互動教材 100% 離線自包含，嚴格對應兩本 O'Reilly 經典共 21 章內容。從最前方的「5 大共識與 6 大分歧（含章節摘要與機丙二雙書落地對照）」，一路貫穿 11 組垂直對應總圖、機丙二動態模擬器與全 11 組 One Dark Pro 彩色程式碼對決實驗室。
+      </p>
+    </section>
+
+    <!-- ================= 區塊 0：兩本書相同與相異之處（含章節摘要＋機丙二分別對應） ================= -->
+    <section id="sec-diff" class="section-block">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-num" style="background: linear-gradient(135deg, #059669, #10b981);">0</div>
+          <div>
+            <h2 class="sec-title">兩本書「相同之處」與「相異之處」全景速覽</h2>
+            <p class="sec-desc">每一項共識與分歧皆完整列出「兩書章節摘要內容」以及「分別如何對應機丙二（C# .NET 8 + FX3U PLC）」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="tab-btn active" id="sd-btn-both" onclick="setSdView('both')">⚖️ 全部並排檢視</button>
+        <button class="tab-btn" id="sd-btn-same" onclick="setSdView('same')">🤝 只看相同之處（5 大共識）</button>
+        <button class="tab-btn" id="sd-btn-diff" onclick="setSdView('diff')">⚡ 只看相異之處（6 大分歧）</button>
+        <button class="tab-btn" id="sd-btn-strat" onclick="setSdView('strat')">🎯 選書搭配策略</button>
+      </div>
+
+      <div id="sd-grid" class="sd-grid">
+        <div id="sd-same-panel" class="sd-panel same">
+          <div class="sd-panel-head">
+            <div class="sd-panel-title" style="color: var(--same-text);">🤝 相同之處（5 大核心共識）</div>
+            <span class="pill" style="background:#d1fae5;color:#065f46;">章節摘要 × 機丙二落地</span>
+          </div>
+          <div id="sd-same-list"></div>
+        </div>
+
+        <div id="sd-diff-panel" class="sd-panel diff">
+          <div class="sd-panel-head">
+            <div class="sd-panel-title" style="color: var(--diff-text);">⚡ 相異之處（6 大關鍵分歧）</div>
+            <span class="pill" style="background:#ffe4e6;color:#9f1239;">書 A vs 書 B 雙欄對照</span>
+          </div>
+          <div id="sd-diff-list"></div>
+        </div>
+      </div>
+
+      <div id="sd-strategy-box" class="strategy-box">
+        <div>
+          <div style="font-size:12px;font-weight:900;color:#fde047;margin-bottom:4px;">🎯 機丙二實戰選書搭配策略（黃金雙軌路線）</div>
+          <div style="font-size:16px;font-weight:900;margin-bottom:4px;">先用「書 A」建底盤（SDLC 全流程產出）➔ 再用「書 B」建護欄（跨越後 30% 硬體難題）</div>
+          <div style="font-size:13px;color:#cbd5e1;">
+            先依 Tom Taulli 的步驟快速完成 C# .NET 8 上位機、GeneratedRegex 封包解析與 xUnit 測試；進入實機連線與氣壓缸調校前，切換 Addy Osmani 的 Spec-First、批判性 Code Review 與 MCP 人工覆核護欄，確保產線零誤動作。
+          </div>
+        </div>
+        <a href="#sec-map" class="strategy-btn">🗺️ 前往區塊 1：21 章垂直對應總圖 ↓</a>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 1：垂直卡片對應總圖 ================= -->
+    <section id="sec-map" class="section-block">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-num" style="background: linear-gradient(135deg, #4338ca, #6366f1);">1</div>
+          <div>
+            <h2 class="sec-title">垂直卡片對應總圖（4 階段粉彩分色：藍 / 綠 / 黃 / 紅）</h2>
+            <p class="sec-desc">支援三欄雙書總圖、書 A 10 章復刻版、書 B 11 章同款風格與 6 維度比較表；點擊任一列即可聯動跳轉</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="tab-btn active" id="mtab-tri" onclick="setMapTab('tri')">📊 雙書三欄垂直對應總圖（11 組）</button>
+        <button class="tab-btn" id="mtab-a" onclick="setMapTab('a')">📘 書 A 雙欄對應圖（Ch 01–10 復刻版）</button>
+        <button class="tab-btn" id="mtab-b" onclick="setMapTab('b')">🟣 書 B 雙欄對應圖（Ch 01–11 同款風格）</button>
+        <button class="tab-btn" id="mtab-cmp" onclick="setMapTab('cmp')">⚖️ 雙書 6 維度流程比較表</button>
+      </div>
+
+      <div class="map-shell">
+        <div id="map-view-tri"></div>
+        <div id="map-view-a" class="hidden"></div>
+        <div id="map-view-b" class="hidden"></div>
+        <div id="map-view-cmp" class="hidden"></div>
+
+        <div id="map-detail-bar" class="map-detail-bar">
+          <div>
+            <div style="font-size:11.5px;font-weight:900;color:#4338ca;">💡 當前選取列速查（點擊上方三欄總圖任一列切換）</div>
+            <div id="map-detail-text" style="font-size:14px;font-weight:800;margin-top:3px;"></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="tab-btn" style="background:#3730a3;color:#fff;border-color:#3730a3;" id="map-jump-ch">📖 跳至組 01 深度對照 ↓</button>
+            <button class="tab-btn" style="background:#0f172a;color:#facc15;border-color:#0f172a;" id="map-jump-lab">💻 跳至組 01 程式碼對決 ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 2：全書 21 章 11 組逐章一對一深度對照 ================= -->
+    <section id="sec-chapters" class="section-block">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-num" style="background: linear-gradient(135deg, #2563eb, #0ea5e9);">2</div>
+          <div>
+            <h2 class="sec-title">全書 21 章「11 組逐章一對一深度對照」</h2>
+            <p class="sec-desc">支援 6 大主題篩選與一鍵展開/收合，每組呈現書 A 精華 ⇄ 書 B 精華、差異標籤與機丙二實戰操作抽屜</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="tab-btn" onclick="expandAllChapters(true)">📂 全部展開</button>
+          <button class="tab-btn" onclick="expandAllChapters(false)">📁 全部收合</button>
+        </div>
+      </div>
+
+      <div class="btn-group" id="ch-filters">
+        <button class="tab-btn active" onclick="filterChapters('all', this)">全部 11 組</button>
+        <button class="tab-btn" onclick="filterChapters('mindset', this)">認知與定位</button>
+        <button class="tab-btn" onclick="filterChapters('tools', this)">工具與提示</button>
+        <button class="tab-btn" onclick="filterChapters('build', this)">規劃與編碼</button>
+        <button class="tab-btn" onclick="filterChapters('safety', this)">測試與安全</button>
+        <button class="tab-btn" onclick="filterChapters('team', this)">團隊與職涯</button>
+      </div>
+
+      <div id="chapter-list"></div>
+    </section>
+
+    <!-- ================= 區塊 3：機丙二動態互動模擬器 ================= -->
+    <section id="sec-sim" class="section-block">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-num" style="background: linear-gradient(135deg, #d97706, #f59e0b);">3</div>
+          <div>
+            <h2 class="sec-title">機丙二（顏色判別與姿勢調整）動態互動模擬器</h2>
+            <p class="sec-desc">即時連動三菱 FX3U X0–X7 / Y0–Y7 燈號、ASCII 封包字串與兩書對應章節提醒</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-card">
+          <div class="sim-svg-wrap">
+            <svg id="sim-svg" viewBox="0 0 640 250" width="100%" style="display:block;">
+              <!-- 輸送軌道與基座 -->
+              <rect x="20" y="155" width="600" height="18" rx="6" fill="#334155" />
+              <text x="30" y="25" fill="#94a3b8" font-size="12" font-weight="bold">機丙二：顏色判別與姿勢調整站（FX3U + C# .NET 8）</text>
+
+              <!-- 站點標示 -->
+              <rect x="55" y="65" width="70" height="34" rx="6" fill="#1e293b" stroke="#475569" />
+              <text x="90" y="86" fill="#e2e8f0" font-size="11" text-anchor="middle">供料 s0(X3)</text>
+
+              <rect x="195" y="65" width="90" height="34" rx="6" fill="#1e293b" stroke="#475569" />
+              <text x="240" y="86" fill="#e2e8f0" font-size="11" text-anchor="middle">判別 s1/s2</text>
+
+              <rect x="345" y="65" width="80" height="34" rx="6" fill="#1e293b" stroke="#475569" />
+              <text x="385" y="86" fill="#e2e8f0" font-size="11" text-anchor="middle">翻轉缸 Y2</text>
+
+              <rect x="485" y="65" width="110" height="34" rx="6" fill="#1e293b" stroke="#475569" />
+              <text x="540" y="86" fill="#e2e8f0" font-size="11" text-anchor="middle">推出 Y3 / 剔除 Y4</text>
+
+              <!-- 氣壓缸動態推桿 -->
+              <rect id="svg-y2" x="378" y="99" width="14" height="18" rx="3" fill="#64748b" />
+              <rect id="svg-y3" x="510" y="99" width="14" height="18" rx="3" fill="#64748b" />
+              <rect id="svg-y4" x="555" y="99" width="14" height="18" rx="3" fill="#64748b" />
+
+              <!-- 成品槽與剔除槽 -->
+              <rect x="485" y="185" width="58" height="44" rx="6" fill="#064e3b" stroke="#10b981" />
+              <text x="514" y="211" fill="#6ee7b7" font-size="11" text-anchor="middle" font-weight="bold">良品 Y3</text>
+              <rect x="552" y="185" width="58" height="44" rx="6" fill="#7f1d1d" stroke="#ef4444" />
+              <text x="581" y="211" fill="#fca5a5" font-size="11" text-anchor="middle" font-weight="bold">剔除 Y4</text>
+
+              <!-- PS1 滿料燈 & 運轉/異常燈 -->
+              <circle id="svg-lamp-run" cx="550" cy="24" r="8" fill="#334155" stroke="#94a3b8" />
+              <text x="564" y="28" fill="#cbd5e1" font-size="11">Y5運轉</text>
+              <circle id="svg-lamp-err" cx="612" cy="24" r="8" fill="#334155" stroke="#94a3b8" />
+
+              <!-- 動態工件群組 -->
+              <g id="svg-workpiece" transform="translate(72, 126)">
+                <rect id="wp-body" x="0" y="0" width="38" height="26" rx="5" fill="#ef4444" stroke="#fff" stroke-width="2" />
+                <rect id="wp-notch" x="11" y="0" width="16" height="7" fill="#0f172a" />
+                <text id="wp-label" x="19" y="20" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">正</text>
+              </g>
+
+              <!-- 底部狀態字幕 -->
+              <text id="svg-status" x="30" y="215" fill="#facc15" font-size="13" font-weight="bold">待命中：請選擇料件後點擊「單步執行」或「一鍵自動模擬」</text>
+            </svg>
+          </div>
+
+          <div class="sim-controls">
+            <button class="sim-btn active" id="wp-ru" onclick="setWorkpiece('RED','UP',this)">🔴 紅色正面</button>
+            <button class="sim-btn" id="wp-rd" onclick="setWorkpiece('RED','DOWN',this)">🔴 紅色反面</button>
+            <button class="sim-btn" id="wp-bu" onclick="setWorkpiece('BLACK','UP',this)">⚫ 黑色正面</button>
+            <button class="sim-btn" id="wp-bd" onclick="setWorkpiece('BLACK','DOWN',this)">⚫ 黑色反面</button>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;margin-left:6px;cursor:pointer;">
+              <input type="checkbox" id="sim-ps1" onchange="updateSimView()" /> 📦 ps1 滿料開關
+            </label>
+          </div>
+
+          <div class="sim-controls">
+            <button class="sim-btn" onclick="simStep()">⏭️ 單步執行</button>
+            <button class="sim-btn run" onclick="simAuto()">▶️ 一鍵自動模擬</button>
+            <button class="sim-btn ems" onclick="simEms()">🚨 急停 EMS 測試</button>
+            <button class="sim-btn" onclick="simReset()">🔄 重置</button>
+          </div>
+
+          <div class="packet-bar" id="sim-packet">STX|S0=0|S1=UP|S2=RED|PS1=0|EMS=0|ETX</div>
+        </div>
+
+        <div class="sim-card">
+          <div style="font-size:13.5px;font-weight:900;margin-bottom:8px;">🎛️ 三菱 FX3U PLC 即時 I/O 燈號矩陣</div>
+          <div style="font-size:11.5px;font-weight:800;color:#059669;margin-bottom:5px;">輸入點 X0–X7</div>
+          <div class="io-grid" id="sim-x-grid"></div>
+          <div style="font-size:11.5px;font-weight:800;color:#2563eb;margin-bottom:5px;">輸出點 Y0–Y7</div>
+          <div class="io-grid" id="sim-y-grid"></div>
+
+          <div style="background:#f8fafc;border:1.5px solid var(--border-slate);border-radius:12px;padding:12px;">
+            <div style="font-size:12px;font-weight:900;color:#4338ca;margin-bottom:4px;">📚 當前步驟對應雙書章節提醒</div>
+            <div id="sim-book-tip" style="font-size:12.5px;color:#334155;line-height:1.6;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 4：全書 11 組機丙二實戰彩色程式碼對決實驗室 ================= -->
+    <section id="sec-lab" class="section-block">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-num" style="background: linear-gradient(135deg, #1e2127, #4f46e5);">4</div>
+          <div>
+            <h2 class="sec-title">全書 11 組（21 章完整覆蓋）機丙二實戰彩色程式碼對決實驗室</h2>
+            <p class="sec-desc">全自動 VS Code One Dark Pro 彩色語法高亮＋高密度中文教學註解＋亮黃 <code>[對應精華①②]</code> 徽章＋一鍵複製</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="tab-btn active" id="lmode-single" onclick="setLabMode('single')">🎯 單組聚焦對決（預設）</button>
+          <button class="tab-btn" id="lmode-all" onclick="setLabMode('all')">📚 全部 11 組展開總覽</button>
+        </div>
+        <div id="lab-step-btns" style="display:flex;gap:8px;">
+          <button class="tab-btn" onclick="stepLab(-1)">⬅️ 上一組</button>
+          <button class="tab-btn" onclick="stepLab(1)">下一組 ➡️</button>
+        </div>
+      </div>
+
+      <div id="lab-pills" class="lab-pills"></div>
+      <div id="lab-container"></div>
+    </section>
+
+    <!-- ================= 區塊 5：5 題機丙二實戰流派決策測驗 ================= -->
+    <section id="sec-quiz" class="section-block">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-num" style="background: linear-gradient(135deg, #be123c, #f43f5e);">5</div>
+          <div>
+            <h2 class="sec-title">5 題機丙二實戰流派決策測驗</h2>
+            <p class="sec-desc">測驗你在機丙二開發情境下的工程決策傾向，完成 5 題即產出雙書流派長條圖與專屬學習建議</p>
+          </div>
+        </div>
+        <button class="tab-btn" onclick="resetQuiz()">🔄 重新測驗</button>
+      </div>
+
+      <div id="quiz-list"></div>
+      <div id="quiz-diag" class="diag-box hidden"></div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. One Dark Pro 輕量精準語法高亮引擎 + 剪貼簿複製工具
+       ========================================================================= */
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function highlightCode(rawCode) {
+      const lines = rawCode.split("\n");
+      return lines.map(line => {
+        let codePart = line;
+        let cmtPart = "";
+        const cmtIdx = line.indexOf("//");
+        const hashIdx = line.trim().startsWith("#") ? line.indexOf("#") : -1;
+
+        if (cmtIdx !== -1 && (hashIdx === -1 || cmtIdx < hashIdx)) {
+          codePart = line.slice(0, cmtIdx);
+          cmtPart = line.slice(cmtIdx);
+        } else if (hashIdx !== -1) {
+          codePart = line.slice(0, hashIdx);
+          cmtPart = line.slice(hashIdx);
+        }
+
+        let escCode = escapeHtml(codePart);
+        // 字串高亮
+        escCode = escCode.replace(/(&quot;|")([^"]*?)(&quot;|")/g, '<span class="tok-str">"$2"</span>');
+        // PLC 點位與訊號高亮 (X0-X7, Y0-Y7, s0/s1/s2, ps1, EMS, STX, ETX)
+        escCode = escCode.replace(/\b(X[0-7]|Y[0-7]|S[0-2]|s[0-2]|PS1|ps1|EMS|STX|ETX)\b/g, '<span class="tok-io">$1</span>');
+        // 關鍵字高亮
+        escCode = escCode.replace(/\b(public|private|sealed|static|partial|class|interface|enum|record|void|bool|int|double|string|var|new|return|if|else|for|while|switch|async|await|using|throw|const|true|false|get|set)\b/g, '<span class="tok-kw">$1</span>');
+        // 型別高亮
+        escCode = escCode.replace(/\b(Task|Regex|GeneratedRegex|SerialPort|CancellationToken|CancellationTokenSource|TimeSpan|Func|ILogger|HttpClient|Assert|Fact|Theory|InlineData|IPneumaticActuator|Station2Controller|Station2State|PlcFrame|Fx3uPlcOptions|FakeActuator|ParseResult|CycleStatus)\b/g, '<span class="tok-type">$1</span>');
+        // 函式呼叫高亮
+        escCode = escCode.replace(/\.([A-Z][A-Za-z0-9_]*)(?=\()/g, '.<span class="tok-fn">$1</span>');
+        // 數字高亮
+        escCode = escCode.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+
+        let escCmt = "";
+        if (cmtPart) {
+          escCmt = escapeHtml(cmtPart).replace(/\[(對應精華[①②③])\]/g, '<span class="tok-badge">[$1]</span>');
+          escCmt = `<span class="tok-cmt">${escCmt}</span>`;
+        }
+        return escCode + escCmt;
+      }).join("\n");
+    }
+
+    function copyRawText(btn, text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        const old = btn.textContent;
+        btn.textContent = "✅ 已複製";
+        setTimeout(() => (btn.textContent = old), 1400);
+      } catch (e) {
+        btn.textContent = "❌ 複製失敗";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleMobile(force) {
+      const nav = document.getElementById("mobile-nav");
+      if (typeof force === "boolean") nav.classList.toggle("open", force);
+      else nav.classList.toggle("open");
+    }
+    document.getElementById("mobile-btn").onclick = () => toggleMobile();
+
+    /* =========================================================================
+       2. 區塊 0 資料：5 大共識 + 6 大分歧（必含章節摘要＋機丙二分別對應）
+       ========================================================================= */
+    const SAME_DATA = [
+      {
+        num: "共識 01",
+        title: "人類主導權（Human-in-the-Loop）不可讓渡",
+        aCh: "📘 書 A：Ch 01 開發者新世界 & Ch 10 重點摘要",
+        aSum: "AI 是放大工程師生產力的工具而非取代者；工程師必須保留最終架構判斷（Judgment）與驗收責任。",
+        aPlc: "C# 上位機樣板與測試交給 AI，但 FX3U 硬體接線、EMS 急停與 4 階段上機乾跑驗收由工程師親自拍板。",
+        bCh: "🟣 書 B：Ch 01 角色轉變 & Ch 09 多代理護欄",
+        bSum: "開發者應轉型為「系統引導者」，當 AI 代理具備工具呼叫權限時，必須在高風險節點設下人類審核閘門。",
+        bPlc: "AI 代理可透過 MCP 自動讀取 X0–X7 診斷異常，但凡涉及強制寫入 Y0–Y4 驅動氣壓缸，必經人工簽核。"
+      },
+      {
+        num: "共識 02",
+        title: "嚴防 LLM 機率性本質與幻覺（Hallucination）風險",
+        aCh: "📘 書 A：Ch 02 技術原理 & Ch 03 提示工程",
+        aSum: "編譯器具備 100% 確定性，但 LLM 本質是機率預測，容易捏造不存在的套件或函式，需以結構化約束防範。",
+        aPlc: "開發期用 AI 產碼，執行期採 100% 確定性 C# enum FSM；Prompt 明文禁止 AI 捏造第三方 PLC DLL。",
+        bCh: "🟣 書 B：Ch 03 70% 難題 & Ch 06 批判性審查",
+        bSum: "AI 能秒出前 70% 原型，但後 30% 邊界條件常陷入修錯迴圈，必須以批判性審查揪出假邏輯。",
+        bPlc: "針對 FX3U 序列埠 9600,7,E,1 與感測器抖動（Debounce），人類直接接管補齊，不盲目追問 Prompt。"
+      },
+      {
+        num: "共識 03",
+        title: "先規劃規格與邊界，再動手讓 AI 寫碼",
+        aCh: "📘 書 A：Ch 07 構想、規劃、開需求",
+        aSum: "動手寫碼前必須先釐清需求規格、盤點邊界條件並導入 TDD 測試案例，避免需求模糊導致返工。",
+        aPlc: "先建立機丙二完整 I/O 點位表、4 種紅/黑料件決策表與 T1–T6 氣壓時序圖，再交給 AI 實作。",
+        bCh: "🟣 書 B：Ch 04 規格先行（Spec-First）與計畫模式",
+        bSum: "沒有鎖定 Spec 與分段計畫就讓 AI 寫碼，程式必然暴走；應將大任務拆成可獨立驗證的小步驟。",
+        bPlc: "撰寫 SPEC-station2.md 鎖定 4 料件路徑，拆成 Step 1 封包解析 → Step 2 翻轉分揀，逐步驗證。"
+      },
+      {
+        num: "共識 04",
+        title: "脈絡品質與模組化設計決定 AI 產出上限",
+        aCh: "📘 書 A：Ch 04 Copilot & Ch 08 寫程式（模組化核心）",
+        aSum: "善用 IDE Open Tabs 提供上下文，並堅持單一職責與介面解耦，讓程式碼易於測試與維護。",
+        aPlc: "抽離 IPneumaticActuator 介面解耦硬體，Station2Controller 專注決策並以 Early Return 優先處理 EMS/ps1。",
+        bCh: "🟣 書 B：Ch 02 脈絡工程 & Ch 07 大型程式碼庫維護",
+        bSum: "脈絡品質決定程式碼品質；建立給「人與 AI 共讀」的專案規範檔（Rules），防止後續改壞既有系統。",
+        bPlc: "建立 .cursorrules 寫死 X0–X7/Y0–Y7 點位與 Y3/Y4 互鎖規則，確保擴充機丙三、四時不破壞機丙二。"
+      },
+      {
+        num: "共識 05",
+        title: "自動化測試、資安合規與上線品質是底線",
+        aCh: "📘 書 A：Ch 01 資安紅線 & Ch 09 除錯、測試與部署",
+        aSum: "嚴禁將企業機密貼給雲端 AI；以參數化單元測試與 CI/CD 管線阻擋 Bug 流入正式環境。",
+        aPlc: "產線 IP/密碼抽離至 appsettings.json；用 FakeActuator + xUnit 免接實機驗證 4 料件並接入 GitHub Actions。",
+        bCh: "🟣 書 B：Ch 08 資安、品質與上線就緒",
+        bSum: "能動的 Demo 離正式上線仍有一大段距離，必須補齊逾時保護、容錯重連與可觀測性日誌。",
+        bPlc: "為氣壓缸加上 3 秒逾時未達前限 X6 即停機保護，並自動點亮 Y6 紅燈、觸發 Y7 蜂鳴器與寫入遙測日誌。"
+      }
+    ];
+
+    const DIFF_DATA = [
+      {
+        num: "分歧 01",
+        title: "切入視角與核心定位",
+        aCh: "📘 書 A：Ch 01, 07, 08（SDLC 全流程加速）",
+        aSum: "從傳統軟體工程生命週期出發，盤點每個階段如何系統化導入 AI 工具以提升開發效率。",
+        aPlc: "按部就班完成機丙二上位機：設定去識別化 → 規劃點位 → 寫模組 → 跑 xUnit 測試 → 打包上機。",
+        bCh: "🟣 書 B：Ch 01, 03（Vibe 光譜與交付紅線）",
+        bSum: "先剖析 Vibe Coding 熱潮，嚴格劃分「快速探索原型」與「正式工程交付」的界線與心態轉型。",
+        bPlc: "允許用 Vibe 快速生成網頁模擬面板，但 FX3U 序列埠與安全互鎖核心強制鎖死為嚴謹工程區。"
+      },
+      {
+        num: "分歧 02",
+        title: "開發流程與風險模型",
+        aCh: "📘 書 A：Ch 02, 09（線性模組化＋測試把關）",
+        aSum: "強調清晰的線性階段推進，透過編譯期強型別、單元測試與 CI/CD 形成品質防線。",
+        aPlc: "以強型別 Station2State enum 與 FakeActuator 參數化測試，確保 4 種料件路徑 100% 確定。",
+        bCh: "🟣 書 B：Ch 03, 05（70% 難題分水嶺模型）",
+        bSum: "點出 AI 前 70% 極快、後 30% 整合極慢的非線性曲線，主張小步迭代、頻繁 Commit 與適時人工接管。",
+        bPlc: "在組 05 與組 06 之間設立警戒線：前 70% 邏輯快速成型後，後 30% 實體防彈跳與逾時由人類親手收尾。"
+      },
+      {
+        num: "分歧 03",
+        title: "工具鏈篇幅與實戰深度",
+        aCh: "📘 書 A：Ch 04, 05, 06（工具實戰專章）",
+        aSum: "用整整三章深入教學 GitHub Copilot、Cursor、Code Llama 地端模型、Warp 終端與 ChatGPT 外包技巧。",
+        aPlc: "工廠斷網環境切換 Ollama Code Llama；用 .NET CLI 封裝單檔執行檔；把 Regex 外包給通用 LLM。",
+        bCh: "🟣 書 B：Ch 05, 09（工作流與多代理架構）",
+        bSum: "不綁定單一商業工具的操作介面，聚焦高階協作工作流、Coding Agents 與 MCP 工具呼叫權限設計。",
+        bPlc: "設計 PlcMcpSafetyGuard，將 FX3U 讀取與寫入權限分級，避免自主代理誤觸實體氣壓缸。"
+      },
+      {
+        num: "分歧 04",
+        title: "提示詞與脈絡工程重心",
+        aCh: "📘 書 A：Ch 03（四元素結構化 Prompt）",
+        aSum: "重視單次提問的結構公式（Context + Instruction + Input + Format）與防幻覺指令寫法。",
+        aPlc: "撰寫機丙二專屬四元素 Prompt，明確給出 STX|S0=1|...|ETX 範本並限制輸出純 C# 類別。",
+        bCh: "🟣 書 B：Ch 02, 07（專案級脈絡工程）",
+        bSum: "強調「脈絡勝於話術」，透過持久化規格檔與規則檔讓 AI 在整個專案週期維持一致性。",
+        bPlc: "維護專案根目錄 .cursorrules 與 ARCHITECTURE-RULES.md，讓每次對話都自動遵守點位與互鎖規範。"
+      },
+      {
+        num: "分歧 05",
+        title: "除錯與審查心法",
+        aCh: "📘 書 A：Ch 06, 09（AI 輔助除錯與自動化）",
+        aSum: "善用 AI 判讀錯誤日誌、生成參數化單元測試，並透過 6 項審查清單與 CI 提升穩定度。",
+        aPlc: "用 [Theory][InlineData] 一次覆蓋紅正、紅反、黑正、黑反 4 料件，紅燈即阻擋合併。",
+        bCh: "🟣 書 B：Ch 06, 08（批判性審查與上線護欄）",
+        bSum: "把 AI 程式碼視為初階工程師草稿，專門抓出「看似能跑卻漏掉極端邊界」的隱藏缺陷。",
+        bPlc: "審查 Regex 解析器時，額外補上「封包殘缺但含 EMS=1 仍強制優先急停」的致命安全補丁。"
+      },
+      {
+        num: "分歧 06",
+        title: "團隊協作與職涯護城河",
+        aCh: "📘 書 A：Ch 10（人機 70/30 分工與導入）",
+        aSum: "從管理與實務視角談團隊導入學習曲線，提出人機 70/30 分工放大工程師價值。",
+        aPlc: "建立團隊標準化 4 階段上機乾跑驗收流程，AI 寫 70% 樣板、工程師主導 30% 現場機構調校。",
+        bCh: "🟣 書 B：Ch 10, 11（防斷層文化與職涯護城河）",
+        bSum: "警惕新人過度依賴 AI 導致基本功斷層，指出「系統思維＋領域知識」才是長期不可取代的護城河。",
+        bPlc: "PR 模板要求口頭解釋 T1–T6 氣壓時序；並將 OT 氣壓知識結合 IT 雲端遙測看板，升級系統架構師。"
+      }
+    ];
+
+    function renderBlock0() {
+      document.getElementById("sd-same-list").innerHTML = SAME_DATA.map(item => `
+        <div class="sd-card">
+          <div class="sd-card-title">
+            <span class="pill" style="background:#d1fae5;color:#065f46;">${item.num}</span>
+            <span>${item.title}</span>
+          </div>
+          <div class="sd-subgrid">
+            <div class="sd-box a">
+              <div class="sd-box-ch">${item.aCh}</div>
+              <div>📖 <strong>章節摘要：</strong>${item.aSum}</div>
+              <div class="sd-plc-line">🏭 <strong>書 A 對應機丙二：</strong>${item.aPlc}</div>
+            </div>
+            <div class="sd-box b">
+              <div class="sd-box-ch">${item.bCh}</div>
+              <div>📖 <strong>章節摘要：</strong>${item.bSum}</div>
+              <div class="sd-plc-line">🏭 <strong>書 B 對應機丙二：</strong>${item.bPlc}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("sd-diff-list").innerHTML = DIFF_DATA.map(item => `
+        <div class="sd-card">
+          <div class="sd-card-title">
+            <span class="pill" style="background:#ffe4e6;color:#9f1239;">${item.num}</span>
+            <span>${item.title}</span>
+          </div>
+          <div class="sd-subgrid">
+            <div class="sd-box a">
+              <div class="sd-box-ch">${item.aCh}</div>
+              <div>📖 <strong>章節摘要：</strong>${item.aSum}</div>
+              <div class="sd-plc-line">🏭 <strong>書 A 機丙二做法：</strong>${item.aPlc}</div>
+            </div>
+            <div class="sd-box b">
+              <div class="sd-box-ch">${item.bCh}</div>
+              <div>📖 <strong>章節摘要：</strong>${item.bSum}</div>
+              <div class="sd-plc-line">🏭 <strong>書 B 機丙二做法：</strong>${item.bPlc}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setSdView(mode) {
+      ["both", "same", "diff", "strat"].forEach(m => {
+        document.getElementById("sd-btn-" + m).classList.toggle("active", m === mode);
+      });
+      const grid = document.getElementById("sd-grid");
+      const sameP = document.getElementById("sd-same-panel");
+      const diffP = document.getElementById("sd-diff-panel");
+      const strat = document.getElementById("sd-strategy-box");
+
+      grid.classList.toggle("hidden", mode === "strat");
+      grid.classList.toggle("single-col", mode === "same" || mode === "diff");
+      sameP.classList.toggle("hidden", mode === "diff");
+      diffP.classList.toggle("hidden", mode === "same");
+      strat.classList.toggle("hidden", mode === "same" || mode === "diff");
+    }
+
+    /* =========================================================================
+       3. 全書 11 組核心資料（驅動區塊 1 垂直總圖、區塊 2 逐章對照、區塊 4 程式碼實驗室）
+       ========================================================================= */
+    const GROUPS = [
+      {
+        id: "01", stage: "st1", cat: "mindset", short: "組01 專案與紅線",
+        title: "組 01｜典範定位與資安紅線", diffTag: "工具導入 vs 心態邊界",
+        aCh: "Ch 01 開發者新世界", aSub: "舊系統現代化、降低搜尋摩擦；嚴守隱私與資安紅線",
+        bCh: "Ch 01 Vibe Coding 興起與角色轉變", bSub: "區分 Vibe 探索與工程交付；轉型系統引導者",
+        plcTitle: "PLC 邏輯轉 C# 上位機 + 產線參數去識別化", plcSub: "抽離真實 IP/密碼至 appsettings.json，並劃清 UI 模擬與 PLC 安全核心紅線",
+        aQ1: "舊系統現代化：將傳統 PLC 邏輯升級為可維護的 C# .NET 8 上位機。",
+        aQ2: "嚴守資安紅線：產線真實 IP 與密鑰不可貼入雲端 AI 或硬寫在程式碼。",
+        bQ1: "區分探索與交付：UI 模擬可 Vibe 快速出圖，PLC 安全核心必走嚴謹工程。",
+        bQ2: "角色轉型：開發者成為定義安全介面契約的架構引導者。",
+        aFile: "appsettings.json + PlcConfigLoader.cs",
+        aCode: `// [對應精華①] 舊系統現代化：以 .NET 8 強型別 Options 取代舊式寫死設定
+public sealed class Fx3uPlcOptions
+{
+    public string PortName { get; set; } = "COM3";   // 機丙二序列埠名稱
+    public int    BaudRate { get; set; } = 9600;     // 三菱 FX3U 預設鮑率
+    public string SecretKey { get; set; } = "";      // [對應精華②] 僅留空欄位，由環境變數注入
+}
+
+// 載入設定：透過環境變數去識別化，避免機密貼進 AI 對話框外洩
+var cfg = new ConfigurationBuilder()
+    .AddJsonFile("appsettings.json")
+    .AddEnvironmentVariables("STATION2_")            // 產線正式參數由此覆寫，不進 Git
+    .Build();`,
+        bFile: "Station2Boundaries.cs",
+        bCode: `// [對應精華①] 劃清紅線：核心安全層強制走嚴謹介面契約，禁止 Vibe 隨意改寫
+public interface IStation2SafetyCore
+{
+    // [對應精華②] 架構師定義不可妥協的硬體安全方法簽章
+    bool IsEmergencyStopActive();                    // 對應 FX3U X2 急停 EMS
+    void CutAllPneumaticPower();                     // 立即切斷 Y0–Y4 所有氣壓缸輸出
+}
+
+// UI 模擬面板（可交給 AI 用 Vibe 快速迭代排版，但不准直接操作序列埠）
+public sealed class HmiDashboardPrototype(IStation2SafetyCore core)
+{
+    public string GetBannerStatus() =>
+        core.IsEmergencyStopActive() ? "EMS 急停中" : "機丙二待命";
+}`,
+        verdict: "⚖️ 本組點評：書 A 教你先把舊系統現代化並守住「機密不外洩」底線；書 B 則從架構層就先劃開「哪裡可讓 AI 發揮、哪裡必須人類死守」。"
+      },
+      {
+        id: "02", stage: "st1", cat: "mindset", short: "組02 FSM與70%難題",
+        title: "組 02｜技術原理與 70% 難題", diffTag: "確定性原理 vs 邊界接管",
+        aCh: "Ch 02 技術原理", aSub: "編譯器「確定性」vs. LLM「機率性」本質與幻覺風險",
+        bCh: "Ch 03 70% 難題與現實檢驗", bSub: "前 70% 原型極快、後 30% 整合與邊界易陷入修錯迴圈",
+        plcTitle: "開發期用 AI 產碼 ⇄ 執行期 100% 確定性 C# FSM", plcSub: "用強型別 enum + EMS 閘門控機，並由人類接管 FX3U 7E1 通訊與防彈跳",
+        aQ1: "編譯器確定性 vs LLM 機率性：執行期絕不可交給 AI 即時控機。",
+        aQ2: "強型別 enum 鎖定合法狀態轉移，杜絕 AI 幻覺產出未定義動作。",
+        bQ1: "70% 難題：AI 秒出三色分揀，但常在 FX3U 9600,7,E,1 與感測抖動卡關。",
+        bQ2: "跳出追問迴圈：遇硬體邊界異常，人類果斷接管補齊 Debounce 防彈跳。",
+        aFile: "Station2Fsm.cs",
+        aCode: `// [對應精華①] 開發期用 AI 產碼，執行期 100% 確定性 C# 有限狀態機
+public enum Station2State { Idle, CheckColorS2, FlipPostureY2, EjectGoodY3, RejectNgY4, EmsHalt }
+
+public sealed class Station2Fsm
+{
+    public Station2State Current { get; private set; } = Station2State.Idle;
+
+    // [對應精華②] 強型別狀態轉移表：EMS=1 無條件強制進入 EmsHalt
+    public Station2State Step(bool ems, bool s0, bool isRed, bool isDown) => Current = ems
+        ? Station2State.EmsHalt
+        : (Current, s0, isRed, isDown) switch
+        {
+            (Station2State.Idle, true, _, _)             => Station2State.CheckColorS2,
+            (Station2State.CheckColorS2, _, true, true)  => Station2State.FlipPostureY2,
+            (Station2State.CheckColorS2, _, true, false) => Station2State.EjectGoodY3,
+            (Station2State.CheckColorS2, _, false, _)    => Station2State.RejectNgY4,
+            _                                            => Station2State.Idle
+        };
+}`,
+        bFile: "Fx3uSerialGuard.cs",
+        bCode: `// [對應精華①] 後 30% 硬體現實：FX3U 必須精準設定 9600, 7, Even, 1
+public sealed class Fx3uSerialGuard
+{
+    public SerialPort CreatePort(string com) => new(com, 9600, Parity.Even, 7, StopBits.One)
+    {
+        ReadTimeout = 500,                           // 防止序列埠無回應導致主執行緒死鎖
+        WriteTimeout = 500
+    };
+
+    // [對應精華②] 人類接管補齊 Debounce：光電 S0 連續 3 次為 1 才算真有工件
+    public bool ReadDebouncedS0(Func<bool> readPin, int samples = 3)
+    {
+        for (int i = 0; i < samples; i++)
+        {
+            if (!readPin()) return false;            // 濾除氣壓震動造成的瞬時雜訊
+            Thread.Sleep(15);
+        }
+        return true;
+    }
+}`,
+        verdict: "⚖️ 本組點評：書 A 從底層原理解釋為何執行期必須用確定性 FSM；書 B 則點破「後 30% 硬體邊界（7E1 與防彈跳）」才是上線關鍵。"
+      },
+      {
+        id: "03", stage: "st1", cat: "tools", short: "組03 Prompt與脈絡",
+        title: "組 03｜提示工程與脈絡工程", diffTag: "四元素句型 vs 專案契約",
+        aCh: "Ch 03 提示工程", aSub: "Context + Instruction + Input + Format 四元素與防幻覺",
+        bCh: "Ch 02 意圖驅動與脈絡工程", bSub: "定義目標、邊界與禁止事項；以專案脈絡檔約束 AI",
+        plcTitle: "撰寫機丙二專屬四元素 Prompt + .cursorrules 契約", plcSub: "明訂 s0/s1/s2/ps1/EMS 規格、禁止捏造第三方 DLL，並鎖死 Y3/Y4 互鎖",
+        aQ1: "四元素公式：Context + Instruction + Input + Format 精準引導產碼。",
+        aQ2: "防幻覺負面約束：明文禁止 AI 捏造不存在的第三方 PLC 套件。",
+        bQ1: "專案級脈絡檔：建立 .cursorrules 讓 AI 每次對話都記得完整 I/O 點位。",
+        bQ2: "不可違反的安全契約：寫死 EMS 優先檢查與 Y3/Y4 氣缸互鎖規則。",
+        aFile: "prompt-4-elements.md",
+        aCode: `# [對應精華①] Tom Taulli 四元素機丙二專屬開發 Prompt
+## 1. Context (背景)
+你是資深 .NET 8 工控軟體工程師，正在開發機電整合丙級第二題上位機。
+
+## 2. Instruction (任務指令)
+撰寫 C# 解析與分揀決策類別，支援紅/黑料件與朝上/朝下姿勢判斷。
+# [對應精華②] 防幻覺負面約束：禁止捏造第三方 PLC 套件
+嚴格禁止引用任何非 .NET 8 官方內建之第三方 PLC 通訊 DLL。
+
+## 3. Input (輸入規格)
+PLC 封包字串："STX|S0=1|S1=DOWN|S2=RED|PS1=1|EMS=0|ETX"
+
+## 4. Format (輸出格式)
+僅輸出完整可編譯 C# 類別與繁體中文註解。`,
+        bFile: ".cursorrules",
+        bCode: `# [對應精華①] 機丙二專案脈絡檔：全專案所有 AI 對話自動載入
+project: Station2-ColorPosture-NET8
+plc_io_map:
+  inputs:  X0=Start, X1=Stop, X2=EMS, X3=S0_Feed, X4=S2_Red, X5=S1_Up
+  outputs: Y0=Feed, Y1=Clamp, Y2=Flip, Y3=GoodPush, Y4=NgReject, Y6=Alarm
+
+# [對應精華②] 不可違反的硬體安全互鎖規則
+hard_constraints:
+  - 控制函式第一行必須優先檢查 X2(EMS) 與 PS1 滿料開關。
+  - Y3 (紅料推缸) 與 Y4 (黑料推缸) 嚴格互鎖，絕不可同時為 ON。
+  - 所有氣壓動作必經 IPneumaticActuator 介面，禁止直接操作 SerialPort。`,
+        verdict: "⚖️ 本組點評：書 A 的四元素公式適合「單次精準產碼」；書 B 的 `.cursorrules` 脈絡檔則適合「整個機丙二專案長期維持規範」。"
+      },
+      {
+        id: "04", stage: "st2", cat: "tools", short: "組04 補全與Spec",
+        title: "組 04｜IDE 補全與規格先行", diffTag: "即時手速 vs 規格計畫",
+        aCh: "Ch 04 GitHub Copilot", aSub: "善用 Open Tabs 提供上下文，以自然語言註解直接生碼",
+        bCh: "Ch 04 規格先行（Spec-First）與計畫模式", bSub: "先寫規格書再寫碼，將大需求拆成可獨立驗證的小步驟",
+        plcTitle: "IDE 同開介面分頁補全連續循環 + 4 料件 Spec 計畫", plcSub: "自動產出 RunContinuousMode() 並加安全上限，先鎖定 4 料件決策表",
+        aQ1: "善用 Open Tabs：同時開啟介面分頁讓 Copilot 精準吸收型別脈絡。",
+        aQ2: "註解生碼 + Inline Chat：產出連續循環模式並補上最大循環安全上限。",
+        bQ1: "Spec-First：先用 Markdown 鎖定 4 種紅/黑料件決策表，杜絕 AI 腦補。",
+        bQ2: "計畫模式：將機丙二拆成可獨立驗證的 Step 1 → Step 2 小步驟。",
+        aFile: "ContinuousRunner.cs",
+        aCode: `// [對應精華①] IDE 同開 IPneumaticActuator.cs 分頁，讓 Copilot 精準補全
+public sealed class ContinuousRunner(IPneumaticActuator io)
+{
+    // 自然語言註解：執行機丙二連續自動循環，遇 EMS 或 PS1 滿料立即停止
+    public async Task RunContinuousModeAsync(CancellationToken ct)
+    {
+        // [對應精華②] 透過 Inline Chat 補上最大循環次數，防測試時無窮迴圈
+        const int MaxSafeCycles = 500;
+        for (int cycle = 0; cycle < MaxSafeCycles && !ct.IsCancellationRequested; cycle++)
+        {
+            if (io.ReadEms() || io.ReadPs1Full()) break; // 安全停機
+            await io.RunOneWorkpieceAsync(ct);
+        }
+    }
+}`,
+        bFile: "SPEC-station2.md",
+        bCode: `# [對應精華①] Spec-First：先鎖定 4 料件決策表，杜絕 AI 自行腦補
+# Case 1: S2="RED"   | S1="UP"   -> 不翻轉 -> Y3 紅料良品槽
+# Case 2: S2="RED"   | S1="DOWN" -> Y2翻轉 -> Y3 紅料良品槽
+# Case 3: S2="BLACK" | S1="UP"   -> 不翻轉 -> Y4 黑料剔除槽
+# Case 4: S2="BLACK" | S1="DOWN" -> 不翻轉 -> Y4 黑料剔除槽
+
+# [對應精華②] 分段實作計畫（每步獨立驗證通過才進下一步）
+# [x] Step 1: 實作 T1(供料S0) -> T2(顏色S2) 封包解析器
+# [ ] Step 2: 實作 T3(翻轉Y2) -> T4(分揀Y3/Y4) 狀態機`,
+        verdict: "⚖️ 本組點評：書 A 發揮 IDE 即時補全的手速優勢；書 B 則強調先用 Spec-First 鎖定 4 料件決策表與分段計畫，確保不走偏。"
+      },
+      {
+        id: "05", stage: "st2", cat: "tools", short: "組05 離線與小步",
+        title: "組 05｜多元工具鏈與小步協作", diffTag: "離線工具 vs 小步提交",
+        aCh: "Ch 05 其他 AI 開發工具", aSub: "Cursor 跨檔重構、Code Llama 地端隱私、Warp AI 終端",
+        bCh: "Ch 05 高效 AI 協作編碼工作流", bSub: "小步迭代、頻繁 Commit、控管上下文視窗避免膨脹",
+        plcTitle: "工廠斷網選離線模型 + .NET CLI 封裝與小步 Commit", plcSub: "地端 Code Llama 除錯 + dotnet publish 單檔，每完成單一模組即 Commit",
+        aQ1: "地端離線模型：工廠內網斷網環境改用 Ollama Code Llama 保護產線機密。",
+        aQ2: "CLI 自動化：透過 dotnet test / publish 一鍵封裝 Windows 單檔執行檔。",
+        bQ1: "小步頻繁 Commit：每完成一個機丙二原子功能並通過測試立刻提交。",
+        bQ2: "控管上下文：遇 AI 改壞邏輯立即回退至綠燈 Commit 並重開乾淨對話。",
+        aFile: "deploy-offline.ps1",
+        aCode: `# [對應精華①] 工廠斷網環境：切換至地端 Ollama Code Llama 輔助除錯
+$env:OLLAMA_HOST = "http://127.0.0.1:11434"
+ollama run codellama:13b "檢查 Station2Controller.cs 是否有未釋放的 SerialPort"
+
+# [對應精華②] .NET 8 CLI 一鍵測試並封裝 Windows 單檔工控執行檔
+dotnet test ./Station2.Tests/Station2.Tests.csproj -c Release
+dotnet publish ./Station2.App/Station2.App.csproj -c Release -r win-x64 -p:PublishSingleFile=true`,
+        bFile: "git-micro-iterations.sh",
+        bCode: `# [對應精華①] 小步迭代工作流：每完成一個機丙二原子功能即測試並 Commit
+dotnet test && git add PlcPacketParser.cs
+git commit -m "feat(s2): add STX/ETX packet parser with unit tests"
+
+dotnet test && git add Station2Fsm.cs
+git commit -m "feat(s2): implement 4-workpiece deterministic FSM"
+
+# [對應精華②] 若 AI 改壞氣壓邏輯，一鍵回退到綠燈 Commit 並重開乾淨對話
+git checkout -- Station2Controller.cs`,
+        verdict: "⚖️ 本組點評：書 A 幫你挑對離線模型與 CLI 封裝工具；書 B 教你用「小步 Commit + 控管對話長度」防止專案在迭代中失控。"
+      },
+      {
+        id: "06", stage: "st3", cat: "build", short: "組06 Regex與審查",
+        title: "組 06｜通用 LLM 外包與批判性審查", diffTag: "外包生成 vs 抓漏補丁",
+        aCh: "Ch 06 ChatGPT 與通用 LLM", aSub: "把繁瑣易錯的 Regex、腳本與設定檔外包給通用 LLM",
+        bCh: "Ch 06 審查、測試與除錯 AI 程式碼", bSub: "批判性 Code Review，辨識 LLM 常見假邏輯與邊界漏判",
+        plcTitle: "生成 .NET 8 [GeneratedRegex] 封包解析 + EMS 優先攔截", plcSub: "安全拆解 STX|S0=1|S1=DOWN|S2=RED|PS1=1|EMS=0|ETX，殘缺封包仍強制急停",
+        aQ1: "外包繁瑣 Regex：請通用 LLM 生成機丙二 PLC 封包正規表示式。",
+        aQ2: "善用 .NET 8 [GeneratedRegex] 編譯期狀態機，達成工控零執行期開銷。",
+        bQ1: "批判性 Code Review：不盲信 AI 原版，主動補齊 null 與超長雜訊長度檢核。",
+        bQ2: "致命邊界補漏：即使封包後半段受損，只要偵測到 EMS=1 仍強制優先急停！",
+        aFile: "PlcPacketParser.cs",
+        aCode: `// [對應精華①] 把繁瑣的 PLC 封包 Regex 外包給通用 LLM 生成
+public static partial class PlcPacketParser
+{
+    // [對應精華②] .NET 8 編譯期產生狀態機，零執行期 Regex 解析開銷
+    [GeneratedRegex(@"^STX\|S0=(?<s0>[01])\|S1=(?<s1>UP|DOWN)\|S2=(?<s2>RED|BLACK)\|PS1=(?<ps1>[01])\|EMS=(?<ems>[01])\|ETX$")]
+    public static partial Regex FrameRegex();
+
+    public static bool IsValidFrame(string raw) => FrameRegex().IsMatch(raw);
+}`,
+        bFile: "PlcPacketReviewFix.cs",
+        bCode: `// [對應精華①] 批判性 Code Review：補齊 AI 原版漏掉的長度上限防禦
+public static ParseResult SafeParse(string? raw)
+{
+    if (string.IsNullOrWhiteSpace(raw) || raw.Length > 64)
+        return ParseResult.Invalid("封包長度異常");
+
+    // [對應精華②] 即使封包後半段受損，只要偵測到 EMS=1 仍強制優先急停！
+    if (raw.Contains("EMS=1", StringComparison.Ordinal))
+        return ParseResult.ForceEmergencyStop();
+
+    var m = PlcPacketParser.FrameRegex().Match(raw);
+    return m.Success ? ParseResult.Ok(m) : ParseResult.Invalid("格式不符");
+}`,
+        verdict: "⚖️ 本組點評：書 A 讓你 10 秒產出漂亮的 `[GeneratedRegex]`；書 B 的批判性審查則救你一命——殘缺封包中仍能第一時間攔截 `EMS=1`！"
+      },
+      {
+        id: "07", stage: "st3", cat: "build", short: "組07 TDD與規則檔",
+        title: "組 07｜需求 TDD 與大型專案可維護性", diffTag: "紅燈規格 vs 多站規範",
+        aCh: "Ch 07 構想、規劃、開需求", aSub: "先寫需求規格、盤點邊界並導入 TDD，再開始寫碼",
+        bCh: "Ch 07 大型程式碼庫與可維護性", bSub: "建立專案規範檔引導 AI，管理長期技術債與架構一致性",
+        plcTitle: "建立 T1–T6 時序 TDD 測試 + 多站點擴充規範檔", plcSub: "先寫紅燈測試鎖定翻轉與推料順序，再立規範防止擴充機丙三改壞機丙二",
+        aQ1: "TDD 紅燈先行：將紅料朝下必觸發「翻轉 Y2 → 推良品 Y3」轉成測試。",
+        aQ2: "驗證 T1–T6 動作時序不可顛倒，讓測試成為最精確的活規格書。",
+        bQ1: "給人與 AI 共讀的架構規範：隔離各考題站點，禁止跨站引用點位常數。",
+        bQ2: "長期可維護性：強制使用強型別 Coil enum，禁止裸寫字串 \"Y3\"。",
+        aFile: "Station2TddSpecTests.cs",
+        aCode: `// [對應精華①] TDD 紅燈先行：先寫完紅料朝下必觸發「翻轉->推良品」規格測試
+public sealed class Station2TddSpecTests
+{
+    [Fact]
+    public void Red_Down_Must_Flip_Y2_Then_Push_Y3()
+    {
+        var spy = new SpyActuator();
+        var sut = new Station2Controller(spy);
+
+        // [對應精華②] 驗證 T1->T6 氣壓動作順序不可顛倒
+        sut.ExecuteCycle(color: "RED", posture: "DOWN");
+        Assert.Equal(new[] { "Y0_Feed", "Y2_Flip", "Y3_Good" }, spy.ActionLog);
+    }
+}`,
+        bFile: "ARCHITECTURE-RULES.md",
+        bCode: `# [對應精華①] 給人與 AI 共讀的多站點架構規範（防改壞既有考題）
+# 1. 所有考題模組（機丙一~機丙五）必須實作 IStationModule 介面。
+# 2. 禁止在 Station2 (機丙二) 目錄中引用 Station1 或 Station3 的點位常數。
+
+# [對應精華②] 命名與點位鎖定規範
+# - FX3U 輸出點位一律透過 Fx3uCoil enum 存取，禁止裸寫字串 "Y3"。
+# - 新增感測器時，必須同步更新 SPEC-station2.md 與 FakeActuator。`,
+        verdict: "⚖️ 本組點評：書 A 用 TDD 確保「現在寫對」；書 B 用架構規範檔確保「未來擴充機丙三、四時，AI 不會把機丙二改壞」。"
+      },
+      {
+        id: "08", stage: "st3", cat: "build", short: "組08 模組與逾時",
+        title: "組 08｜模組化核心與上線就緒", diffTag: "介面解耦 vs 逾時護欄",
+        aCh: "Ch 08 寫程式（模組化核心）", aSub: "模組化設計、重構、現實性檢查與臨場判斷（Judgment）",
+        bCh: "Ch 08 資安、品質與上線就緒", bSub: "跨越 Demo 到正式環境的清單：效能、容錯與可觀測性",
+        plcTitle: "IPneumaticActuator 介面解耦 + 氣壓缸 3 秒逾時保護", plcSub: "Early Return 優先處理 EMS/ps1，並加上逾時未達前限 X6 即切入 Fail-Safe",
+        aQ1: "單一職責解耦：抽離 IPneumaticActuator 介面，讓控制邏輯與硬體分離。",
+        aQ2: "Early Return：在函式最上方優先攔截 EMS 急停與 ps1 滿料異常。",
+        bQ1: "上線就緒外殼：為氣壓動作加上 3 秒逾時保護與 ILogger 遙測日誌。",
+        bQ2: "Fail-Safe 容錯：逾時未達前限 X6 立即切斷輸出並點亮 Y6 紅燈與 Y7 蜂鳴器。",
+        aFile: "Station2Controller.cs",
+        aCode: `// [對應精華①] 透過 IPneumaticActuator 介面解耦，翻轉與分揀職責清晰
+public sealed class Station2Controller(IPneumaticActuator actuator)
+{
+    public CycleStatus ProcessWorkpiece(PlcFrame f)
+    {
+        // [對應精華②] Early Return：安全與滿料異常永遠在最前面攔截
+        if (f.Ems == 1) { actuator.EmergencyStopAll(); return CycleStatus.EmsHalt; }
+        if (f.Ps1 == 1) { actuator.SetAlarmLamp(true); return CycleStatus.BinFull; }
+
+        if (f.S2 == "RED" && f.S1 == "DOWN") actuator.FlipY2();
+        if (f.S2 == "RED") actuator.PushGoodY3(); else actuator.RejectNgY4();
+        return CycleStatus.Completed;
+    }
+}`,
+        bFile: "ProductionResilienceWrapper.cs",
+        bCode: `// [對應精華①] 上線就緒外殼：為氣壓動作加上 3 秒逾時與 ILogger 遙測
+public sealed class ProductionResilienceWrapper(IPneumaticActuator inner, ILogger log)
+{
+    public async Task ExtendCylinderWithGuardAsync(string coilY, Func<bool> limitX6)
+    {
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+        inner.SetCoil(coilY, true);
+        while (!limitX6())
+        {
+            // [對應精華②] 逾時未到位 -> 強制切斷輸出並點亮 Y6/Y7 告警
+            if (cts.IsCancellationRequested)
+            {
+                inner.EmergencyStopAll();
+                inner.TriggerAlarmY6Y7();
+                log.LogError("氣缸逾時未達前限 X6，已切入 Fail-Safe！");
+                throw new TimeoutException("Cylinder timeout");
+            }
+            await Task.Delay(50);
+        }
+    }
+}`,
+        verdict: "⚖️ 本組點評：書 A 打造乾淨易測的模組核心；書 B 則為核心穿上「逾時保護、異常告警、遙測日誌」的產線防彈衣。"
+      },
+      {
+        id: "09", stage: "st4", cat: "safety", short: "組09 CI與MCP護欄",
+        title: "組 09｜自動化測試 CI 與多代理護欄", diffTag: "品質管線 vs 代理授權",
+        aCh: "Ch 09 除錯、測試與部署", aSub: "AI 除錯、Code Review、參數化單元測試與 CI/CD 自動化",
+        bCh: "Ch 09 多代理系統與自主工作流", bSub: "Coding Agents、MCP 工具呼叫與 Human-in-the-Loop 權限護欄",
+        plcTitle: "FakeActuator xUnit + CI 與 MCP 控機人工確認閘門", plcSub: "免接實機驗證 4 料件並接入 GitHub Actions；AI 寫入 Y 點必經人工簽核",
+        aQ1: "免接實機測試：以 FakeActuator + xUnit [Theory] 一次驗證 4 種料件。",
+        aQ2: "CI/CD 自動化：接入 GitHub Actions，任何回歸錯誤紅燈即阻擋合併。",
+        bQ1: "MCP 權限分級：唯讀 X0–X7 狀態可供 AI 代理自動診斷，免人工介入。",
+        bQ2: "高風險寫入閘門：凡強制寫入 Y 點驅動氣壓缸，必經 Human-in-the-Loop 簽核。",
+        aFile: "FakeActuatorTests.cs",
+        aCode: `// [對應精華①] 免接實機：xUnit 參數化測試一次驗證機丙二 4 種料件
+[Theory]
+[InlineData("RED",   "UP",   false, "Y3")]
+[InlineData("RED",   "DOWN", true,  "Y3")]
+[InlineData("BLACK", "UP",   false, "Y4")]
+[InlineData("BLACK", "DOWN", false, "Y4")]
+public void All_4_Workpieces_Should_Route_Safely(string s2, string s1, bool flip, string ejectY)
+{
+    var fake = new FakeActuator();
+    new Station2Controller(fake).ProcessWorkpiece(new PlcFrame(s2, s1, 0, 0));
+    Assert.Equal(flip, fake.DidFlipY2);              // [對應精華②] 接入 GitHub Actions 自動把關
+    Assert.Equal(ejectY, fake.LastEjectCoil);
+}`,
+        bFile: "PlcMcpSafetyGuard.cs",
+        bCode: `// [對應精華①] MCP 代理權限分級：唯讀 X0–X7 狀態可自動執行診斷
+public sealed class PlcMcpSafetyGuard(IFx3uClient plc, IOperatorApproval hitl)
+{
+    public PlcSnapshot ReadPlcInputs() => plc.ReadAllX(); // 安全唯讀，免簽核
+
+    // [對應精華②] 高風險寫入 Y 點：強制觸發 Human-in-the-Loop 人工授權
+    public async Task ForceWriteYCoilAsync(string coilY, bool on, string reason)
+    {
+        bool ok = await hitl.RequestApprovalAsync("AI 請求寫入 " + coilY);
+        if (!ok) throw new UnauthorizedAccessException("操作員拒絕 AI 代理控機！");
+        plc.WriteY(coilY, on);
+    }
+}`,
+        verdict: "⚖️ 本組點評：書 A 用 xUnit + CI 守住「程式碼合併品質」；書 B 則用 MCP HITL 閘門守住「AI 代理操作實體機台的安全底線」。"
+      },
+      {
+        id: "10", stage: "st4", cat: "team", short: "組10 驗收與PR文化",
+        title: "組 10｜組織上機驗收與工程文化", diffTag: "標準驗收 vs 防斷層審查",
+        aCh: "Ch 10（上）組織導入與流程", aSub: "團隊導入學習曲線管理、流程標準化與上機驗收治理",
+        bCh: "Ch 10 團隊協作與工程文化", bSub: "AI 時代 PR 審查文化，避免資淺工程師過度依賴導致斷層",
+        plcTitle: "4 階段上機乾跑驗收腳本 + 團隊 PR 審查模板", plcSub: "斷氣→點檢→單動→空跑標準驗收；PR 要求驗證互鎖並能口頭解釋時序",
+        aQ1: "團隊標準化驗收：統一上機前安全檢核，降低 AI 程式碼現場風險。",
+        aQ2: "4 階段乾跑：斷氣檢查 → 感測點檢 → 低壓單動 → 4 料件連動空跑。",
+        bQ1: "嚴謹 PR 審查文化：強制檢查 EMS 優先權與 Y3/Y4 軟體互鎖。",
+        bQ2: "防範基本功斷層：要求提交者不看 AI 也能口頭解釋 T1–T6 氣壓時序。",
+        aFile: "DryRunAcceptanceRunner.cs",
+        aCode: `// [對應精華①] 團隊標準化 4 階段上機乾跑驗收流程
+public sealed class DryRunAcceptanceRunner(IFx3uClient plc)
+{
+    public AcceptanceReport RunAllStages()
+    {
+        // [對應精華②] 嚴格依序執行，任一階段失敗立即中止不供氣
+        VerifyStage1_AirSupplyOff();                 // 1. 斷氣確認 EMS 與接線
+        VerifyStage2_SensorsX0ToX7(plc);             // 2. 逐一遮光點檢 S0/S1/S2/PS1
+        VerifyStage3_SingleActuator(plc);            // 3. 低壓單動測試 Y0–Y4 無干涉
+        VerifyStage4_DryCycleRun(plc);               // 4. 4 料件完整連動空跑
+        return AcceptanceReport.Passed();
+    }
+}`,
+        bFile: "pull_request_template.md",
+        bCode: `# [對應精華①] 機丙二團隊 PR 審查文化模板
+# - [ ] 已驗證 EMS (X2) 位於控制函式第一行 (Early Return)
+# - [ ] 已驗證 Y3 (紅料推缸) 與 Y4 (黑料推缸) 具備軟體互鎖
+# - [ ] 已附上 FakeActuator 4 料件 xUnit 綠燈測試截圖
+
+# [對應精華②] 防範基本功斷層：AI 協作透明度聲明
+# - [ ] 本次 PR 由 AI 生成之段落已逐行人工審查
+# - [ ] 提交者已準備好於 Code Review 時，不看 AI 口頭解釋 T1–T6 氣壓時序`,
+        verdict: "⚖️ 本組點評：書 A 用標準化乾跑腳本保護「機台與產線」；書 B 用 PR 審查文化保護「團隊與新人工程師的長期實力」。"
+      },
+      {
+        id: "11", stage: "st4", cat: "team", short: "組11 分工與護城河",
+        title: "組 11｜人機 70/30 分工與職涯護城河", diffTag: "效率分工 vs OT/IT 護城河",
+        aCh: "Ch 10（下）重點摘要與未來", aSub: "正視學習曲線，AI 不會取代你，而是放大工程師價值",
+        bCh: "Ch 11 AI 時代的職涯護城河", bSub: "不可取代的核心：系統思維、領域知識（Domain Knowledge）與品味",
+        plcTitle: "人機 70/30 黃金分工 + OT/IT 智慧製造遙測橋接", plcSub: "AI 寫 70% 樣板與測試，工程師主導 30% 硬體安全並將 FX3U 橋接雲端預警",
+        aQ1: "人機 70/30 黃金分工：AI 承接 70% 樣板、Regex 與單元測試。",
+        aQ2: "工程師不可外包的 30%：主導硬體安全、氣壓節流閥與機構防干涉調校。",
+        bQ1: "職涯護城河：語法不再稀缺，系統思維＋OT 氣壓物理領域知識才是關鍵。",
+        bQ2: "OT 結合 IT：將翻轉缸 Y2 耗時推送至雲端看板，提前預警氣壓不足。",
+        aFile: "WorkflowSplitConfig.json",
+        aCode: `// [對應精華①] 人機 70/30 黃金分工清單：放大機電工程師核心價值
+// AI 承接 70%：
+//   - 生成 .NET 8 [GeneratedRegex] PLC 封包解析器
+//   - 產出 xUnit 4 料件參數化測試與 FakeActuator 樣板
+//   - 撰寫 GitHub Actions CI/CD 與監控介面初稿
+
+// [對應精華②] 工程師不可外包的 30% 關鍵決策：
+//   - 定義 EMS 急停、Y3/Y4 氣缸互鎖與 3 秒逾時安全紅線
+//   - 現場氣壓缸節流閥調校、感測器靈敏度校正與機構防干涉`,
+        bFile: "OtItTelemetryBridge.cs",
+        bCode: `// [對應精華①] 職涯護城河實踐：融合 OT 氣壓物理知識與 IT 雲端架構
+public sealed class OtItTelemetryBridge(HttpClient http)
+{
+    // [對應精華②] 將機丙二 FX3U 循環耗時與良率即時推送至智慧製造看板 API
+    public async Task PublishCycleMetricAsync(string color, double flipMs, bool isGood)
+    {
+        // 領域知識：若翻轉缸 Y2 耗時超過 1200ms，提前預警氣壓源不足或氣缸磨耗
+        string health = flipMs > 1200 ? "WARN_LOW_PRESSURE" : "HEALTHY";
+        await http.PostAsJsonAsync("/api/station2/telemetry", new { color, flipMs, isGood, health });
+    }
+}`,
+        verdict: "⚖️ 本組點評：書 A 讓你用 70/30 分工把日常效率拉滿；書 B 則指引你把 OT 現場知識與 IT 架構結合，打造 AI 無法取代的護城河！"
+      }
+    ];
+
+    /* =========================================================================
+       4. 區塊 1 渲染：垂直卡片對應總圖（4 分頁）
+       ========================================================================= */
+    function renderBlock1() {
+      // 1) 三欄總圖
+      let triHtml = `
+        <div class="map-header-row tri">
+          <div class="cap-title">📘 原書精華（書 A：Ch 01–10）</div>
+          <div class="arrow-h">⇄</div>
+          <div class="cap-title mid">⚙️ 機丙第二題 C# (.NET 8) 實作落地</div>
+          <div class="arrow-h">⇄</div>
+          <div class="cap-title b">🟣 原書精華（書 B：Ch 01–11）</div>
+        </div>
+      `;
+      GROUPS.forEach((g, idx) => {
+        if (idx === 5) {
+          triHtml += `<div class="wall-70">⚠️ 70% 難題分水嶺：前 70% 高速原型與工具產出 ➔ 後 30% 硬體安全、批判性審查與邊界接管</div>`;
+        }
+        triHtml += `
+          <div class="map-row tri ${g.stage} ${idx === 0 ? "selected" : ""}" id="tri-row-${g.id}" onclick="selectTriRow(${idx})">
+            <div class="mcard"><div class="mcard-t">${g.aCh}</div><div class="mcard-s">${g.aSub}</div></div>
+            <div class="arrow-h">→</div>
+            <div class="mcard"><div class="mcard-t">組 ${g.id}｜${g.plcTitle}</div><div class="mcard-s">${g.plcSub}</div></div>
+            <div class="arrow-h">←</div>
+            <div class="mcard"><div class="mcard-t">${g.bCh}</div><div class="mcard-s">${g.bSub}</div></div>
+          </div>
+          ${idx < GROUPS.length - 1 && idx !== 4 ? '<div class="arrow-v">↓</div>' : ""}
+        `;
+      });
+      document.getElementById("map-view-tri").innerHTML = triHtml;
+
+      // 2) 書 A 雙欄 10 章復刻版
+      const bookA10 = GROUPS.slice(0, 9).concat([{
+        id: "10", stage: "st4",
+        aCh: "Ch 10 重點摘要", aSub: "正視學習曲線，AI 不會取代你，而是放大工程師價值",
+        plcTitle: "人機 70/30 黃金分工與 4 階段上機乾跑驗收", plcSub: "AI 寫樣板與測試，工程師主導硬體安全、機構干涉與調校"
+      }]);
+      let aHtml = `
+        <div class="map-header-row bi">
+          <div class="cap-title">📘 原書精華（Tom Taulli 全書 10 章主軸）</div>
+          <div class="arrow-h">⇄</div>
+          <div class="cap-title mid">⚙️ 機丙第二題 C# (.NET 8) 實作落地</div>
+        </div>
+      `;
+      bookA10.forEach((g, idx) => {
+        aHtml += `
+          <div class="map-row bi ${g.stage}" onclick="jumpToLab(${idx})">
+            <div class="mcard"><div class="mcard-t">${g.aCh}</div><div class="mcard-s">${g.aSub}</div></div>
+            <div class="arrow-h">→</div>
+            <div class="mcard"><div class="mcard-t">${g.plcTitle}</div><div class="mcard-s">${g.plcSub}</div></div>
+          </div>
+          ${idx < bookA10.length - 1 ? '<div class="arrow-v">↓</div>' : ""}
+        `;
+      });
+      document.getElementById("map-view-a").innerHTML = aHtml;
+
+      // 3) 書 B 雙欄 11 章同款風格
+      let bHtml = `
+        <div class="map-header-row bi">
+          <div class="cap-title b">🟣 原書精華（Addy Osmani 全書 11 章主軸）</div>
+          <div class="arrow-h">⇄</div>
+          <div class="cap-title mid">🛡️ 機丙第二題工程護欄與實作落地</div>
+        </div>
+      `;
+      GROUPS.forEach((g, idx) => {
+        if (idx === 5) bHtml += `<div class="wall-70">⚠️ 70% 難題警戒線：從高速 Vibe 探索切換至人類接管與批判性審查</div>`;
+        bHtml += `
+          <div class="map-row bi ${g.stage}" onclick="jumpToLab(${idx})">
+            <div class="mcard"><div class="mcard-t">${g.bCh}</div><div class="mcard-s">${g.bSub}</div></div>
+            <div class="arrow-h">→</div>
+            <div class="mcard"><div class="mcard-t">${g.plcTitle}</div><div class="mcard-s">${g.plcSub}</div></div>
+          </div>
+          ${idx < GROUPS.length - 1 && idx !== 4 ? '<div class="arrow-v">↓</div>' : ""}
+        `;
+      });
+      document.getElementById("map-view-b").innerHTML = bHtml;
+
+      // 4) 6 維度流程比較表
+      const cmpRows = [
+        ["核心開發模型", "線性 SDLC 模組化推進（規劃→編碼→測試→部署）", "非線性 70% 難題光譜（前 70% 原型 vs 後 30% 接管）", "先用書 A 建底盤，後 30% 硬體邊界切書 B 接管"],
+        ["需求與提示做法", "四元素結構化 Prompt + TDD 紅燈先行", "Spec-First 規格書 + 專案級 .cursorrules 脈絡檔", "I/O 點位表與 4 料件決策表寫入規則檔"],
+        ["工具鏈與環境", "專章詳解 Copilot、Cursor、Code Llama、CLI", "聚焦小步 Commit 工作流與多代理 MCP 授權", "工廠斷網用 Code Llama，實機寫入加 MCP 簽核"],
+        ["除錯與品質把關", "參數化 xUnit 測試 + GitHub Actions CI", "批判性 Code Review + 逾時/容錯上線護欄", "殘缺封包優先攔截 EMS=1 + 氣缸 3 秒逾時停機"],
+        ["團隊與人才培養", "4 階段上機乾跑驗收與人機 70/30 分工", "PR 審查模板與防新人基本功斷層文化", "要求能口頭解釋 T1–T6 時序再合併 PR"],
+        ["長期職涯定位", "善用 AI 放大工程師產出價值", "以系統思維與領域知識建立職涯護城河", "融合 OT 氣壓物理知識與 IT 雲端遙測看板"]
+      ];
+      document.getElementById("map-view-cmp").innerHTML = `
+        <table class="comp-table">
+          <thead>
+            <tr><th>比較維度</th><th>📘 書 A（Tom Taulli）</th><th>🟣 書 B（Addy Osmani）</th><th>🏭 機丙二綜合落地</th></tr>
+          </thead>
+          <tbody>
+            ${cmpRows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+
+      selectTriRow(0);
+    }
+
+    function setMapTab(tab) {
+      ["tri", "a", "b", "cmp"].forEach(t => {
+        document.getElementById("mtab-" + t).classList.toggle("active", t === tab);
+        document.getElementById("map-view-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.getElementById("map-detail-bar").classList.toggle("hidden", tab !== "tri");
+    }
+
+    function selectTriRow(idx) {
+      GROUPS.forEach((g, i) => {
+        const el = document.getElementById("tri-row-" + g.id);
+        if (el) el.classList.toggle("selected", i === idx);
+      });
+      const g = GROUPS[idx];
+      document.getElementById("map-detail-text").textContent =
+        `${g.title}（${g.diffTag}）— ${g.plcTitle}`;
+      const btnCh = document.getElementById("map-jump-ch");
+      btnCh.textContent = `📖 跳至組 ${g.id} 深度對照 ↓`;
+      btnCh.onclick = () => {
+        const body = document.getElementById("ch-body-" + g.id);
+        if (body) body.classList.remove("hidden");
+        document.getElementById("ch-card-" + g.id).scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      const btnLab = document.getElementById("map-jump-lab");
+      btnLab.textContent = `💻 跳至組 ${g.id} 程式碼對決 ↓`;
+      btnLab.onclick = () => jumpToLab(idx);
+    }
+
+    /* =========================================================================
+       5. 區塊 2 渲染：11 組逐章深度對照
+       ========================================================================= */
+    function renderBlock2() {
+      document.getElementById("chapter-list").innerHTML = GROUPS.map((g, idx) => `
+        <div class="chapter-card" id="ch-card-${g.id}" data-cat="${g.cat}">
+          <div class="chapter-head" onclick="toggleChapter('${g.id}')">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="group-badge">組 ${g.id}</span>
+              <strong style="font-size:15px;">${g.title.split("｜")[1]}</strong>
+              <span class="chapter-diff-pill">${g.diffTag}</span>
+            </div>
+            <span id="ch-icon-${g.id}" style="font-size:12px;font-weight:800;color:#475569;">${idx === 0 ? "▲ 收合" : "▼ 展開"}</span>
+          </div>
+          <div class="chapter-body ${idx === 0 ? "" : "hidden"}" id="ch-body-${g.id}">
+            <div class="matrix-grid">
+              <div class="book-matrix a">
+                <div class="book-matrix-head">📘 書 A：${g.aCh}</div>
+                <div style="margin-bottom:6px;">📖 <strong>精華①：</strong>${g.aQ1}</div>
+                <div>📖 <strong>精華②：</strong>${g.aQ2}</div>
+              </div>
+              <div class="book-matrix b">
+                <div class="book-matrix-head">🟣 書 B：${g.bCh}</div>
+                <div style="margin-bottom:6px;">📖 <strong>精華①：</strong>${g.bQ1}</div>
+                <div>📖 <strong>精華②：</strong>${g.bQ2}</div>
+              </div>
+            </div>
+            <div class="plc-drawer">
+              <div><strong>🏭 機丙二實戰操作：</strong>${g.plcTitle} — ${g.plcSub}</div>
+              <button class="tab-btn" style="background:#0f172a;color:#facc15;border-color:#0f172a;" onclick="jumpToLab(${idx})">💻 前往區塊 4 查看本組彩色程式碼對決 →</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleChapter(id) {
+      const body = document.getElementById("ch-body-" + id);
+      const isHidden = body.classList.toggle("hidden");
+      document.getElementById("ch-icon-" + id).textContent = isHidden ? "▼ 展開" : "▲ 收合";
+    }
+
+    function expandAllChapters(open) {
+      GROUPS.forEach(g => {
+        document.getElementById("ch-body-" + g.id).classList.toggle("hidden", !open);
+        document.getElementById("ch-icon-" + g.id).textContent = open ? "▲ 收合" : "▼ 展開";
+      });
+    }
+
+    function filterChapters(cat, btn) {
+      document.querySelectorAll("#ch-filters .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      GROUPS.forEach(g => {
+        document.getElementById("ch-card-" + g.id).classList.toggle("hidden", cat !== "all" && g.cat !== cat);
+      });
+    }
+
+    /* =========================================================================
+       6. 區塊 3：機丙二動態互動模擬器
+       ========================================================================= */
+    const simState = { color: "RED", posture: "UP", step: 0, ems: false, timer: null };
+    const X_LABELS = ["X0 啟動", "X1 停止", "X2 急停EMS", "X3 供料s0", "X4 顏色s2", "X5 姿勢s1", "X6 缸前限", "X7 缸後限"];
+    const Y_LABELS = ["Y0 供料缸", "Y1 夾持缸", "Y2 翻轉缸", "Y3 良品推", "Y4 剔除推", "Y5 運轉燈", "Y6 異常燈", "Y7 蜂鳴器"];
+
+    function setWorkpiece(color, posture, btn) {
+      simReset();
+      simState.color = color;
+      simState.posture = posture;
+      ["wp-ru", "wp-rd", "wp-bu", "wp-bd"].forEach(id => document.getElementById(id).classList.remove("active"));
+      btn.classList.add("active");
+      updateSimView();
+    }
+
+    function simStep() {
+      if (simState.ems) return;
+      const ps1 = document.getElementById("sim-ps1").checked;
+      if (ps1) {
+        updateSimView("📦 偵測到 PS1 滿料開關 ON！Early Return 暫停進料並點亮 Y6 異常燈。");
+        return;
+      }
+      simState.step = (simState.step + 1) % 5;
+      updateSimView();
+    }
+
+    function simAuto() {
+      if (simState.timer) clearInterval(simState.timer);
+      simState.ems = false;
+      simState.step = 0;
+      updateSimView();
+      simState.timer = setInterval(() => {
+        if (simState.ems || document.getElementById("sim-ps1").checked || simState.step >= 4) {
+          clearInterval(simState.timer);
+          simState.timer = null;
+          return;
+        }
+        simStep();
+      }, 950);
+    }
+
+    function simEms() {
+      if (simState.timer) clearInterval(simState.timer);
+      simState.ems = true;
+      updateSimView("🚨 急停 EMS (X2=1) 觸發！立即切斷 Y0–Y4 所有氣壓缸，點亮 Y6 紅燈與 Y7 蜂鳴器！");
+    }
+
+    function simReset() {
+      if (simState.timer) clearInterval(simState.timer);
+      simState.step = 0;
+      simState.ems = false;
+      updateSimView();
+    }
+
+    function updateSimView(customMsg) {
+      const ps1 = document.getElementById("sim-ps1").checked;
+      const { color, posture, step, ems } = simState;
+      const isRed = color === "RED";
+      const isDown = posture === "DOWN";
+
+      // 計算 X0–X7 與 Y0–Y7 狀態
+      const xOn = [step > 0 && !ems, false, ems, step >= 1, isRed && step >= 2, !isDown && step >= 2, step >= 3, step === 0];
+      const yOn = [
+        step === 1 && !ems && !ps1,
+        step === 2 && !ems && !ps1,
+        step === 3 && isRed && isDown && !ems && !ps1,
+        step === 4 && isRed && !ems && !ps1,
+        step === 4 && !isRed && !ems && !ps1,
+        step > 0 && !ems && !ps1,
+        ems || ps1,
+        ems
+      ];
+
+      document.getElementById("sim-x-grid").innerHTML = X_LABELS.map((lb, i) => `
+        <div class="io-led ${xOn[i] ? (i === 2 ? "on-err" : "on-x") : ""}"><span class="led-dot"></span>${lb}</div>
+      `).join("");
+      document.getElementById("sim-y-grid").innerHTML = Y_LABELS.map((lb, i) => `
+        <div class="io-led ${yOn[i] ? (i >= 6 ? "on-err" : "on-y") : ""}"><span class="led-dot"></span>${lb}</div>
+      `).join("");
+
+      // 更新 SVG 工件位置與外觀
+      const posX = [72, 100, 222, 366, isRed ? 495 : 562][step];
+      const posY = step === 4 ? 192 : 126;
+      const flipped = step >= 3 && isRed && isDown;
+      const showDown = isDown && !flipped;
+      document.getElementById("svg-workpiece").setAttribute("transform", `translate(${posX}, ${posY})`);
+      document.getElementById("wp-body").setAttribute("fill", isRed ? "#ef4444" : "#1e293b");
+      document.getElementById("wp-notch").setAttribute("y", showDown ? "19" : "0");
+      document.getElementById("wp-label").textContent = showDown ? "反" : "正";
+
+      // 更新氣壓缸與指示燈
+      document.getElementById("svg-y2").setAttribute("height", yOn[2] ? "42" : "18");
+      document.getElementById("svg-y2").setAttribute("fill", yOn[2] ? "#38bdf8" : "#64748b");
+      document.getElementById("svg-y3").setAttribute("height", yOn[3] ? "42" : "18");
+      document.getElementById("svg-y3").setAttribute("fill", yOn[3] ? "#10b981" : "#64748b");
+      document.getElementById("svg-y4").setAttribute("height", yOn[4] ? "42" : "18");
+      document.getElementById("svg-y4").setAttribute("fill", yOn[4] ? "#ef4444" : "#64748b");
+      document.getElementById("svg-lamp-run").setAttribute("fill", yOn[5] ? "#10b981" : "#334155");
+      document.getElementById("svg-lamp-err").setAttribute("fill", yOn[6] ? "#ef4444" : "#334155");
+
+      // 即時 ASCII 封包
+      document.getElementById("sim-packet").textContent =
+        `STX|S0=${step >= 1 ? 1 : 0}|S1=${showDown ? "DOWN" : "UP"}|S2=${color}|PS1=${ps1 ? 1 : 0}|EMS=${ems ? 1 : 0}|ETX`;
+
+      // 步驟字幕與雙書提醒
+      const msgs = [
+        "Step 0 待命：請點擊「單步執行」或「一鍵自動模擬」啟動循環。",
+        "Step 1 供料檢知：s0 (X3=1) 偵測到工件，Y0 供料缸推送。",
+        `Step 2 顏色/姿勢判別：S2=${color}、S1=${posture}，送入確定性 FSM 決策。`,
+        isRed && isDown ? "Step 3 姿勢調整：紅料反面觸發 Y2 翻轉缸翻正！" : "Step 3 姿勢確認：無需翻轉，直接進入分揀站。",
+        isRed ? "Step 4 分揀完成：Y3 推入紅色良品槽！" : "Step 4 剔除完成：Y4 推入黑色剔除槽！"
+      ];
+      document.getElementById("svg-status").textContent = customMsg || msgs[step];
+
+      const tips = [
+        "組 01 & 組 04：啟動前確認 appsettings.json 與 SPEC-station2.md 4 料件規格。",
+        "組 02（書 B Ch 03）：供料光電 s0 需做 Debounce 防彈跳，避免氣壓震動誤觸發。",
+        "組 06（書 A Ch 06 vs 書 B Ch 06）：用 [GeneratedRegex] 解析封包，並優先檢查 EMS=1。",
+        "組 07 & 組 08：透過 IPneumaticActuator 呼叫 Y2 翻轉，並掛上 3 秒逾時保護。",
+        "組 09 & 組 11：Y3/Y4 嚴格互鎖由 xUnit 驗證，循環耗時同步推送至 OT/IT 監控看板。"
+      ];
+      document.getElementById("sim-book-tip").textContent = ems
+        ? "🚨 組 08（書 A Ch 08 Early Return & 書 B Ch 08 Fail-Safe）：EMS=1 最高優先權，立即切斷所有氣壓缸輸出！"
+        : tips[step];
+    }
+
+    /* =========================================================================
+       7. 區塊 4 渲染：全書 11 組機丙二實戰彩色程式碼對決實驗室
+       ========================================================================= */
+    let labIdx = 0;
+    let labMode = "single";
+
+    function renderLab() {
+      document.getElementById("lab-pills").innerHTML = GROUPS.map((g, i) => `
+        <button class="lab-pill ${i === labIdx && labMode === "single" ? "active" : ""}" onclick="switchLab(${i})">${g.short}</button>
+      `).join("");
+
+      const list = labMode === "all" ? GROUPS : [GROUPS[labIdx]];
+      document.getElementById("lab-container").innerHTML = list.map(g => {
+        const encA = encodeURIComponent(g.aCode);
+        const encB = encodeURIComponent(g.bCode);
+        return `
+          <div class="lab-card" id="lab-card-${g.id}">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--border-slate);">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="group-badge">組 ${g.id}</span>
+                <strong style="font-size:16px;">${g.title}（${g.aCh} vs ${g.bCh}）</strong>
+              </div>
+              <span class="pill" style="background:#eef2ff;color:#3730a3;">🏭 機丙二 C# (.NET 8) / FX3U</span>
+            </div>
+
+            <div class="lab-grid">
+              <div class="lab-col">
+                <div class="lab-quote a">
+                  <strong>📘 書 A：${g.aCh}</strong>
+                  <ul><li>${g.aQ1}</li><li>${g.aQ2}</li></ul>
+                </div>
+                <div class="code-win">
+                  <div class="code-top">
+                    <div class="code-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-fname">${g.aFile}</span></div>
+                    <button class="copy-btn" onclick="copyRawText(this, decodeURIComponent('${encA}'))">📋 複製</button>
+                  </div>
+                  <pre class="code-pre">${highlightCode(g.aCode)}</pre>
+                </div>
+              </div>
+
+              <div class="lab-col">
+                <div class="lab-quote b">
+                  <strong>🟣 書 B：${g.bCh}</strong>
+                  <ul><li>${g.bQ1}</li><li>${g.bQ2}</li></ul>
+                </div>
+                <div class="code-win">
+                  <div class="code-top">
+                    <div class="code-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-fname">${g.bFile}</span></div>
+                    <button class="copy-btn" onclick="copyRawText(this, decodeURIComponent('${encB}'))">📋 複製</button>
+                  </div>
+                  <pre class="code-pre">${highlightCode(g.bCode)}</pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-verdict">${g.verdict}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchLab(idx) {
+      labIdx = (idx + GROUPS.length) % GROUPS.length;
+      if (labMode === "all") setLabMode("single");
+      else renderLab();
+    }
+
+    function stepLab(delta) { switchLab(labIdx + delta); }
+
+    function setLabMode(mode) {
+      labMode = mode;
+      document.getElementById("lmode-single").classList.toggle("active", mode === "single");
+      document.getElementById("lmode-all").classList.toggle("active", mode === "all");
+      document.getElementById("lab-step-btns").classList.toggle("hidden", mode === "all");
+      renderLab();
+    }
+
+    function jumpToLab(idx) {
+      labIdx = idx;
+      setLabMode("single");
+      document.getElementById("sec-lab").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* =========================================================================
+       8. 區塊 5 渲染：5 題機丙二實戰流派決策測驗
+       ========================================================================= */
+    const QUIZ_DATA = [
+      {
+        q: "Q1（組 02）AI 很快寫出機丙二 4 料件分揀程式，但接上 FX3U 實機卻因 9600,7,E,1 與光電抖動一直誤判，你會怎麼做？",
+        optA: "A. 整理四元素結構化 Prompt，附上錯誤日誌請 AI 重新生成完整通訊類別。",
+        optB: "B. 立刻認定進入「後 30% 硬體難題」，停止追問 Prompt，由人類親手補齊 7E1 設定與 Debounce 防彈跳。",
+        exp: "解析：書 A 擅長用結構化 Prompt 與日誌加速除錯；書 B 則提醒在硬體邊界卡關時應果斷由人類接管，避免陷入修錯迴圈。"
+      },
+      {
+        q: "Q2（組 03 & 04）要開始開發機丙二 C# 上位機，你最優先建立的文件或動作是？",
+        optA: "A. 先開好 IPneumaticActuator 介面分頁，搭配清晰註解讓 Copilot 快速補全循環邏輯與 xUnit 測試。",
+        optB: "B. 先寫好 SPEC-station2.md（4 料件決策表）與 .cursorrules（鎖死 X0–X7 / Y0–Y7 互鎖），再分段交付 AI。",
+        exp: "解析：書 A 重視 IDE 上下文與 TDD 快速驗證；書 B 重視 Spec-First 與專案級脈絡契約，防止 AI 暴走。"
+      },
+      {
+        q: "Q3（組 06）AI 幫你用 .NET 8 [GeneratedRegex] 寫好了 PLC 封包解析器且單元測試全過，下一步你會？",
+        optA: "A. 補齊 4 種料件的參數化 [InlineData] 測試並接入 GitHub Actions CI 自動把關。",
+        optB: "B. 進行批判性 Code Review，檢查「封包殘缺但含 EMS=1 時是否仍能強制優先急停」。",
+        exp: "解析：書 A 用自動化測試管線守住回歸品質；書 B 用批判性審查抓出 AI 容易忽略的致命安全邊界。"
+      },
+      {
+        q: "Q4（組 09）團隊想讓 AI 代理透過 MCP 協助產線排除機丙二異常，你會怎麼設計權限？",
+        optA: "A. 確保工廠內網使用地端離線模型，並先在 FakeActuator 模擬環境跑完 4 階段乾跑測試。",
+        optB: "B. 嚴格權限分級：讀取 X0–X7 自動放行，凡強制寫入 Y0–Y4 驅動氣壓缸必經 Human-in-the-Loop 人工簽核。",
+        exp: "解析：書 A 強調資安離線環境與標準乾跑驗收；書 B 強調多代理系統的高風險人工確認閘門。"
+      },
+      {
+        q: "Q5（組 10 & 11）你認為機電整合工程師在 AI 時代最核心的競爭力是什麼？",
+        optA: "A. 精通人機 70/30 黃金分工，把樣板、Regex 與測試交給 AI，將開發產出放大數倍。",
+        optB: "B. 結合 OT 氣壓物理領域知識與 IT 系統架構思維，並維持團隊不依賴 AI 也能看懂時序的基本功。",
+        exp: "解析：兩者相輔相成！書 A 給你極致的日常開發效率，書 B 幫你築起長期不可取代的職涯護城河。"
+      }
+    ];
+
+    const quizAnswers = new Array(QUIZ_DATA.length).fill(null);
+
+    function renderQuiz() {
+      document.getElementById("quiz-list").innerHTML = QUIZ_DATA.map((item, i) => {
+        const ans = quizAnswers[i];
+        return `
+          <div class="quiz-card">
+            <div style="font-size:14.5px;font-weight:900;margin-bottom:6px;">${item.q}</div>
+            <button class="quiz-opt ${ans === "A" ? "picked-a" : ""}" onclick="pickQuiz(${i}, 'A')">${item.optA}</button>
+            <button class="quiz-opt ${ans === "B" ? "picked-b" : ""}" onclick="pickQuiz(${i}, 'B')">${item.optB}</button>
+            ${ans ? `<div class="quiz-exp">💡 ${item.exp}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const done = quizAnswers.filter(Boolean).length;
+      const diag = document.getElementById("quiz-diag");
+      if (done === QUIZ_DATA.length) {
+        const countA = quizAnswers.filter(x => x === "A").length;
+        const pctA = Math.round((countA / QUIZ_DATA.length) * 100);
+        const pctB = 100 - pctA;
+        let advice = "你具備極佳的「雙書平衡型」工程思維！能善用書 A 加速產出，也能在機丙二安全關鍵點切換書 B 護欄。";
+        if (pctA >= 80) advice = "你偏向「📘 書 A 效率工程派」！建議在實機連線與氣壓缸調校前，多導入書 B 的 70% 難題警覺與批判性審查。";
+        if (pctB >= 80) advice = "你偏向「🟣 書 B 安全護欄派」！你的工控防呆意識極強，建議搭配書 A 的 Copilot/Regex 外包技巧進一步拉高產出速度。";
+
+        diag.classList.remove("hidden");
+        diag.innerHTML = `
+          <div style="font-size:12px;font-weight:900;color:#facc15;">📊 5 題完成！你的機丙二 AI 開發流派診斷報告</div>
+          <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-top:8px;">
+            <span style="color:#93c5fd;">📘 書 A 效率工程派：${pctA}%</span>
+            <span style="color:#d8b4fe;">🟣 書 B 護欄架構派：${pctB}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-a" style="width:${pctA}%;"></div>
+            <div class="bar-b" style="width:${pctB}%;"></div>
+          </div>
+          <div style="font-size:13.5px;color:#e2e8f0;line-height:1.6;">🎯 <strong>專屬建議：</strong>${advice}</div>
+        `;
+      } else {
+        diag.classList.add("hidden");
+      }
+    }
+
+    function pickQuiz(idx, choice) {
+      quizAnswers[idx] = choice;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers.fill(null);
+      renderQuiz();
+    }
+
+    /* =========================================================================
+       9. 頁面初始化
+       ========================================================================= */
+    window.onload = function () {
+      renderBlock0();
+      renderBlock1();
+      renderBlock2();
+      updateSimView();
+      renderLab();
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>

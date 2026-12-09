@@ -254,6 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
         catClass = 'tag-category-vcs';
       } else if (lab.category.includes('專案')) {
         catClass = 'tag-category-project';
+      } else if (lab.category.includes('Book') || lab.category.includes('book')) {
+        catClass = 'tag-category-book';
       } else if (lab.category.includes('AI知識') || lab.category.includes('常識')) {
         catClass = 'tag-category-aiknowledge';
       } else if (lab.category.includes('其他')) {
@@ -423,6 +425,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (lab.category.includes('專案')) {
       catClass = 'tag-category-project';
       catIcon = 'fa-solid fa-industry';
+    } else if (lab.category.includes('Book') || lab.category.includes('book')) {
+      catClass = 'tag-category-book';
+      catIcon = 'fa-solid fa-book-open';
     } else if (lab.category.includes('AI知識') || lab.category.includes('常識')) {
       catClass = 'tag-category-aiknowledge';
       catIcon = 'fa-solid fa-brain';

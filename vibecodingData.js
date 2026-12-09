@@ -2727,5 +2727,203 @@ window.INITIAL_VIBE_DATA = [
         "description": "透過 WebView2 + Three.js 結合三菱 FX3U Serial Port 通訊，在無實體氣壓機台下完成 SFC 邏輯驗證。"
       }
     ]
+  },
+  {
+    "id": "vibe-book-ai-coding-workflow",
+    "labNumber": "37",
+    "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級",
+    "shortTitle": "AI 輔助程式開發：規劃到部署全流程",
+    "category": "Book",
+    "subCategory": "AI 協作專書精讀",
+    "date": "2026-12-10",
+    "summary": "專書精讀互動教學網頁！系統性拆解 AI 輔助程式開發從「需求探索、架構規劃、規格拆解、程式碼實作、自動化測試、重構審查到部署上線」的端到端（End-to-End）工程全流程。結合可點擊互動架構圖、多語言代碼範例（Python/YAML/C#/Bash）與實戰檢核表，幫助開發者跳脫盲目提示詞，建立高效、可維護且可上線的 AI 開發節奏。",
+    "flowTitle": "AI 輔助程式開發全週期工程升級流水線",
+    "resultTitle": "全流程互動式教學、架構圖與多語言代碼範例工作台",
+    "flowImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzBiMTUyMiAwJSwgIzBkMjIyOSAxMDAlKTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgU2Vnb2UgVUksIE5vdG8gU2FucyBUQywgc2Fucy1zZXJpZjsiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkQmFyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmNTllMGIiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI2IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAgNSBMIDAgOSB6IiBmaWxsPSIjZjU5ZTBiIi8+CiAgICA8L21hcmtlcj4KICAgIDxmaWx0ZXIgaWQ9ImNhcmRHbG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTSAzMCAwIEwgMCAwIDAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPC9wYXR0ZXJuPgogIDxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgogIDxyZWN0IHg9IjI1IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iMjgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dyYWRCYXIpIi8+CiAgPHRleHQgeD0iMzgiIHk9IjQyIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QUkg6LyU5Yqp56iL5byP6ZaL55m85YWo5rWB56iL6auY5pWI5Y2H57SaPC90ZXh0PgogIDx0ZXh0IHg9IjM4IiB5PSI2MCIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSIxMSI+6ZyA5rGC6KaP5YqDIC0mZ3Q7IOimj+agvOWlkee0hCAtJmd0OyDlr6bkvZznlJ/miJAgLSZndDsg5ris6Kmm6amX6K2JIC0mZ3Q7IENJL0NEIOmDqOe9suiIh+e2remBizwvdGV4dD4KICA8cmVjdCB4PSIyNSIgeT0iODAiIHdpZHRoPSI2NzAiIGhlaWdodD0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA4KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZjU5ZTBiIi8+CiAgICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjU2IiB5PSIxNDAiIGZpbGw9IiNmNTllMGIiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CSy0xPC90ZXh0PgogICAgPHJlY3QgeD0iMTAyIiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjEyMyIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UGxhbm5pbmc8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+6KaP5YqD6Kit6KiIPC90ZXh0PgogICAgPHRleHQgeD0iNDYiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPlBSRCDpnIDmsYLph5DmuIXoiIfmioDooZPpgbjlnos8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gMTUzIDE2MCBMIDE2NSAxNjAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIxNjgiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIxNjgiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2Y1OWUwYiIvPgogICAgPGNpcmNsZSBjeD0iMTkwIiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMTkwIiB5PSIxNDAiIGZpbGw9IiNmNTllMGIiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CSy0yPC90ZXh0PgogICAgPHJlY3QgeD0iMjM2IiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjI1NyIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U3BlYzwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4MCIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+6KaP5qC85ouG6KejPC90ZXh0PgogICAgPHRleHQgeD0iMTgwIiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7pgornlYzlpZHntIToiIfkuIrkuIvmlofnrqHnkIY8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gMjg3IDE2MCBMIDI5OSAxNjAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIzMDIiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIzMDIiIHk9IjExMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2Y1OWUwYiIvPgogICAgPGNpcmNsZSBjeD0iMzI0IiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMzI0IiB5PSIxNDAiIGZpbGw9IiNmNTllMGIiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CSy0zPC90ZXh0PgogICAgPHJlY3QgeD0iMzcwIiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjM5MSIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q29kaW5nPC90ZXh0PgogICAgPHRleHQgeD0iMzE0IiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj7ovJTliqnlr6bkvZw8L3RleHQ+CiAgICA8dGV4dCB4PSIzMTQiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPui/reS7o+eUoueivOiIh+WkmuaqlOmHjeanizwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA0MjEgMTYwIEwgNDMzIDE2MCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjQzNiIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjQzNiIgeT0iMTEwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZjU5ZTBiIi8+CiAgICA8Y2lyY2xlIGN4PSI0NTgiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI0NTgiIHk9IjE0MCIgZmlsbD0iI2Y1OWUwYiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJLLTQ8L3RleHQ+CiAgICA8cmVjdCB4PSI1MDQiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iNTI1IiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5RQS9SZXZpZXc8L3RleHQ+CiAgICA8dGV4dCB4PSI0NDgiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPua4rOippuWvqeafpTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0OCIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+5Zau5YWD5ris6Kmm6IiH5a6J5YWo5oCn5qqi5p+lPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDU1NSAxNjAgTCA1NjcgMTYwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iNTcwIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iNTcwIiB5PSIxMTAiIHdpZHRoPSIxMTYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNmNTllMGIiLz4KICAgIDxjaXJjbGUgY3g9IjU5MiIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjU5MiIgeT0iMTQwIiBmaWxsPSIjZjU5ZTBiIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QkstNTwvdGV4dD4KICAgIDxyZWN0IHg9IjYzOCIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSI2NTkiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRlcGxveTwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4MiIgeT0iMTY4IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+6YOo572y5LiK57eaPC90ZXh0PgogICAgPHRleHQgeD0iNTgyIiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7oh6rli5XljJbnmbzluIPoiIfnm6Pmjqflm57ppYs8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gNjI4IDIxOCBDIDYyOCAyNjUsIDkyIDI2NSwgOTIgMjE4IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSI1LDQiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHRleHQgeD0iMzYwIiB5PSIyNjAiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI1MDAiPuWwiOabuOaguOW/g+W/g+azle+8muaKiiBBSSDono3lhaXlrozmlbQgU0RMQyDlt6XnqIvnlJ/lkb3pgLHmnJ/vvIzlvp7llq7pu57llY/nrZTljYfntJrngrrnq6/liLDnq6/lt6XnqIvkuqTku5g8L3RleHQ+Cjwvc3ZnPg==",
+    "resultImage": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html",
+    "slideUrl": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html",
+    "objective": "1. 建立 AI 輔助開發的「端到端工程全貌」，理解規劃與部署在整體交付中的關鍵比重。\n2. 掌握提示詞上下文管理、規格拆解與跨檔案重構的系統化技巧。\n3. 學會將自動化測試、代碼審查與 CI/CD 部署與 AI 工作流無縫接軌。",
+    "tutorialSteps": [
+      {
+        "step": "步驟 1: 瀏覽互動全流程架構圖 — 定位各階段 AI 介入策略",
+        "description": "點擊架構圖節點，查看從需求規劃到上線維運中，人類工程師與 AI 各自扮演的最佳角色。"
+      },
+      {
+        "step": "步驟 2: 演練規格與提示詞結構化設計",
+        "description": "學習用清晰結構化規格與限制條件（Constraints）約束 AI 生成高品質、低技術債代碼。"
+      },
+      {
+        "step": "步驟 3: 整合測試驗證與 CI/CD 自動化部署檢查",
+        "description": "對照書中提供的多語言實戰範例，確保 AI 生成程式碼通過嚴格驗證才交付上線。"
+      }
+    ],
+    "promptTemplate": "你是一位精通現代 AI 輔助軟體工程生命週期（SDLC）的技術架構師。\n請依據《AI 輔助程式開發｜從規劃到部署全流程高效升級》的工程框架，協助我規劃以下新專案：\n【專案名稱/目標】：（請簡述專案需求）\n請依序產出：\n1. 【需求與技術邊界】：核心功能與明確排除項目。\n2. 【系統架構與模組拆分】：建議的目錄結構與資料流向。\n3. 【測試與驗收策略】：必須覆蓋的關鍵單元/整合測試項目。\n4. 【部署檢核清單】：上線前不可遺漏的環境變數、資安與效能設定。",
+    "codeSnippet": {
+      "language": "yaml",
+      "code": "# AI 輔助開發全週期檢核配置範例\nsdlc_pipeline:\n  stage_1_plan: ['需求訪談', '架構決策記錄 (ADR)']\n  stage_2_spec: ['介面契約定義', 'Given-When-Then 驗收條件']\n  stage_3_code: ['單一職責小步生成', '即時 Lint 與型別檢查']\n  stage_4_test: ['自動化單元測試覆蓋', '安全性漏洞掃描']\n  stage_5_deploy: ['GitHub Actions 自動發布', '線上健康檢查 (HTTP 200)']"
+    },
+    "references": [
+      {
+        "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級 (專屬互動教材)",
+        "url": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html",
+        "bgColor": "rgba(245, 158, 11, 0.15)",
+        "borderColor": "rgba(245, 158, 11, 0.6)",
+        "color": "#fbbf24",
+        "icon": "fa-solid fa-book-open",
+        "badge": "本單元專題"
+      },
+      {
+        "title": "從寫程式到 AI 協作開發 (Beyond Vibe Coding 全書 11 章) (單元 38)",
+        "url": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html"
+      },
+      {
+        "title": "AI 開發雙書深度對比教學 (單元 39)",
+        "url": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-rocket",
+        "scenario": "全端與工控軟體系統從零到上線交付",
+        "description": "建立標準化的 AI 輔助工作流，確保每位成員產出的代碼都符合專案架構與測試標準。"
+      },
+      {
+        "icon": "fa-solid fa-clipboard-check",
+        "scenario": "團隊導入 AI 輔助開發規範手冊",
+        "description": "以本書五大階段為藍本，制定企業或課程專題的工程檢核與品質把關規範。"
+      }
+    ]
+  },
+  {
+    "id": "vibe-book-beyond-vibe-coding",
+    "labNumber": "38",
+    "title": "從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰教學",
+    "shortTitle": "Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰",
+    "category": "Book",
+    "subCategory": "AI 協作專書精讀",
+    "date": "2026-12-10",
+    "summary": "深度導讀 O'Reilly 經典新作《Beyond Vibe Coding（從寫程式到 AI 協作開發）》全書 11 章核心精華，並直接結合機電整合丙級第二題 C# (.NET 8) × 三菱 FX3U PLC 實戰演練！包含可拖曳縮放的互動流程圖、Chart.js 數據對照圖表、以及 C# 狀態機與異常容錯實戰程式碼，帶你從「憑感覺寫程式」正式跨入「可控、可審計、高可靠度」的 AI 協作開發新境界。",
+    "flowTitle": "Beyond Vibe Coding 11 章節演進與 C# 機丙二工程實戰架構",
+    "resultTitle": "Beyond Vibe Coding 全書 11 章導讀、互動流程圖與 C# 機丙二工作台",
+    "flowImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzBiMTUyMiAwJSwgIzBkMjIyOSAxMDAlKTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgU2Vnb2UgVUksIE5vdG8gU2FucyBUQywgc2Fucy1zZXJpZjsiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkQmFyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI2IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAgNSBMIDAgOSB6IiBmaWxsPSIjNjM2NmYxIi8+CiAgICA8L21hcmtlcj4KICAgIDxmaWx0ZXIgaWQ9ImNhcmRHbG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTSAzMCAwIEwgMCAwIDAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPC9wYXR0ZXJuPgogIDxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgogIDxyZWN0IHg9IjI1IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iMjgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dyYWRCYXIpIi8+CiAgPHRleHQgeD0iMzgiIHk9IjQyIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QmV5b25kIFZpYmUgQ29kaW5nIOWFqOabuOaguOW/g+aetuanizwvdGV4dD4KICA8dGV4dCB4PSIzOCIgeT0iNjAiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iMTEiPuW/g+aZuui9ieiuiiAtJmd0OyDkuIrkuIvmlofoiIfmj5DnpLrlt6XnqIsgLSZndDsg5p625qeL6Ziy57ea6IiH5ris6KmmIC0mZ3Q7IEMjIOapn+S4meS6jCBQTEMg5a+m5oiw6JC95ZywPC90ZXh0PgogIDxyZWN0IHg9IjI1IiB5PSI4MCIgd2lkdGg9IjY3MCIgaGVpZ2h0PSIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDgpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIzMyIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjMzIiB5PSIxMTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiM2MzY2ZjEiLz4KICAgIDxjaXJjbGUgY3g9IjU1IiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiM2MzY2ZjEiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iNTUiIHk9IjE0MCIgZmlsbD0iIzYzNjZmMSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNIMS0zPC90ZXh0PgogICAgPHJlY3QgeD0iMTM1IiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjE1NiIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TWluZHNldDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1IiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj7otoXotoogVmliZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1IiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7lvp7nm7Lnm67oqabpjK/ovYnlkJHntZDmp4vljJbljZTkvZw8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gMTg2IDE2MCBMIDE5OCAxNjAiIHN0cm9rZT0iIzYzNjZmMSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzYzNjZmMSIvPgogICAgPGNpcmNsZSBjeD0iMjIzIiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiM2MzY2ZjEiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMjIzIiB5PSIxNDAiIGZpbGw9IiM2MzY2ZjEiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DSDQtNjwvdGV4dD4KICAgIDxyZWN0IHg9IjMwMyIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSIzMjQiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvbnRleHQ8L3RleHQ+CiAgICA8dGV4dCB4PSIyMTMiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPuS4iuS4i+aWh+W3peeoizwvdGV4dD4KICAgIDx0ZXh0IHg9IjIxMyIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+55+l6K2Y5bqr5bu65qeL6IiH57K+5rqW6KaP5qC857SE5p2fPC90ZXh0PgogIDwvZz4KICA8cGF0aCBkPSJNIDM1NCAxNjAgTCAzNjYgMTYwIiBzdHJva2U9IiM2MzY2ZjEiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxnIGZpbHRlcj0idXJsKCNjYXJkR2xvdykiPgogICAgPHJlY3QgeD0iMzY5IiB5PSIxMTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iMzY5IiB5PSIxMTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiM2MzY2ZjEiLz4KICAgIDxjaXJjbGUgY3g9IjM5MSIgY3k9IjEzNiIgcj0iMTIiIGZpbGw9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjE1KSIgc3Ryb2tlPSIjNjM2NmYxIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjM5MSIgeT0iMTQwIiBmaWxsPSIjNjM2NmYxIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0g3LTk8L3RleHQ+CiAgICA8cmVjdCB4PSI0NzEiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iNDkyIiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5RdWFsaXR5PC90ZXh0PgogICAgPHRleHQgeD0iMzgxIiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj7lk4Hos6rpmLLnt5o8L3RleHQ+CiAgICA8dGV4dCB4PSIzODEiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPua4rOippumYsuitt+e2suiIh+eoi+W8j+eivOWvqeafpTwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA1MjIgMTYwIEwgNTM0IDE2MCIgc3Ryb2tlPSIjNjM2NmYxIiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjUzNyIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjUzNyIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjNjM2NmYxIi8+CiAgICA8Y2lyY2xlIGN4PSI1NTkiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iIzYzNjZmMSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1NTkiIHk9IjE0MCIgZmlsbD0iIzYzNjZmMSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNIMTAtMTE8L3RleHQ+CiAgICA8cmVjdCB4PSI2MzkiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iNjYwIiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DIyBGWDNVPC90ZXh0PgogICAgPHRleHQgeD0iNTQ5IiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj7lt6Xmpa3lr6bmiLA8L3RleHQ+CiAgICA8dGV4dCB4PSI1NDkiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPuaVtOWQiCBDIyAuTkVUIDggw5c8L3RleHQ+CiAgICA8dGV4dCB4PSI1NDkiIHk9IjIwMCIgZmlsbD0iIzY0NzQ4YiIgZm9udC1zaXplPSI4LjUiPiBGWDNVIOaOp+WItjwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA2MTIgMjE4IEMgNjEyIDI2NSwgMTA4IDI2NSwgMTA4IDIxOCIgc3Ryb2tlPSIjNjM2NmYxIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0IiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjM2MCIgeT0iMjYwIiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNTAwIj5PJiN4Mjc7UmVpbGx5IOWwiOabuOeyvuiPryDDlyDmqZ/pm7vlr6bkvZzvvJrntZDlkIjpq5jpmo4gQUkg5Y2U5L2c5pa55rOV6KuW6IiH55yf5a+mIFBMQyDnoazpq5TmjqfliLblt6XnqIs8L3RleHQ+Cjwvc3ZnPg==",
+    "resultImage": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html",
+    "slideUrl": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html",
+    "objective": "1. 掌握《Beyond Vibe Coding》全書 11 章的核心架構與方法論，理解為何純靠直覺的 Vibe Coding 難以維持大型系統。\n2. 學會可拖曳調整與雙模式互動的系統流程圖，剖析 C# 狀態機在實機控制中的狀態流轉與異常處理。\n3. 能夠將書中的 AI 協作原則（小步迭代、契約測試、防呆防錯）直接套用於三菱 FX3U 與機丙二 C# 專案開發。",
+    "tutorialSteps": [
+      {
+        "step": "步驟 1: 導讀全書 11 章架構 — 從 Ch.1 到 Ch.11 的能力躍遷路線",
+        "description": "了解書中如何循序漸進剖析 AI 協作的陷阱與解法，建立系統性的高階工程思維。"
+      },
+      {
+        "step": "步驟 2: 操作互動流程圖 — 切換拖曳與文字選取模式觀察 C# 機丙二狀態機",
+        "description": "透過互動 SVG 檢視正常運作（Running）、故障（Fault）與完成（Done）狀態在真實控制中的轉換邏輯。"
+      },
+      {
+        "step": "步驟 3: 研讀 C# / Python 實戰程式碼與 Chart.js 成效分析",
+        "description": "比較導入結構化協作前後的除錯時間、測試通過率與代碼可維護性差異。"
+      }
+    ],
+    "promptTemplate": "你是一位深諳《Beyond Vibe Coding（從寫程式到 AI 協作開發）》全書精髓的資深 C# 工控架構師。\n請協助我把書中的核心原則套用到我的「C# (.NET 8) 控制三菱 FX3U PLC」專案中：\n1. 【上下文對齊】：我應該在專案根目錄建立哪些規格與通訊協定說明檔（如 AGENTS.md / Spec），好讓 AI 絕不寫錯 FX3U Checksum 與位元遮罩？\n2. 【狀態機隔離】：請幫我設計一個與 WinForms UI 完全解耦的機丙二自動循環狀態機類別，並列出 3 個關鍵故障保護狀態（如逾時、急停 EMS）。\n3. 【測試優先】：在不連接實體 PLC 的情況下，如何利用 Mock SerialPort 對這個狀態機進行完整的自動化測試？",
+    "codeSnippet": {
+      "language": "csharp",
+      "code": "// Beyond Vibe Coding 實戰：C# 機丙二狀態機安全保護與解耦範例\npublic enum StationState { Idle, Descending, VacuumOn, Lifting, Rotating, Fault }\n\npublic class StationController {\n    public StationState CurrentState { get; private set; } = StationState.Idle;\n    public void HandleEmergencyStop() {\n        CurrentState = StationState.Fault;\n        _plcClient.ForceAllOutputsOff(); // 立即切斷所有危險氣壓閥輸出\n    }\n}"
+    },
+    "references": [
+      {
+        "title": "從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰 (專屬互動頁)",
+        "url": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html",
+        "bgColor": "rgba(99, 102, 241, 0.15)",
+        "borderColor": "rgba(99, 102, 241, 0.6)",
+        "color": "#818cf8",
+        "icon": "fa-solid fa-book-bookmark",
+        "badge": "本單元專題"
+      },
+      {
+        "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級 (單元 37)",
+        "url": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html"
+      },
+      {
+        "title": "AI 開發雙書深度對比教學 (單元 39)",
+        "url": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-gears",
+        "scenario": "機電整合丙級檢定 C# 上位機架構升級",
+        "description": "運用書中的高可維護架構與狀態隔離原則，避免把所有 SerialPort 通訊邏輯擠在 Form1.cs 裡。"
+      },
+      {
+        "icon": "fa-solid fa-shield-halved",
+        "scenario": "高可靠度工業控制軟體驗證實踐",
+        "description": "以 Beyond Vibe Coding 倡導的契約與防呆思維，消除 AI 生成工控代碼的潛在競爭條件與異常風險。"
+      }
+    ]
+  },
+  {
+    "id": "vibe-book-dual-comparison",
+    "labNumber": "39",
+    "title": "AI 開發雙書深度對比教學：機丙二 C# (.NET 8) × FX3U PLC 實戰",
+    "shortTitle": "O'Reilly 雙書深度對比 × C# 機丙二實戰",
+    "category": "Book",
+    "subCategory": "AI 協作專書精讀",
+    "date": "2026-12-10",
+    "summary": "終極雙書對決！將《AI 輔助程式開發（書 A）》與《Beyond Vibe Coding（書 B）》兩大權威著作進行全方位深度對照：包含同異與章節精華摘要、4 階段垂直對應總圖、以及全書 11 組逐章實戰對照表，並同步落地至機丙二 C# (.NET 8) × 三菱 FX3U PLC 專案開發範例，幫助學員融合雙書優勢，打造最頂尖的 AI 軟硬整合開發實力！",
+    "flowTitle": "雙書核心思想同異比較與 4 階段整合實戰映射圖",
+    "resultTitle": "O'Reilly 雙書同異分析、11 組逐章對照與機丙二 C# 實戰工作台",
+    "flowImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzBiMTUyMiAwJSwgIzBkMjIyOSAxMDAlKTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgU2Vnb2UgVUksIE5vdG8gU2FucyBUQywgc2Fucy1zZXJpZjsiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkQmFyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlYzQ4OTkiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI2IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAgNSBMIDAgOSB6IiBmaWxsPSIjZWM0ODk5Ii8+CiAgICA8L21hcmtlcj4KICAgIDxmaWx0ZXIgaWQ9ImNhcmRHbG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTSAzMCAwIEwgMCAwIDAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPC9wYXR0ZXJuPgogIDxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgogIDxyZWN0IHg9IjI1IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iMjgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dyYWRCYXIpIi8+CiAgPHRleHQgeD0iMzgiIHk9IjQyIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QUkg6ZaL55m86ZuZ5pu45rex5bqm5bCN5q+U6IiH5pW05ZCI5a+m5oiwPC90ZXh0PgogIDx0ZXh0IHg9IjM4IiB5PSI2MCIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSIxMSI+5pu4IEEgKOa1geeoi+W3peWFt+aViOeOhykgw5cg5pu4IEIgKOW3peeoi+e0gOW+i+iIh+mYsue3mikgLSZndDsgMTEg57WE6YCQ56ug5LqS6KOcIC0mZ3Q7IOiQveWcsCBDIyAuTkVUIDggw5cgRlgzVSBQTEM8L3RleHQ+CiAgPHJlY3QgeD0iMjUiIHk9IjgwIiB3aWR0aD0iNjcwIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wOCkiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjMzIiB5PSIxMTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMxMzI3MzAiIHN0cm9rZT0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMjUpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHJlY3QgeD0iMzMiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2VjNDg5OSIvPgogICAgPGNpcmNsZSBjeD0iNTUiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iI2VjNDg5OSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1NSIgeT0iMTQwIiBmaWxsPSIjZWM0ODk5IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q01QLTA8L3RleHQ+CiAgICA8cmVjdCB4PSIxMzUiIHk9IjEyNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIvPgogICAgPHRleHQgeD0iMTU2IiB5PSIxMzgiIGZpbGw9IiMzOGJkZjgiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db21wYXJlPC90ZXh0PgogICAgPHRleHQgeD0iNDUiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPuWQjOeVsOWJluaekDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1IiB5PSIxODYiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iOS41Ij7lhbHorZjljp/liYfoiIfkupLoo5zlt67nlbDlsI3mr5Q8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gMTg2IDE2MCBMIDE5OCAxNjAiIHN0cm9rZT0iI2VjNDg5OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2VjNDg5OSIvPgogICAgPGNpcmNsZSBjeD0iMjIzIiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiNlYzQ4OTkiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMjIzIiB5PSIxNDAiIGZpbGw9IiNlYzQ4OTkiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DTVAtMTwvdGV4dD4KICAgIDxyZWN0IHg9IjMwMyIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSIzMjQiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJvYWRtYXA8L3RleHQ+CiAgICA8dGV4dCB4PSIyMTMiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPuWeguebtOe4veWcljwvdGV4dD4KICAgIDx0ZXh0IHg9IjIxMyIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+NCDpmo7mrrXnlJ/lkb3pgLHmnJ/pm5nmm7jmmKDlsIQ8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gMzU0IDE2MCBMIDM2NiAxNjAiIHN0cm9rZT0iI2VjNDg5OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI2NhcmRHbG93KSI+CiAgICA8cmVjdCB4PSIzNjkiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzEzMjczMCIgc3Ryb2tlPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4yNSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cmVjdCB4PSIzNjkiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2VjNDg5OSIvPgogICAgPGNpcmNsZSBjeD0iMzkxIiBjeT0iMTM2IiByPSIxMiIgZmlsbD0icmdiYSg1NiwgMTg5LCAyNDgsIDAuMTUpIiBzdHJva2U9IiNlYzQ4OTkiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMzkxIiB5PSIxNDAiIGZpbGw9IiNlYzQ4OTkiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DTVAtMjwvdGV4dD4KICAgIDxyZWN0IHg9IjQ3MSIgeT0iMTI2IiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgICA8dGV4dCB4PSI0OTIiIHk9IjEzOCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjExIENoYXB0ZXJzPC90ZXh0PgogICAgPHRleHQgeD0iMzgxIiB5PSIxNjgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj4xMSDntYTlsI3nhac8L3RleHQ+CiAgICA8dGV4dCB4PSIzODEiIHk9IjE4NiIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSI5LjUiPumAkOeroOaLhuino+WvpuS9nOetlueVpeiIh+aWueazlTwvdGV4dD4KICA8L2c+CiAgPHBhdGggZD0iTSA1MjIgMTYwIEwgNTM0IDE2MCIgc3Ryb2tlPSIjZWM0ODk5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8ZyBmaWx0ZXI9InVybCgjY2FyZEdsb3cpIj4KICAgIDxyZWN0IHg9IjUzNyIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMTMyNzMwIiBzdHJva2U9InJnYmEoNTYsIDE4OSwgMjQ4LCAwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxyZWN0IHg9IjUzNyIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZWM0ODk5Ii8+CiAgICA8Y2lyY2xlIGN4PSI1NTkiIGN5PSIxMzYiIHI9IjEyIiBmaWxsPSJyZ2JhKDU2LCAxODksIDI0OCwgMC4xNSkiIHN0cm9rZT0iI2VjNDg5OSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1NTkiIHk9IjE0MCIgZmlsbD0iI2VjNDg5OSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNNUC0zPC90ZXh0PgogICAgPHJlY3QgeD0iNjM5IiB5PSIxMjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiLz4KICAgIDx0ZXh0IHg9IjY2MCIgeT0iMTM4IiBmaWxsPSIjMzhiZGY4IiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TkVUIDggLyBQTEM8L3RleHQ+CiAgICA8dGV4dCB4PSI1NDkiIHk9IjE2OCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiPuapn+S4meS6jOWvpuaIsDwvdGV4dD4KICAgIDx0ZXh0IHg9IjU0OSIgeT0iMTg2IiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjkuNSI+QyMgLk5FVCA4IMOXIEZYPC90ZXh0PgogICAgPHRleHQgeD0iNTQ5IiB5PSIyMDAiIGZpbGw9IiM2NDc0OGIiIGZvbnQtc2l6ZT0iOC41Ij4zVSDpm5nmm7jokL3lnLA8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0gNjEyIDIxOCBDIDYxMiAyNjUsIDEwOCAyNjUsIDEwOCAyMTgiIHN0cm9rZT0iI2VjNDg5OSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzNjAiIHk9IjI2MCIgZmlsbD0iIzM4YmRmOCIgZm9udC1zaXplPSIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjUwMCI+6ZuZ5YqN5ZCI55Kn77ya5YW86aGn44CM5b6e6KaP5YqD5Yiw6YOo572y55qE6auY5pWI5rWB5rC057ea44CN6IiH44CM6LaF6LaK55u06Ka655qE5Zq06Ky55ZOB6LOq6Ziy57ea44CNPC90ZXh0Pgo8L3N2Zz4=",
+    "resultImage": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html",
+    "slideUrl": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html",
+    "objective": "1. 看清《AI 輔助程式開發（書 A）》與《Beyond Vibe Coding（書 B）》在切入角度與實踐重點上的同與異。\n2. 透過 4 階段垂直對應總圖與 11 組逐章對照，學會在不同專案情境靈活選用雙書方法論。\n3. 將雙書精髓整合應用於 C# (.NET 8) 與三菱 FX3U PLC 實戰專案，全面提升代碼品質與開發效率。",
+    "tutorialSteps": [
+      {
+        "step": "步驟 1: 檢視「0. 同異與章節摘要」— 快速掌握雙書共識與關鍵分歧",
+        "description": "比較兩本書在上下文管理、測試策略與重構節奏上的異同，形成互補視角。"
+      },
+      {
+        "step": "步驟 2: 追蹤「1. 垂直對應總圖」— 對齊 4 階段開發實戰路線",
+        "description": "從探索規劃、規格定義、核心開發到測試部署，完整對照兩位作者的實戰解法。"
+      },
+      {
+        "step": "步驟 3: 深入「2. 11 組逐章對照」與 C# (.NET 8) × FX3U 範例代碼",
+        "description": "點擊切換不同章節對比，直接查看對應的機丙二 C# 實作程式碼與防坑提示。"
+      }
+    ],
+    "promptTemplate": "請扮演融合《AI 輔助程式開發（書 A）》與《Beyond Vibe Coding（書 B）》兩本著作精華的技術總監。\n請針對我目前正在開發的機電/軟體專案，進行雙書視角綜合健檢：\n【目前專案階段/痛點】：（例如：已用 AI 寫出初步功能，但程式碼越來越亂且一改就壞）\n請分別給予：\n1. 【書 A 流程視角建議】：從端到端工作流與工具鏈自動化角度，下一步該補齊什麼流程？\n2. 【書 B 工程紀律建議】：從規格邊界、測試防護網與審查紀律角度，如何重構並鎖住目前代碼品質？\n3. 【綜合行動方案】：3 個今天就能立刻執行的改善步驟。",
+    "codeSnippet": {
+      "language": "csharp",
+      "code": "// 雙書融合實戰：.NET 8 DI 依賴注入 + 嚴謹封包校驗 (FX3U PLC)\npublic sealed class Fx3uProtocolParser {\n    public static bool TryVerifyChecksum(ReadOnlySpan<byte> frame) {\n        // 書 A: 清晰簡潔的現代 .NET 8 Span 高效寫法\n        // 書 B: 嚴格邊界防呆，拒絕任何不完整或錯碼封包進入核心邏輯\n        if (frame.Length < 4) return false;\n        return ComputeLrc(frame[..^2]) == ParseHexByte(frame[^2..]);\n    }\n}"
+    },
+    "references": [
+      {
+        "title": "AI 開發雙書深度對比教學：機丙二 C# (.NET 8) × FX3U PLC 實戰 (專屬互動頁)",
+        "url": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html",
+        "bgColor": "rgba(236, 72, 153, 0.15)",
+        "borderColor": "rgba(236, 72, 153, 0.6)",
+        "color": "#f472b6",
+        "icon": "fa-solid fa-code-compare",
+        "badge": "本單元專題"
+      },
+      {
+        "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級 (單元 37)",
+        "url": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html"
+      },
+      {
+        "title": "從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 (單元 38)",
+        "url": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html"
+      }
+    ],
+    "applications": [
+      {
+        "icon": "fa-solid fa-layer-group",
+        "scenario": "C# (.NET 8) 現代化架構重構與升級",
+        "description": "融合雙書對現代語法與嚴謹測試的要求，打造高效且零技術債的工業級 .NET 8 上位機應用。"
+      },
+      {
+        "icon": "fa-solid fa-compass",
+        "scenario": "建立個人或團隊的 AI 開發最佳實踐體系",
+        "description": "從雙書對比中取長補短，形成最適合機電整合與自動化領域的專屬 AI 協作規範。"
+      }
+    ]
   }
 ];

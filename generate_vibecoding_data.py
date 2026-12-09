@@ -3375,6 +3375,245 @@ unit_antigravity_blender_csharp_twin = {
     ]
 }
 
+
+# Book 分類單元 1：AI 輔助程式開發｜從規劃到部署全流程高效升級
+unit_book_ai_coding_workflow = {
+    "id": "vibe-book-ai-coding-workflow",
+    "labNumber": "36",
+    "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級",
+    "shortTitle": "AI 輔助程式開發：規劃到部署全流程",
+    "category": "Book",
+    "subCategory": "AI 協作專書精讀",
+    "date": "2026-12-10",
+    "summary": "專書精讀互動教學網頁！系統性拆解 AI 輔助程式開發從「需求探索、架構規劃、規格拆解、程式碼實作、自動化測試、重構審查到部署上線」的端到端（End-to-End）工程全流程。結合可點擊互動架構圖、多語言代碼範例（Python/YAML/C#/Bash）與實戰檢核表，幫助開發者跳脫盲目提示詞，建立高效、可維護且可上線的 AI 開發節奏。",
+    "flowTitle": "AI 輔助程式開發全週期工程升級流水線",
+    "resultTitle": "全流程互動式教學、架構圖與多語言代碼範例工作台",
+    "flowImage": make_svg_diagram(
+        "AI 輔助程式開發全流程高效升級",
+        "需求規劃 -> 規格契約 -> 實作生成 -> 測試驗證 -> CI/CD 部署與維運",
+        [
+            {"num": "BK-1", "title": "規劃設計", "sub": "PRD 需求釐清與技術選型", "tag": "Planning"},
+            {"num": "BK-2", "title": "規格拆解", "sub": "邊界契約與上下文管理", "tag": "Spec"},
+            {"num": "BK-3", "title": "輔助實作", "sub": "迭代產碼與多檔重構", "tag": "Coding"},
+            {"num": "BK-4", "title": "測試審查", "sub": "單元測試與安全性檢查", "tag": "QA/Review"},
+            {"num": "BK-5", "title": "部署上線", "sub": "自動化發布與監控回饋", "tag": "Deploy"}
+        ],
+        loop_label="專書核心心法：把 AI 融入完整 SDLC 工程生命週期，從單點問答升級為端到端工程交付",
+        accent="#f59e0b"
+    ),
+    "resultImage": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html",
+    "slideUrl": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html",
+    "objective": "1. 建立 AI 輔助開發的「端到端工程全貌」，理解規劃與部署在整體交付中的關鍵比重。\n2. 掌握提示詞上下文管理、規格拆解與跨檔案重構的系統化技巧。\n3. 學會將自動化測試、代碼審查與 CI/CD 部署與 AI 工作流無縫接軌。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 瀏覽互動全流程架構圖 — 定位各階段 AI 介入策略",
+            "description": "點擊架構圖節點，查看從需求規劃到上線維運中，人類工程師與 AI 各自扮演的最佳角色。"
+        },
+        {
+            "step": "步驟 2: 演練規格與提示詞結構化設計",
+            "description": "學習用清晰結構化規格與限制條件（Constraints）約束 AI 生成高品質、低技術債代碼。"
+        },
+        {
+            "step": "步驟 3: 整合測試驗證與 CI/CD 自動化部署檢查",
+            "description": "對照書中提供的多語言實戰範例，確保 AI 生成程式碼通過嚴格驗證才交付上線。"
+        }
+    ],
+    "promptTemplate": "你是一位精通現代 AI 輔助軟體工程生命週期（SDLC）的技術架構師。\n請依據《AI 輔助程式開發｜從規劃到部署全流程高效升級》的工程框架，協助我規劃以下新專案：\n【專案名稱/目標】：（請簡述專案需求）\n請依序產出：\n1. 【需求與技術邊界】：核心功能與明確排除項目。\n2. 【系統架構與模組拆分】：建議的目錄結構與資料流向。\n3. 【測試與驗收策略】：必須覆蓋的關鍵單元/整合測試項目。\n4. 【部署檢核清單】：上線前不可遺漏的環境變數、資安與效能設定。",
+    "codeSnippet": {
+        "language": "yaml",
+        "code": "# AI 輔助開發全週期檢核配置範例\nsdlc_pipeline:\n  stage_1_plan: ['需求訪談', '架構決策記錄 (ADR)']\n  stage_2_spec: ['介面契約定義', 'Given-When-Then 驗收條件']\n  stage_3_code: ['單一職責小步生成', '即時 Lint 與型別檢查']\n  stage_4_test: ['自動化單元測試覆蓋', '安全性漏洞掃描']\n  stage_5_deploy: ['GitHub Actions 自動發布', '線上健康檢查 (HTTP 200)']"
+    },
+    "references": [
+        {
+            "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級 (專屬互動教材)",
+            "url": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html",
+            "bgColor": "rgba(245, 158, 11, 0.15)",
+            "borderColor": "rgba(245, 158, 11, 0.6)",
+            "color": "#fbbf24",
+            "icon": "fa-solid fa-book-open",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "從寫程式到 AI 協作開發 (Beyond Vibe Coding 全書 11 章) (單元 38)",
+            "url": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html"
+        },
+        {
+            "title": "AI 開發雙書深度對比教學 (單元 39)",
+            "url": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-rocket",
+            "scenario": "全端與工控軟體系統從零到上線交付",
+            "description": "建立標準化的 AI 輔助工作流，確保每位成員產出的代碼都符合專案架構與測試標準。"
+        },
+        {
+            "icon": "fa-solid fa-clipboard-check",
+            "scenario": "團隊導入 AI 輔助開發規範手冊",
+            "description": "以本書五大階段為藍本，制定企業或課程專題的工程檢核與品質把關規範。"
+        }
+    ]
+}
+
+# Book 分類單元 2：從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰教學網頁
+unit_book_beyond_vibe_coding = {
+    "id": "vibe-book-beyond-vibe-coding",
+    "labNumber": "37",
+    "title": "從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰教學",
+    "shortTitle": "Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰",
+    "category": "Book",
+    "subCategory": "AI 協作專書精讀",
+    "date": "2026-12-10",
+    "summary": "深度導讀 O'Reilly 經典新作《Beyond Vibe Coding（從寫程式到 AI 協作開發）》全書 11 章核心精華，並直接結合機電整合丙級第二題 C# (.NET 8) × 三菱 FX3U PLC 實戰演練！包含可拖曳縮放的互動流程圖、Chart.js 數據對照圖表、以及 C# 狀態機與異常容錯實戰程式碼，帶你從「憑感覺寫程式」正式跨入「可控、可審計、高可靠度」的 AI 協作開發新境界。",
+    "flowTitle": "Beyond Vibe Coding 11 章節演進與 C# 機丙二工程實戰架構",
+    "resultTitle": "Beyond Vibe Coding 全書 11 章導讀、互動流程圖與 C# 機丙二工作台",
+    "flowImage": make_svg_diagram(
+        "Beyond Vibe Coding 全書核心架構",
+        "心智轉變 -> 上下文與提示工程 -> 架構防線與測試 -> C# 機丙二 PLC 實戰落地",
+        [
+            {"num": "CH1-3", "title": "超越 Vibe", "sub": "從盲目試錯轉向結構化協作", "tag": "Mindset"},
+            {"num": "CH4-6", "title": "上下文工程", "sub": "知識庫建構與精準規格約束", "tag": "Context"},
+            {"num": "CH7-9", "title": "品質防線", "sub": "測試防護網與程式碼審查", "tag": "Quality"},
+            {"num": "CH10-11", "title": "工業實戰", "sub": "整合 C# .NET 8 × FX3U 控制", "tag": "C# FX3U"}
+        ],
+        loop_label="O'Reilly 專書精華 × 機電實作：結合高階 AI 協作方法論與真實 PLC 硬體控制工程",
+        accent="#6366f1"
+    ),
+    "resultImage": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html",
+    "slideUrl": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html",
+    "objective": "1. 掌握《Beyond Vibe Coding》全書 11 章的核心架構與方法論，理解為何純靠直覺的 Vibe Coding 難以維持大型系統。\n2. 學會可拖曳調整與雙模式互動的系統流程圖，剖析 C# 狀態機在實機控制中的狀態流轉與異常處理。\n3. 能夠將書中的 AI 協作原則（小步迭代、契約測試、防呆防錯）直接套用於三菱 FX3U 與機丙二 C# 專案開發。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 導讀全書 11 章架構 — 從 Ch.1 到 Ch.11 的能力躍遷路線",
+            "description": "了解書中如何循序漸進剖析 AI 協作的陷阱與解法，建立系統性的高階工程思維。"
+        },
+        {
+            "step": "步驟 2: 操作互動流程圖 — 切換拖曳與文字選取模式觀察 C# 機丙二狀態機",
+            "description": "透過互動 SVG 檢視正常運作（Running）、故障（Fault）與完成（Done）狀態在真實控制中的轉換邏輯。"
+        },
+        {
+            "step": "步驟 3: 研讀 C# / Python 實戰程式碼與 Chart.js 成效分析",
+            "description": "比較導入結構化協作前後的除錯時間、測試通過率與代碼可維護性差異。"
+        }
+    ],
+    "promptTemplate": "你是一位深諳《Beyond Vibe Coding（從寫程式到 AI 協作開發）》全書精髓的資深 C# 工控架構師。\n請協助我把書中的核心原則套用到我的「C# (.NET 8) 控制三菱 FX3U PLC」專案中：\n1. 【上下文對齊】：我應該在專案根目錄建立哪些規格與通訊協定說明檔（如 AGENTS.md / Spec），好讓 AI 絕不寫錯 FX3U Checksum 與位元遮罩？\n2. 【狀態機隔離】：請幫我設計一個與 WinForms UI 完全解耦的機丙二自動循環狀態機類別，並列出 3 個關鍵故障保護狀態（如逾時、急停 EMS）。\n3. 【測試優先】：在不連接實體 PLC 的情況下，如何利用 Mock SerialPort 對這個狀態機進行完整的自動化測試？",
+    "codeSnippet": {
+        "language": "csharp",
+        "code": "// Beyond Vibe Coding 實戰：C# 機丙二狀態機安全保護與解耦範例\npublic enum StationState { Idle, Descending, VacuumOn, Lifting, Rotating, Fault }\n\npublic class StationController {\n    public StationState CurrentState { get; private set; } = StationState.Idle;\n    public void HandleEmergencyStop() {\n        CurrentState = StationState.Fault;\n        _plcClient.ForceAllOutputsOff(); // 立即切斷所有危險氣壓閥輸出\n    }\n}"
+    },
+    "references": [
+        {
+            "title": "從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 × C# 機丙二實戰 (專屬互動頁)",
+            "url": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html",
+            "bgColor": "rgba(99, 102, 241, 0.15)",
+            "borderColor": "rgba(99, 102, 241, 0.6)",
+            "color": "#818cf8",
+            "icon": "fa-solid fa-book-bookmark",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級 (單元 37)",
+            "url": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html"
+        },
+        {
+            "title": "AI 開發雙書深度對比教學 (單元 39)",
+            "url": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-gears",
+            "scenario": "機電整合丙級檢定 C# 上位機架構升級",
+            "description": "運用書中的高可維護架構與狀態隔離原則，避免把所有 SerialPort 通訊邏輯擠在 Form1.cs 裡。"
+        },
+        {
+            "icon": "fa-solid fa-shield-halved",
+            "scenario": "高可靠度工業控制軟體驗證實踐",
+            "description": "以 Beyond Vibe Coding 倡導的契約與防呆思維，消除 AI 生成工控代碼的潛在競爭條件與異常風險。"
+        }
+    ]
+}
+
+# Book 分類單元 3：AI 開發雙書深度對比教學：機丙二 C# (.NET 8) × FX3U PLC 實戰
+unit_book_dual_comparison = {
+    "id": "vibe-book-dual-comparison",
+    "labNumber": "38",
+    "title": "AI 開發雙書深度對比教學：機丙二 C# (.NET 8) × FX3U PLC 實戰",
+    "shortTitle": "O'Reilly 雙書深度對比 × C# 機丙二實戰",
+    "category": "Book",
+    "subCategory": "AI 協作專書精讀",
+    "date": "2026-12-10",
+    "summary": "終極雙書對決！將《AI 輔助程式開發（書 A）》與《Beyond Vibe Coding（書 B）》兩大權威著作進行全方位深度對照：包含同異與章節精華摘要、4 階段垂直對應總圖、以及全書 11 組逐章實戰對照表，並同步落地至機丙二 C# (.NET 8) × 三菱 FX3U PLC 專案開發範例，幫助學員融合雙書優勢，打造最頂尖的 AI 軟硬整合開發實力！",
+    "flowTitle": "雙書核心思想同異比較與 4 階段整合實戰映射圖",
+    "resultTitle": "O'Reilly 雙書同異分析、11 組逐章對照與機丙二 C# 實戰工作台",
+    "flowImage": make_svg_diagram(
+        "AI 開發雙書深度對比與整合實戰",
+        "書 A (流程工具效率) × 書 B (工程紀律與防線) -> 11 組逐章互補 -> 落地 C# .NET 8 × FX3U PLC",
+        [
+            {"num": "CMP-0", "title": "同異剖析", "sub": "共識原則與互補差異對比", "tag": "Compare"},
+            {"num": "CMP-1", "title": "垂直總圖", "sub": "4 階段生命週期雙書映射", "tag": "Roadmap"},
+            {"num": "CMP-2", "title": "11 組對照", "sub": "逐章拆解實作策略與方法", "tag": "11 Chapters"},
+            {"num": "CMP-3", "title": "機丙二實戰", "sub": "C# .NET 8 × FX3U 雙書落地", "tag": "NET 8 / PLC"}
+        ],
+        loop_label="雙劍合璧：兼顧「從規劃到部署的高效流水線」與「超越直覺的嚴謹品質防線」",
+        accent="#ec4899"
+    ),
+    "resultImage": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html",
+    "slideUrl": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html",
+    "objective": "1. 看清《AI 輔助程式開發（書 A）》與《Beyond Vibe Coding（書 B）》在切入角度與實踐重點上的同與異。\n2. 透過 4 階段垂直對應總圖與 11 組逐章對照，學會在不同專案情境靈活選用雙書方法論。\n3. 將雙書精髓整合應用於 C# (.NET 8) 與三菱 FX3U PLC 實戰專案，全面提升代碼品質與開發效率。",
+    "tutorialSteps": [
+        {
+            "step": "步驟 1: 檢視「0. 同異與章節摘要」— 快速掌握雙書共識與關鍵分歧",
+            "description": "比較兩本書在上下文管理、測試策略與重構節奏上的異同，形成互補視角。"
+        },
+        {
+            "step": "步驟 2: 追蹤「1. 垂直對應總圖」— 對齊 4 階段開發實戰路線",
+            "description": "從探索規劃、規格定義、核心開發到測試部署，完整對照兩位作者的實戰解法。"
+        },
+        {
+            "step": "步驟 3: 深入「2. 11 組逐章對照」與 C# (.NET 8) × FX3U 範例代碼",
+            "description": "點擊切換不同章節對比，直接查看對應的機丙二 C# 實作程式碼與防坑提示。"
+        }
+    ],
+    "promptTemplate": "請扮演融合《AI 輔助程式開發（書 A）》與《Beyond Vibe Coding（書 B）》兩本著作精華的技術總監。\n請針對我目前正在開發的機電/軟體專案，進行雙書視角綜合健檢：\n【目前專案階段/痛點】：（例如：已用 AI 寫出初步功能，但程式碼越來越亂且一改就壞）\n請分別給予：\n1. 【書 A 流程視角建議】：從端到端工作流與工具鏈自動化角度，下一步該補齊什麼流程？\n2. 【書 B 工程紀律建議】：從規格邊界、測試防護網與審查紀律角度，如何重構並鎖住目前代碼品質？\n3. 【綜合行動方案】：3 個今天就能立刻執行的改善步驟。",
+    "codeSnippet": {
+        "language": "csharp",
+        "code": "// 雙書融合實戰：.NET 8 DI 依賴注入 + 嚴謹封包校驗 (FX3U PLC)\npublic sealed class Fx3uProtocolParser {\n    public static bool TryVerifyChecksum(ReadOnlySpan<byte> frame) {\n        // 書 A: 清晰簡潔的現代 .NET 8 Span 高效寫法\n        // 書 B: 嚴格邊界防呆，拒絕任何不完整或錯碼封包進入核心邏輯\n        if (frame.Length < 4) return false;\n        return ComputeLrc(frame[..^2]) == ParseHexByte(frame[^2..]);\n    }\n}"
+    },
+    "references": [
+        {
+            "title": "AI 開發雙書深度對比教學：機丙二 C# (.NET 8) × FX3U PLC 實戰 (專屬互動頁)",
+            "url": "Vibe Coding/07.Book/AI 開發雙書深度對比教學.html",
+            "bgColor": "rgba(236, 72, 153, 0.15)",
+            "borderColor": "rgba(236, 72, 153, 0.6)",
+            "color": "#f472b6",
+            "icon": "fa-solid fa-code-compare",
+            "badge": "本單元專題"
+        },
+        {
+            "title": "AI 輔助程式開發｜從規劃到部署全流程高效升級 (單元 37)",
+            "url": "Vibe Coding/07.Book/AI 輔助程式開發｜從規劃到部署全流程高效升級.html"
+        },
+        {
+            "title": "從寫程式到 AI 協作開發｜Beyond Vibe Coding 全書 11 章 (單元 38)",
+            "url": "Vibe Coding/07.Book/從寫程式到 AI 協作開發.html"
+        }
+    ],
+    "applications": [
+        {
+            "icon": "fa-solid fa-layer-group",
+            "scenario": "C# (.NET 8) 現代化架構重構與升級",
+            "description": "融合雙書對現代語法與嚴謹測試的要求，打造高效且零技術債的工業級 .NET 8 上位機應用。"
+        },
+        {
+            "icon": "fa-solid fa-compass",
+            "scenario": "建立個人或團隊的 AI 開發最佳實踐體系",
+            "description": "從雙書對比中取長補短，形成最適合機電整合與自動化領域的專屬 AI 協作規範。"
+        }
+    ]
+}
+
 vibe_labs = [
     unit_01_captain_dev,
     unit_01_grill_me,
@@ -3411,7 +3650,10 @@ vibe_labs = [
     unit_3d_twin_webview2,
     unit_plc_3d_controller,
     unit_mechatronics_freecad_twin,
-    unit_antigravity_blender_csharp_twin
+    unit_antigravity_blender_csharp_twin,
+    unit_book_ai_coding_workflow,
+    unit_book_beyond_vibe_coding,
+    unit_book_dual_comparison
 ]
 
 # 自動依序重新編號所有單元 labNumber，確保 01, 02, 03 ... 完全連續且零填充
