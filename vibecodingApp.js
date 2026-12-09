@@ -235,16 +235,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let lastSubCategory = null;
+    let currentSubcatBox = null;
     items.forEach(lab => {
-      // 若該單元有指定子分類 (如「逆向工程」或「AI Coding 新時代的團隊開發」)，且與上一項目不同時渲染分組小標題 (類似 AI 工具的 ● 分組標題風格)
-      if (lab.subCategory && lab.subCategory !== lastSubCategory) {
-        const groupTitle = document.createElement('div');
-        groupTitle.className = 'sidebar-group-title';
-        groupTitle.textContent = lab.subCategory;
-        vibeListEl.appendChild(groupTitle);
-        lastSubCategory = lab.subCategory;
-      } else if (!lab.subCategory) {
+      // 若該單元有指定子分類，將連續同子分類的項目包在同一個群組容器框中 (例如 07 與 08)
+      let targetContainer = vibeListEl;
+      if (lab.subCategory) {
+        if (lab.subCategory !== lastSubCategory) {
+          currentSubcatBox = document.createElement('div');
+          currentSubcatBox.className = 'sidebar-subcat-box';
+
+          const groupTitle = document.createElement('div');
+          groupTitle.className = 'sidebar-group-title';
+          groupTitle.textContent = lab.subCategory;
+          currentSubcatBox.appendChild(groupTitle);
+
+          vibeListEl.appendChild(currentSubcatBox);
+          lastSubCategory = lab.subCategory;
+        }
+        targetContainer = currentSubcatBox;
+      } else {
         lastSubCategory = null;
+        currentSubcatBox = null;
       }
 
       let catClass = 'tag-category-eng';
@@ -326,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         groupWrapper.appendChild(headerEl);
         groupWrapper.appendChild(childrenContainer);
-        vibeListEl.appendChild(groupWrapper);
+        targetContainer.appendChild(groupWrapper);
       } else {
         // 普通單元項目
         const item = document.createElement('a');
@@ -338,7 +349,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="lab-title-text">${escapeHtml(lab.title)}</div>
             <div class="lab-meta-text">
               <span class="tag ${catClass}" style="padding: 1px 6px; font-size: 0.68rem; border-radius: 4px; display: inline-block;">${escapeHtml(lab.category)}</span>
-              ${lab.subCategory ? `<span class="tag" style="padding: 1px 6px; font-size: 0.68rem; border-radius: 4px; display: inline-block; background: rgba(6,182,212,0.18); color: #22d3ee; border: 1px solid rgba(6,182,212,0.4);"><i class="fa-solid fa-code-compare" style="margin-right:2px;"></i>${escapeHtml(lab.subCategory)}</span>` : ''}
               • ${escapeHtml(lab.date)}
             </div>
           </div>
@@ -352,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
 
-        vibeListEl.appendChild(item);
+        targetContainer.appendChild(item);
       }
     });
   }
