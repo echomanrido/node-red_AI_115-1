@@ -411,7 +411,7 @@ unit_03_evolution = {
         },
         {
             "title": "Anthropic AI-Native SDLC 全週期實戰手冊",
-            "url": "Vibe Coding/01.軟體工程/Claude_The AI-Native SDLC playbook/Claude_The_AI-Native_SDLC_playbook_Slides.html"
+            "url": "https://echomanrido.github.io/Claude_The-AI-Native-SDLC-playbook/mechatronics_digital_twin.html"
         }
     ],
     "applications": [
@@ -607,8 +607,8 @@ unit_06_claude = {
         loop_label="生產事故或新需求自動觸發新一輪 intent.md，形成永續自我優化飛輪",
         accent="#f59e0b"
     ),
-    "resultImage": "Vibe Coding/01.軟體工程/Claude_The AI-Native SDLC playbook/Claude_The_AI-Native_SDLC_playbook_Slides.html",
-    "slideUrl": "Vibe Coding/01.軟體工程/Claude_The AI-Native SDLC playbook/Claude_The_AI-Native_SDLC_playbook_Slides.html",
+    "resultImage": "https://echomanrido.github.io/Claude_The-AI-Native-SDLC-playbook/mechatronics_digital_twin.html",
+    "slideUrl": "https://echomanrido.github.io/Claude_The-AI-Native-SDLC-playbook/mechatronics_digital_twin.html",
     "objective": "1. 徹底掌握 AI-Native SDLC 的六大閉環階段與核心工件串接鏈條。\n2. 熟悉 intent.md、spec.md、plan.md 的標準撰寫規範與版本控管。\n3. 理解 Human in the loop 的把關哲學：人類專注於把關門禁 (Gates)，而非從零打字。",
     "tutorialSteps": [
         {
@@ -640,7 +640,7 @@ unit_06_claude = {
     "references": [
         {
             "title": "Claude The AI-Native SDLC Playbook (220+ 頁互動簡報系統)",
-            "url": "Vibe Coding/01.軟體工程/Claude_The AI-Native SDLC playbook/Claude_The_AI-Native_SDLC_playbook_Slides.html"
+            "url": "https://echomanrido.github.io/Claude_The-AI-Native-SDLC-playbook/mechatronics_digital_twin.html"
         },
         {
             "title": "Anthropic 官方 Blog 原文參考",
@@ -686,8 +686,8 @@ google_children = [
             loop_label="Agent 自治執行直到滿足規格定義之收斂條件",
             accent="#3b82f6"
         ),
-        "resultImage": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_01_The New SDLC With Vibe Coding/slides.html",
-        "slideUrl": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_01_The New SDLC With Vibe Coding/slides.html",
+        "resultImage": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_01_The New SDLC With Vibe Coding/slides.html",
+        "slideUrl": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_01_The New SDLC With Vibe Coding/slides.html",
         "objective": "1. 掌握 Autonomous Agent 的四大基本支柱：感知 (Perception)、推理 (Reasoning)、行動 (Action)、記憶 (Memory)。\n2. 理解單次 LLM 呼叫與 Multi-Step Agentic Workflow 的質變差別。\n3. 學會使用 Spec 鎖定 Agent 的行為邊界，避免發散與幻覺。",
         "tutorialSteps": [
             {
@@ -711,11 +711,11 @@ google_children = [
         "references": [
             {
                 "title": "Google Day 1 投影片簡報 (Slides)",
-                "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_01_The New SDLC With Vibe Coding/slides.html"
+                "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_01_The New SDLC With Vibe Coding/slides.html"
             },
             {
                 "title": "Google 5-Day 課程總目錄",
-                "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/index.html"
+                "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/index.html"
             }
         ],
         "applications": [
@@ -749,8 +749,8 @@ google_children = [
             loop_label="工具執行異常自動進行參數自愈重試 (Self-Correction)",
             accent="#0284c7"
         ),
-        "resultImage": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_02_Agent Tools & Interoperability/index.html",
-        "slideUrl": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_02_Agent Tools & Interoperability/index.html",
+        "resultImage": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_02_Agent Tools & Interoperability/index.html",
+        "slideUrl": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_02_Agent Tools & Interoperability/index.html",
         "objective": "1. 掌握 JSON Schema 宣告 Function Calling 規範的方法與標準實踐。\n2. 理解 Agent 如何調用工控設備 Modbus/TCP 協定與資料庫。\n3. 實作工具執行異常時的錯誤捕獲與自動修復機制。",
         "tutorialSteps": [
             {
@@ -774,7 +774,7 @@ google_children = [
         "references": [
             {
                 "title": "Google Day 2 投影片簡報 (Slides)",
-                "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_02_Agent Tools & Interoperability/index.html"
+                "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_02_Agent Tools & Interoperability/index.html"
             }
         ],
         "applications": [
@@ -808,8 +808,8 @@ google_children = [
             loop_label="支援 Multi-Skill 組合串聯，完成端到端複雜工程流水線",
             accent="#8b5cf6"
         ),
-        "resultImage": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_03_Agent Skills/Agent_Skills_Day_3.html",
-        "slideUrl": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_03_Agent Skills/Agent_Skills_Day_3.html",
+        "resultImage": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_03_Agent Skills/Agent_Skills_Day_3.html",
+        "slideUrl": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_03_Agent Skills/Agent_Skills_Day_3.html",
         "objective": "1. 深入掌握 SKILL.md 的設計哲學與漸進式揭露 (Progressive Disclosure) 原理。\n2. 學會為 Node-RED 專案打造專屬的工控代碼生成與除錯 Skill。\n3. 理解多 Agent 協同架構中的 Skill 路由機制與衝突解鎖。",
         "tutorialSteps": [
             {
@@ -833,7 +833,7 @@ google_children = [
         "references": [
             {
                 "title": "Google Day 3 投影片簡報 (Slides)",
-                "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_03_Agent Skills/Agent_Skills_Day_3.html"
+                "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_03_Agent Skills/Agent_Skills_Day_3.html"
             }
         ],
         "applications": [
@@ -867,8 +867,8 @@ google_children = [
             loop_label="持續監控評估數據，評分低於門檻時觸發警報並阻斷上線",
             accent="#ef4444"
         ),
-        "resultImage": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html",
-        "slideUrl": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html",
+        "resultImage": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html",
+        "slideUrl": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html",
         "objective": "1. 識別間接提示注入 (Indirect Prompt Injection) 與系統越獄風險。\n2. 掌握輸入/輸出雙向護欄 (Input/Output Guardrails) 的部署策略。\n3. 學會建構 LLM-as-a-Judge 自動化測試矩陣，客觀評估 Agent 產出品質。",
         "tutorialSteps": [
             {
@@ -892,7 +892,7 @@ google_children = [
         "references": [
             {
                 "title": "Google Day 4 投影片簡報 (Slides)",
-                "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html"
+                "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html"
             }
         ],
         "applications": [
@@ -926,8 +926,8 @@ google_children = [
             loop_label="端到端全自動化，生產環境異常自動回饋回 Spec 修訂",
             accent="#10b981"
         ),
-        "resultImage": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html",
-        "slideUrl": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html",
+        "resultImage": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html",
+        "slideUrl": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html",
         "objective": "1. 融會貫通從草案、Spec 規範到生產級發布的完整 Vibe Coding 生命週期。\n2. 掌握 OpenTelemetry / Tracing 在 Agent 行為可觀測性中的實踐。\n3. 具備以 AI 協作模式獨立完成複雜工業物聯網全端系統的實戰能力。",
         "tutorialSteps": [
             {
@@ -951,11 +951,11 @@ google_children = [
         "references": [
             {
                 "title": "Google Day 5 投影片簡報 (Slides)",
-                "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html"
+                "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html"
             },
             {
                 "title": "Google 5-Day 全系列課程總覽",
-                "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/index.html"
+                "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/index.html"
             }
         ],
         "applications": [
@@ -995,8 +995,8 @@ unit_07_google = {
         loop_label="五天完整閉環：從思維架構、工具串接、能力延伸到生產級合規部署",
         accent="#2563eb"
     ),
-    "resultImage": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/index.html",
-    "slideUrl": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/index.html",
+    "resultImage": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/index.html",
+    "slideUrl": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/index.html",
     "objective": "1. 系統性掌握 Google 5-Day AI Agents Intensive 的端到端架構演進脈絡。\n2. 依序深入 Day 1 至 Day 5 的核心模組，熟練從自治推理到生產級上線的完整技術棧。\n3. 具備將 Agent 工具、技能與安全評估落地於 Node-RED 工業機電專案的實作能力。",
     "tutorialSteps": [
         {
@@ -1028,7 +1028,7 @@ unit_07_google = {
     "references": [
         {
             "title": "Google 5-Day 全系列課程互動簡報系統 (總覽入口)",
-            "url": "Vibe Coding/01.軟體工程/5-Day AI Agents Intensive Vibe Coding Course With Google/index.html"
+            "url": "https://echomanrido.github.io/5-Day-AI-Agents-Intensive-Vibe-Coding-Course-With-Google/index.html"
         }
     ],
     "applications": [
