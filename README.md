@@ -10,7 +10,7 @@
   <a href="https://echomanrido.github.io/node-red_AI_115-1/sitemap.html"><img src="https://img.shields.io/badge/Sitemap%20%26%20Mindmap-全站心智圖-0284c7?style=for-the-badge&logo=diagram-next&logoColor=white" alt="Mindmap"></a>
   <img src="https://img.shields.io/badge/Course-機電%20AI%20班-blueviolet?style=for-the-badge" alt="Course Badge">
   <img src="https://img.shields.io/badge/Author-Rido老師-orange?style=for-the-badge" alt="Author Badge">
-  <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="License">
 </p>
 
 ---
@@ -233,7 +233,7 @@ cd node-red_AI_115-1
 - **指導老師**：Rido 老師
 - **開班機構**：勞動部勞動力發展署 北基宜花金馬分署 五股職業訓練場
 - **班別名稱**：機電 AI 班（115-1期）
-- **授權條款**：[MIT License](LICENSE)・本講義開放供學員課後溫習、工業自動化愛好者交流與教學延伸使用。
+- **授權條款**：[GNU GPL v3.0 (GPL)](https://www.gnu.org/licenses/gpl-3.0.html)・本講義開放供學員課後溫習、工業自動化愛好者交流與教學延伸使用。
 
 <p align="center">
   <sub>五股職訓局 機電AI班 ｜ 智慧製造 × 邊緣運算 × 生成式 AI 最佳實踐教學系統</sub>
