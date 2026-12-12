@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://echomanrido.github.io/node-red_AI_115-1/"><img src="https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-brightgreen?style=for-the-badge&logo=github&logoColor=white" alt="Live Demo"></a>
-  <a href="https://echomanrido.github.io/node-red_AI_115-1/sitemap.html"><img src="https://img.shields.io/badge/Sitemap%20%26%20Mindmap-全站心智圖-0284c7?style=for-the-badge&logo=diagram-next&logoColor=white" alt="Mindmap"></a>
+  <a href="https://echomanrido.github.io/wugu_mechatronics_AI/"><img src="https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-brightgreen?style=for-the-badge&logo=github&logoColor=white" alt="Live Demo"></a>
+  <a href="https://echomanrido.github.io/wugu_mechatronics_AI/sitemap.html"><img src="https://img.shields.io/badge/Sitemap%20%26%20Mindmap-全站心智圖-0284c7?style=for-the-badge&logo=diagram-next&logoColor=white" alt="Mindmap"></a>
   <img src="https://img.shields.io/badge/Course-機電%20AI%20班-blueviolet?style=for-the-badge" alt="Course Badge">
   <img src="https://img.shields.io/badge/Author-Rido老師-orange?style=for-the-badge" alt="Author Badge">
   <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="License">
@@ -19,8 +19,8 @@
 
 本專案為勞動力發展署五股職業訓練場**「機電 AI 班」**之官方完整教材庫與全端互動學習系統。教材緊扣現代工業 4.0 數位轉型趨勢，打破傳統工控封閉隔離的壁壘，將**硬體即時控制**、**邊緣物聯網閘道器**與**雲端／地端生成式 AI (Generative AI)** 深度串聯，帶領學員跨越「PLC 配線 ➔ 視覺化 SCADA ➔ 上位機 PC-Based ➔ AI 自主代理」的完整全端技術棧。
 
-- 🌐 **線上教學首頁**：[https://echomanrido.github.io/node-red_AI_115-1/](https://echomanrido.github.io/node-red_AI_115-1/)
-- 🗺️ **全站網站地圖與互動教學心智圖**：[https://echomanrido.github.io/node-red_AI_115-1/sitemap.html](https://echomanrido.github.io/node-red_AI_115-1/sitemap.html)
+- 🌐 **線上教學首頁**：[https://echomanrido.github.io/wugu_mechatronics_AI/](https://echomanrido.github.io/wugu_mechatronics_AI/)
+- 🗺️ **全站網站地圖與互動教學心智圖**：[https://echomanrido.github.io/wugu_mechatronics_AI/sitemap.html](https://echomanrido.github.io/wugu_mechatronics_AI/sitemap.html)
 - 🧭 **Google Search Console 已索引**：整合標準 `sitemap.xml` 與 `robots.txt`
 
 ---
@@ -85,10 +85,10 @@ graph TD
 ---
 
 ### 模組 1：Node-RED 智慧控制模組
-- 實驗單元：[labs.html](https://echomanrido.github.io/node-red_AI_115-1/labs.html)（收錄 33 個由淺入深的循序實作）
-- 補充教材：[supplements.html](https://echomanrido.github.io/node-red_AI_115-1/supplements.html)（收錄 21 篇架構分析與工業通訊精要）
-- 實戰專題拆解：[nodered_projects.html](https://echomanrido.github.io/node-red_AI_115-1/nodered_projects.html)（22 大主題 PPT 拆解）
-- 底層架構：[nodered_internals.html](https://echomanrido.github.io/node-red_AI_115-1/nodered_internals.html)（深入 V8 引擎、libuv 事件迴圈與異步執行機制）
+- 實驗單元：[labs.html](https://echomanrido.github.io/wugu_mechatronics_AI/labs.html)（收錄 33 個由淺入深的循序實作）
+- 補充教材：[supplements.html](https://echomanrido.github.io/wugu_mechatronics_AI/supplements.html)（收錄 21 篇架構分析與工業通訊精要）
+- 實戰專題拆解：[nodered_projects.html](https://echomanrido.github.io/wugu_mechatronics_AI/nodered_projects.html)（22 大主題 PPT 拆解）
+- 底層架構：[nodered_internals.html](https://echomanrido.github.io/wugu_mechatronics_AI/nodered_internals.html)（深入 V8 引擎、libuv 事件迴圈與異步執行機制）
 
 <p align="center">
   <img src="images_src/首頁/02-01_node-red_dashboard.jpg" alt="Node-RED 儀表板實戰" width="82%" style="border-radius: 8px;" />
@@ -97,10 +97,10 @@ graph TD
 ---
 
 ### 模組 2：C# 工業控制模組
-- 課程單元：[csharp.html](https://echomanrido.github.io/node-red_AI_115-1/csharp.html)（46 個單元 Windows Forms、WPF 與工控邏輯）
-- 補充教材：[csharp_supplements.html](https://echomanrido.github.io/node-red_AI_115-1/csharp_supplements.html)（安裝與操作 5 篇、架構決策 1 篇）
-- 架構選型：[csharp_mvc_blazor_winforms.html](https://echomanrido.github.io/node-red_AI_115-1/csharp_mvc_blazor_winforms.html)（MVC、Blazor、WinForms 怎麼選？AI 時代初學 C# 程式設計的最佳方向）
-- 三菱 FX3U 專題：[project_plc_fx3u.html](https://echomanrido.github.io/node-red_AI_115-1/project_plc_fx3u.html)（RS232 通訊埠、三階段自動化控制、ENQ/ACK 協議握手）
+- 課程單元：[csharp.html](https://echomanrido.github.io/wugu_mechatronics_AI/csharp.html)（46 個單元 Windows Forms、WPF 與工控邏輯）
+- 補充教材：[csharp_supplements.html](https://echomanrido.github.io/wugu_mechatronics_AI/csharp_supplements.html)（安裝與操作 5 篇、架構決策 1 篇）
+- 架構選型：[csharp_mvc_blazor_winforms.html](https://echomanrido.github.io/wugu_mechatronics_AI/csharp_mvc_blazor_winforms.html)（MVC、Blazor、WinForms 怎麼選？AI 時代初學 C# 程式設計的最佳方向）
+- 三菱 FX3U 專題：[project_plc_fx3u.html](https://echomanrido.github.io/wugu_mechatronics_AI/project_plc_fx3u.html)（RS232 通訊埠、三階段自動化控制、ENQ/ACK 協議握手）
 
 <p align="center">
   <img src="images_src/首頁/03-01_C#.jpg" alt="C# 工控上位機開發" width="82%" style="border-radius: 8px;" />
@@ -109,14 +109,14 @@ graph TD
 ---
 
 ### 模組 3：次世代工業 8 大實務專題
-1. 🌿 **[ESG 智慧工廠 (動態碳足跡閉環)](https://echomanrido.github.io/node-red_AI_115-1/project.html)**：機電丙級第二題設備實測、AI 視覺瑕疵檢測、電力能耗動態碳排計算與閉環調度。
-2. 📡 **[Modbus 通訊協定 (TCP / RTU)](https://echomanrido.github.io/node-red_AI_115-1/project_modbus.html)**：工業標準語彙、MBAP 報頭、CRC-16 檢校碼演算法與封包剖析。
-3. 💬 **[LINE Bot 工業告警與監控](https://echomanrido.github.io/node-red_AI_115-1/project_linebot.html)**：Messaging API 推播、n8n 工作流自動化、Google Apps Script (GAS) 零成本雲端架設。
-4. 🗄️ **[工業與雲端資料庫全解](https://echomanrido.github.io/node-red_AI_115-1/project_database.html)**：MySQL 關聯資料庫、SQL Server C# 連線、InfluxDB 時序數據庫、Firebase 實時庫。
-5. 🦾 **[Epson 機械手臂整合應用](https://echomanrido.github.io/node-red_AI_115-1/project_epson_robot.html)**：SCARA LS3 手臂、SPEL+ 語法、正逆運動學解算、奇點迴避與 C# RC+ API 對接。
-6. 🧠 **[地端 LLM 與企業私有知識庫](https://echomanrido.github.io/node-red_AI_115-1/project_local_llm.html)**：Ollama、AnythingLLM、LM Studio、RAG 向量檢索、私有化工業知識問答。
-7. 🕹️ **[運動軸卡與 IO 卡精密控制](https://echomanrido.github.io/node-red_AI_115-1/project_motion_control.html)**：大銀微系統 PCI4P、研華 PCI-1756、MCCL 動態連結函式庫、四軸同動與線性圓弧插補。
-8. 🛒 **[網路商城與資料庫大型專案 (OpenCart + MES)](https://echomanrido.github.io/node-red_AI_115-1/project_opencart.html)**：4 大主題電商訂單下單、直連 MySQL 資料庫、C# 後台 Native API、REST Admin API 串接與工廠排程戰情室。
+1. 🌿 **[ESG 智慧工廠 (動態碳足跡閉環)](https://echomanrido.github.io/wugu_mechatronics_AI/project.html)**：機電丙級第二題設備實測、AI 視覺瑕疵檢測、電力能耗動態碳排計算與閉環調度。
+2. 📡 **[Modbus 通訊協定 (TCP / RTU)](https://echomanrido.github.io/wugu_mechatronics_AI/project_modbus.html)**：工業標準語彙、MBAP 報頭、CRC-16 檢校碼演算法與封包剖析。
+3. 💬 **[LINE Bot 工業告警與監控](https://echomanrido.github.io/wugu_mechatronics_AI/project_linebot.html)**：Messaging API 推播、n8n 工作流自動化、Google Apps Script (GAS) 零成本雲端架設。
+4. 🗄️ **[工業與雲端資料庫全解](https://echomanrido.github.io/wugu_mechatronics_AI/project_database.html)**：MySQL 關聯資料庫、SQL Server C# 連線、InfluxDB 時序數據庫、Firebase 實時庫。
+5. 🦾 **[Epson 機械手臂整合應用](https://echomanrido.github.io/wugu_mechatronics_AI/project_epson_robot.html)**：SCARA LS3 手臂、SPEL+ 語法、正逆運動學解算、奇點迴避與 C# RC+ API 對接。
+6. 🧠 **[地端 LLM 與企業私有知識庫](https://echomanrido.github.io/wugu_mechatronics_AI/project_local_llm.html)**：Ollama、AnythingLLM、LM Studio、RAG 向量檢索、私有化工業知識問答。
+7. 🕹️ **[運動軸卡與 IO 卡精密控制](https://echomanrido.github.io/wugu_mechatronics_AI/project_motion_control.html)**：大銀微系統 PCI4P、研華 PCI-1756、MCCL 動態連結函式庫、四軸同動與線性圓弧插補。
+8. 🛒 **[網路商城與資料庫大型專案 (OpenCart + MES)](https://echomanrido.github.io/wugu_mechatronics_AI/project_opencart.html)**：4 大主題電商訂單下單、直連 MySQL 資料庫、C# 後台 Native API、REST Admin API 串接與工廠排程戰情室。
 
 <p align="center">
   <img src="images_src/首頁/02-02_node-red_opencart.jpg" alt="OpenCart 商城與 MES 資料庫應用" width="82%" style="border-radius: 8px;" />
@@ -125,7 +125,7 @@ graph TD
 ---
 
 ### 模組 4：Vibe Coding 協同開發專區
-- 主題專區：[vibecoding.html](https://echomanrido.github.io/node-red_AI_115-1/vibecoding.html)
+- 主題專區：[vibecoding.html](https://echomanrido.github.io/wugu_mechatronics_AI/vibecoding.html)
 - 內容涵蓋：
   - **軟體工程 (AI-Native SDLC)**：規格優先驅動開發 (Spec-Driven Development)、敏捷迭代與自動化重構。
   - **Skills (技能) 與 MCP 協議**：擴充 AI Agent 能力邊界、對接地端檔案與工控周邊。
@@ -134,31 +134,31 @@ graph TD
 ---
 
 ### 模組 5：生成式 AI 工業工具箱與核心認知
-- AI 工具箱：[aitools.html](https://echomanrido.github.io/node-red_AI_115-1/aitools.html)（收錄 24 款熱門工業 AI 協作工具）
-- 核心知識：[aiknowledge.html](https://echomanrido.github.io/node-red_AI_115-1/aiknowledge.html)（提示詞工程技巧、ReAct 自主代理架構、多模態視覺辨識）
+- AI 工具箱：[aitools.html](https://echomanrido.github.io/wugu_mechatronics_AI/aitools.html)（收錄 24 款熱門工業 AI 協作工具）
+- 核心知識：[aiknowledge.html](https://echomanrido.github.io/wugu_mechatronics_AI/aiknowledge.html)（提示詞工程技巧、ReAct 自主代理架構、多模態視覺辨識）
 
 ---
 
 ### 模組 6：IPAS 國家級能力鑑定專區
 - 考古題測驗系統：[https://echomanrido.github.io/ipas-ai-mid-exam/](https://echomanrido.github.io/ipas-ai-mid-exam/)（AI 應用規劃師中級題庫互動刷題）
 - 考照精華筆記：[https://echomanrido.github.io/ipas-ai-note/](https://echomanrido.github.io/ipas-ai-note/)
-- 淨零碳盤查專區：[ipas_netzero.html](https://echomanrido.github.io/node-red_AI_115-1/ipas_netzero.html)（經濟部產發署低碳人培官方教材）
+- 淨零碳盤查專區：[ipas_netzero.html](https://echomanrido.github.io/wugu_mechatronics_AI/ipas_netzero.html)（經濟部產發署低碳人培官方教材）
 
 ---
 
 ### 模組 7：互動式情境模擬器
-- [opencart_installation_simulator.html](https://echomanrido.github.io/node-red_AI_115-1/opencart_installation_simulator.html)：OpenCart 網路商城安裝引導模擬器
-- [xampp_installation_simulator.html](https://echomanrido.github.io/node-red_AI_115-1/xampp_installation_simulator.html)：XAMPP 伺服器建置與服務啟用模擬器
-- [conveyor_sorting_ladder_metaphor.html](https://echomanrido.github.io/node-red_AI_115-1/conveyor_sorting_ladder_metaphor.html)：輸送帶分選與 PLC 階梯圖互動模擬器
-- [valve_ifelse_metaphor.html](https://echomanrido.github.io/node-red_AI_115-1/valve_ifelse_metaphor.html)：水流閥門與 if-else 邏輯隱喻模擬器
-- [dashboard_chart_types_comparison.html](https://echomanrido.github.io/node-red_AI_115-1/dashboard_chart_types_comparison.html)：Node-RED Dashboard 圖表類型比對器
+- [opencart_installation_simulator.html](https://echomanrido.github.io/wugu_mechatronics_AI/opencart_installation_simulator.html)：OpenCart 網路商城安裝引導模擬器
+- [xampp_installation_simulator.html](https://echomanrido.github.io/wugu_mechatronics_AI/xampp_installation_simulator.html)：XAMPP 伺服器建置與服務啟用模擬器
+- [conveyor_sorting_ladder_metaphor.html](https://echomanrido.github.io/wugu_mechatronics_AI/conveyor_sorting_ladder_metaphor.html)：輸送帶分選與 PLC 階梯圖互動模擬器
+- [valve_ifelse_metaphor.html](https://echomanrido.github.io/wugu_mechatronics_AI/valve_ifelse_metaphor.html)：水流閥門與 if-else 邏輯隱喻模擬器
+- [dashboard_chart_types_comparison.html](https://echomanrido.github.io/wugu_mechatronics_AI/dashboard_chart_types_comparison.html)：Node-RED Dashboard 圖表類型比對器
 
 ---
 
 ### 模組 8：課程大綱・小分群：其他
-- 課程大綱預覽：[index.html#pdf-preview](https://echomanrido.github.io/node-red_AI_115-1/index.html#pdf-preview)（Node-RED 10 頁實戰簡報 + C# 12 頁工控實戰簡報高畫質翻頁器）
-- 🐙 **[GitHub 帳號申請指南 (github_signup_guide.html)](https://echomanrido.github.io/node-red_AI_115-1/github_signup_guide.html)**：官網入口、Google 一鍵授權登入、常見 "Too many requests" 錯誤排解。
-- 💻 **[電腦硬體規格需求與採購指南 (supplements.html?id=sup-01)](https://echomanrido.github.io/node-red_AI_115-1/supplements.html?id=sup-01)**：Node-RED、C# 與落地型 LLM 三大場景之 CPU、RAM、顯卡 VRAM 瓶頸與採購預算分析。
+- 課程大綱預覽：[index.html#pdf-preview](https://echomanrido.github.io/wugu_mechatronics_AI/index.html#pdf-preview)（Node-RED 10 頁實戰簡報 + C# 12 頁工控實戰簡報高畫質翻頁器）
+- 🐙 **[GitHub 帳號申請指南 (github_signup_guide.html)](https://echomanrido.github.io/wugu_mechatronics_AI/github_signup_guide.html)**：官網入口、Google 一鍵授權登入、常見 "Too many requests" 錯誤排解。
+- 💻 **[電腦硬體規格需求與採購指南 (supplements.html?id=sup-01)](https://echomanrido.github.io/wugu_mechatronics_AI/supplements.html?id=sup-01)**：Node-RED、C# 與落地型 LLM 三大場景之 CPU、RAM、顯卡 VRAM 瓶頸與採購預算分析。
 
 <p align="center">
   <img src="images_src/github/step1_github_home.png" alt="GitHub 帳號申請教學" width="82%" style="border-radius: 8px;" />
@@ -169,7 +169,7 @@ graph TD
 ## 📂 專案檔案結構導覽
 
 ```text
-node-red_AI_115-1/
+wugu_mechatronics_AI/
 ├── index.html                   # 全站主入口 (Hero、核心導覽儀表板、簡報預覽)
 ├── sitemap.html                 # 視覺化網站地圖與可縮放互動心智圖 (SVG Mindmap)
 ├── sitemap.xml                  # Google Search Console 標準 XML 網站地圖
@@ -212,8 +212,8 @@ node-red_AI_115-1/
 
 ### 1. 取得專案原始碼
 ```bash
-git clone https://github.com/echomanrido/node-red_AI_115-1.git
-cd node-red_AI_115-1
+git clone https://github.com/echomanrido/wugu_mechatronics_AI.git
+cd wugu_mechatronics_AI
 ```
 
 ### 2. 本機運行預覽

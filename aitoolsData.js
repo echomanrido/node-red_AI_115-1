@@ -1505,7 +1505,7 @@ var INITIAL_AI_TOOLS_DATA = [
       },
       {
         "step": "2. 輸入自主探勘與架構心智圖提示詞 (Prompt)",
-        "description": "在任務輸入框中輸入明確的目標指令。例如：『瀏覽網頁。生成一個網頁地圖。將網站架構與教學內容。整理一個網頁。而且需要包含一個心智圖。https://echomanrido.github.io/node-red_AI_115-1/index.html』。指定好目標網址與最終產出格式（包含網頁與心智圖）。"
+        "description": "在任務輸入框中輸入明確的目標指令。例如：『瀏覽網頁。生成一個網頁地圖。將網站架構與教學內容。整理一個網頁。而且需要包含一個心智圖。https://echomanrido.github.io/wugu_mechatronics_AI/index.html』。指定好目標網址與最終產出格式（包含網頁與心智圖）。"
       },
       {
         "step": "3. 檢視自主執行計畫並同意「遠端瀏覽器」授權",
@@ -1537,7 +1537,7 @@ var INITIAL_AI_TOOLS_DATA = [
         "description": "在教學網站或智慧工廠 Web SCADA 系統上線前，利用 Gemini 任務模式自主遍歷所有導覽連結與子頁面，自動檢查是否有 404 損壞連結、圖片失效或導覽邏輯異常，作為智慧型 QA 自動化驗收助手。"
       }
     ],
-    "aiPrompt": "【Gemini 任務模式 - 網頁地圖與心智圖生成實戰 Prompt】：\n瀏覽網頁。生成一個網頁地圖。\n將網站架構與教學內容。整理一個網頁。而且需要包含一個心智圖。\nhttps://echomanrido.github.io/node-red_AI_115-1/index.html\n\n【進階擴充指示 (可搭配使用)】：\n1. 請啟動遠端瀏覽器，深入探訪首頁、C# 實戰課程、Node-RED 實驗、Vibe Coding 專區、AI 知識專題與各實務專題子頁面。\n2. 請以繁體中文整理，萃取各模組之學習核心目標與對應 URL。\n3. 心智圖部分請使用 Mermaid 語法 (mindmap 格式) 繪製完整階層圖，並將整體成果包裝成自包含的現代感 HTML 單頁網頁。",
+    "aiPrompt": "【Gemini 任務模式 - 網頁地圖與心智圖生成實戰 Prompt】：\n瀏覽網頁。生成一個網頁地圖。\n將網站架構與教學內容。整理一個網頁。而且需要包含一個心智圖。\nhttps://echomanrido.github.io/wugu_mechatronics_AI/index.html\n\n【進階擴充指示 (可搭配使用)】：\n1. 請啟動遠端瀏覽器，深入探訪首頁、C# 實戰課程、Node-RED 實驗、Vibe Coding 專區、AI 知識專題與各實務專題子頁面。\n2. 請以繁體中文整理，萃取各模組之學習核心目標與對應 URL。\n3. 心智圖部分請使用 Mermaid 語法 (mindmap 格式) 繪製完整階層圖，並將整體成果包裝成自包含的現代感 HTML 單頁網頁。",
     "references": [
       {
         "title": "Google Gemini 官方網站",
@@ -1549,7 +1549,7 @@ var INITIAL_AI_TOOLS_DATA = [
       },
       {
         "title": "五股職訓局 機電 AI 115-1期 課程成果首頁",
-        "url": "https://echomanrido.github.io/node-red_AI_115-1/index.html"
+        "url": "https://echomanrido.github.io/wugu_mechatronics_AI/index.html"
       }
     ]
   },
